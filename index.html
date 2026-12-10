@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteirizador Filial Rio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for the operations floor, dense and calm
+   IDEA the physical rack of 33 pigeonholes (escaninhos), coloured like the SSW sectors red / yellow / green
+   PICTURE the rack itself: 33 cells with count, weight fill, priority and stale-note marks
+   COLOUR white ground, ink #10223a, sky #4fb3e8 band, orange #ff7a1a for priority, red for stale
+   TYPE Outfit 600 + Inter
+   LAYOUT sky band with title + figures, tabs, rack full width then detail list; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mut:light-dark(#5a6b80,#93a5bb);--sky:light-dark(#4fb3e8,#123a57);--skyink:light-dark(#0b2236,#e6f4fd);--pan:light-dark(#f2f7fb,#11223a);--line:light-dark(#d6e1ea,#22364f);--or:#ff7a1a;--orbg:light-dark(#fff1e6,#3a2312);--red:light-dark(#d93a3a,#ff6b6b);--ok:light-dark(#1f8a5b,#4fd39a);--s1:#e0413a;--s2:#f2c230;--s3:#2fa36b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}
+h2{font-size:22px}
+h3{font-size:17px}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.top{background:var(--sky);color:var(--skyink);padding-top:22px}
+.tw{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;max-width:1320px;margin:0 auto}
+.sub{margin:6px 0 0;opacity:.85;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:4px 22px;flex:1 1 560px;max-width:780px}
+.k b{display:block;font:600 clamp(22px,3vw,30px)/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.k span{font-size:13px;opacity:.85}
+.k.al b{color:light-dark(#b3261e,#ffb4a8)}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:1320px;margin:18px auto 0}
+nav a{flex:none;padding:12px 16px;border-radius:10px 10px 0 0;color:inherit;text-decoration:none;font-weight:600;font-size:14px}
+nav a.on{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+main{max-width:1320px;margin:0 auto;padding-top:22px;padding-bottom:60px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{flex:1}
+button{font:600 14px Inter,sans-serif;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.or{background:var(--or);color:#1b0d00;border-color:var(--or)}
+button.sm{min-height:32px;padding:4px 10px;font-size:13px}
+input,select,textarea{font:16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+select.sm{font-size:14px;padding:4px 6px}
+.note{font-size:13px;color:var(--mut)}
+.banner{background:var(--orbg);border:1px solid color-mix(in srgb,var(--or) 40%,transparent);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.rack{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;padding:10px;background:light-dark(#c9d6e2,#1a2c45);border-radius:12px;margin:14px 0}
+.cell{position:relative;background:var(--bg);border:0;border-top:5px solid var(--sc);border-radius:6px;padding:7px 8px 14px;text-align:left;min-height:100px;display:flex;flex-direction:column;gap:2px;font:inherit;color:inherit;cursor:pointer}
+.cell .n{font:700 20px/1 Outfit,sans-serif}
+.cell .c{font-size:12px;color:var(--mut);line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cell .q{margin-top:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.cell .bar{position:absolute;left:8px;right:8px;bottom:6px;height:4px;border-radius:2px;background:var(--pan)}
+.cell .bar i{display:block;height:100%;border-radius:2px;background:var(--ink);opacity:.55}
+.cell.empty .n,.cell.empty .q{color:var(--mut)}
+.cell.sel{outline:3px solid var(--ink);outline-offset:-1px}
+.cell .dots{position:absolute;top:7px;right:7px;display:flex;gap:4px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.d-or{background:var(--or)}.d-red{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line);padding:8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--pan);margin:1px 2px 1px 0;white-space:nowrap}
+.tag.alta{background:var(--orbg);color:light-dark(#a64700,#ffb27a)}
+.tag.red{background:light-dark(#fde8e8,#3b1616);color:var(--red);white-space:normal}
+.tag.ok{background:light-dark(#e3f5ec,#123326);color:var(--ok)}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.load h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.meter{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--ink)}
+.meter i.hi{background:var(--or)}
+.mrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+ol.stops{margin:10px 0 0;padding-left:1.8em;font-size:14px;max-height:420px;overflow:auto}
+ol.stops li{padding:4px 0;border-top:1px dashed var(--line)}
+.empty-st{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+details{margin-top:18px}
+details summary{cursor:pointer;font-weight:600;padding:8px 0;font-family:Outfit,sans-serif;font-size:18px}
+.cfg td input[type=text],.cfg td input[type=number]{width:100%;font-size:14px;padding:6px 8px}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:900px){.rack{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){.rack{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px}.cell{min-height:84px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:empty{display:none}}
+
+/* Restyle to match the operations panel: white brand bar, navy nav with orange rule, light grey ground, KPI cards */
+:root{--bg:light-dark(#f3f6fa,#0a1424);--card:light-dark(#ffffff,#111f35);--ink:light-dark(#0b2350,#e8eef8);--navy:#0b2a5b;--navy2:#071a3a;--mut:light-dark(#5b6b82,#9aabc2);--line:light-dark(#dbe3ee,#22344f);--pan:var(--card);--or:#ff8a1f;--green:light-dark(#1b8a4c,#4fd38a);--amber:light-dark(#c06a00,#ffb44d);--crim:light-dark(#b8322c,#ff7b72)}
+body{font-family:Inter,system-ui,sans-serif;font-size:15px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.brand{background:var(--card);border-bottom:1px solid var(--line)}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{display:block;font:700 22px/1 Outfit,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.logo small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 16px;font-size:13px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navbar{background:linear-gradient(90deg,var(--navy2),var(--navy) 60%,#103a78);border-bottom:3px solid var(--or)}
+.nrow{display:flex;align-items:center;gap:16px}
+.nlinks{display:flex;gap:4px;overflow-x:auto;flex:1}
+.nlinks a{flex:none;color:#c9d6ea;text-decoration:none;font-weight:600;font-size:14px;padding:16px 12px;text-transform:uppercase;letter-spacing:.02em}
+.nlinks a:hover{color:#fff}
+.nlinks a.on{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 var(--or)}
+.live{color:#e6eefb;font-size:13px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--or)}
+@media(max-width:700px){.live{display:none}}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:36px;padding-bottom:20px}
+.eyebrow{margin:0 0 8px;font:700 13px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+:root[data-theme=dark] .eyebrow{color:#8fb4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eyebrow{color:#8fb4ff}}
+.hero h1{font:700 clamp(32px,4.5vw,48px)/1.05 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.hero .sub{margin:10px 0 0;color:var(--mut);font-size:16px}
+.cta{background:var(--or);color:#fff;font-weight:700;font-size:16px;padding:14px 22px;border-radius:10px;text-decoration:none;box-shadow:0 6px 16px rgba(255,138,31,.3);white-space:nowrap}
+.cta:hover{filter:brightness(1.05)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;max-width:none;margin-bottom:8px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.k span{order:-1;font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);opacity:1}
+.k b{font:700 clamp(28px,3vw,38px)/1 Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.k small{font-size:13px;color:var(--mut)}
+.k.main{background:linear-gradient(135deg,#123a78,var(--navy2));border-color:transparent}
+.k.main span{color:#cfe0ff}.k.main b{color:#fff}.k.main small{color:#aebfdc}
+.k.g b{color:var(--green)}.k.a b{color:var(--amber)}.k.r b{color:var(--crim)}
+.k.top{border-top:3px solid var(--or)}
+main{padding-top:18px;padding-bottom:60px}
+main h2{font:700 22px Inter,sans-serif;letter-spacing:-.02em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(11,35,80,.04)}
+.banner{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:12px;padding:14px 18px}
+input[type=search],#q{border-radius:12px;padding:12px 16px;background:var(--card)}
+button{border-radius:10px;background:var(--card)}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button.or{background:var(--or);border-color:var(--or);color:#fff}
+.rack{background:light-dark(#dde5f0,#16263f);border-radius:14px}
+.cell{background:var(--card)}
+.scroll{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.scroll table th{background:light-dark(#f7f9fc,#0f1c30);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.empty-st{background:var(--card)}
+.tag.ok{background:light-dark(#e3f5ec,#123326);color:var(--green)}
+
+.nlinks a.on{background:transparent!important;color:#fff!important}
+@media(min-width:1000px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* DARK CONTROL ROOM: fixed night palette, glow fields, glass panels, huge KPI numbers, heat table */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#05080f;--card:rgba(16,24,40,.72);--ink:#eef3fb;--mut:#8a99b3;--line:rgba(148,170,210,.16);--pan:rgba(16,24,40,.72);--navy:#0d2a5c;--navy2:#071733;--or:#ff8a1f;--green:#2ee59d;--amber:#ffb547;--crim:#ff5468;--red:#ff5468;--ok:#2ee59d;--orbg:rgba(255,138,31,.14);--sky:#2bd4c9}
+body{background:#05080f;color:var(--ink);font-family:Inter,system-ui,sans-serif;background-image:radial-gradient(900px 500px at 8% -10%,rgba(43,212,201,.16),transparent 60%),radial-gradient(800px 600px at 95% 10%,rgba(255,138,31,.10),transparent 60%),radial-gradient(1000px 700px at 50% 120%,rgba(70,90,255,.12),transparent 60%);background-attachment:fixed}
+.brand{background:transparent;border-bottom:1px solid var(--line)}
+.logo b{color:#fff;font-family:Sora,Inter,sans-serif}
+.logo small{color:var(--mut)}
+.pill{background:rgba(10,16,30,.8);border-color:var(--line);color:#b8c6dd;font-family:'JetBrains Mono',monospace;font-size:12px}
+.navbar{background:rgba(8,14,28,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:inset 0 -1px 0 rgba(43,212,201,.25)}
+.nlinks a{color:#8fa1bf;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em}
+.nlinks a.on{color:#fff!important;box-shadow:inset 0 -2px 0 var(--sky)}
+.live{font-family:'JetBrains Mono',monospace;font-size:12px;color:#9fb0cc}
+.live i{background:var(--sky);box-shadow:0 0 10px var(--sky)}
+.hero h1{font-family:Sora,Inter,sans-serif;font-weight:800;color:#fff;padding-left:14px;border-left:4px solid var(--sky)}
+.eyebrow{color:var(--sky)!important;font-family:'JetBrains Mono',monospace}
+.hero .sub{color:#9fb0cc}
+.cta{background:linear-gradient(135deg,#1e3a8a,#0e1f4a);border:1px solid rgba(120,160,255,.35)!important;color:#fff;box-shadow:0 0 0 1px rgba(43,212,201,.15),0 10px 30px rgba(30,58,138,.5);font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.kpis{gap:16px}
+.k{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(22,30,52,.9),rgba(10,14,26,.9));border:1px solid var(--line);border-radius:16px;padding:20px 22px 18px;min-height:190px;gap:4px}
+.k::before{content:"";position:absolute;inset:-40% -20% auto auto;width:70%;height:90%;background:radial-gradient(closest-side,var(--glow,rgba(43,212,201,.25)),transparent);pointer-events:none}
+.k span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#9fb0cc}
+.k b{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,60px);color:#fff;line-height:1.05;margin:8px 0 2px}
+.k small{color:#8a99b3}
+.k.main{background:linear-gradient(160deg,rgba(60,20,34,.85),rgba(14,12,28,.92));border-color:rgba(255,84,104,.45);--glow:rgba(255,84,104,.35)}
+.k.main span,.k.main small{color:#d9b6c0}.k.main b{color:#fff}
+.k.g{--glow:rgba(46,229,157,.22);border-color:rgba(46,229,157,.25)}.k.g b{color:#fff}
+.k.a{--glow:rgba(255,181,71,.3);border-color:rgba(255,181,71,.45)}.k.a b{color:#fff}
+.k.r{--glow:rgba(255,84,104,.25);border-color:rgba(255,84,104,.25)}.k.r b{color:#fff}
+.k.top{border-top:1px solid rgba(255,181,71,.45)}
+.rep{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 8px;position:relative}
+.rep em{font-style:normal;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#7f8fab}
+.rep i{grid-column:1/-1;height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+.rep u{display:block;height:100%;border-radius:3px;background:var(--rc,#2bd4c9);box-shadow:0 0 12px var(--rc,#2bd4c9)}
+.k.main{--rc:#ff5468}.k.g{--rc:#2ee59d}.k.a{--rc:#ffb547}.k.r{--rc:#ff5468}
+.panel,.glass{background:linear-gradient(160deg,rgba(20,28,48,.78),rgba(10,14,26,.78));border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(8px);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.banner{background:rgba(255,138,31,.08);border:1px solid rgba(255,138,31,.3);border-left:3px solid var(--or);color:#f2d9c4}
+.banner a{color:#ffb070}
+main h2,main h3{color:#fff;font-family:Sora,Inter,sans-serif}
+.note{color:#8a99b3}
+input,select,textarea,#q,input[type=search]{background:rgba(6,10,20,.85);border:1px solid var(--line);color:#eef3fb}
+button{background:rgba(16,24,40,.9);border:1px solid var(--line);color:#dfe8f6}
+button:hover{border-color:var(--sky)}
+button.pri{background:linear-gradient(135deg,#1e3a8a,#0e1f4a);border-color:rgba(120,160,255,.4);color:#fff}
+button.or{background:linear-gradient(135deg,#ff8a1f,#e5600a);border-color:#ff8a1f;color:#140800}
+.rack{background:rgba(6,10,20,.8);border:1px solid var(--line);border-radius:16px}
+.cell{background:linear-gradient(160deg,#121b30,#0b1222);color:#eef3fb;box-shadow:none}
+.cell .c,.cell.empty .q,.cell.empty .n{color:#6f7f9b}
+.cell .bar{background:rgba(255,255,255,.06)}.cell .bar i{background:var(--sky);opacity:.9;box-shadow:0 0 8px var(--sky)}
+.cell.sel{outline:2px solid var(--sky)}
+.scroll{background:rgba(10,14,26,.7);border:1px solid var(--line);border-radius:14px}
+.scroll table th,table th{background:rgba(14,22,40,.95)!important;color:#9fb0cc;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;border-bottom:1px solid var(--line)}
+td{border-bottom:1px solid rgba(148,170,210,.09)}
+.heat td{text-align:center;font-family:'JetBrains Mono',monospace}
+.heat td:first-child{text-align:left}
+.tag{background:rgba(148,170,210,.12);color:#cdd8ea}
+.tag.alta{background:rgba(255,181,71,.15);color:#ffc777}
+.tag.red{background:rgba(255,84,104,.14);color:#ff8a98}
+.tag.ok{background:rgba(46,229,157,.14);color:#5ff0b5}
+.meter{background:rgba(255,255,255,.06);border-color:var(--line)}.meter i{background:var(--sky)}.meter i.hi{background:var(--or)}
+.empty-st{background:rgba(10,14,26,.6);border-color:var(--line)}
+.toast{background:#eef3fb;color:#05080f}
+details summary{color:#fff}
+
+.nfs{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px}
+.nfs span{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:rgba(43,212,201,.08);border:1px solid rgba(43,212,201,.22);border-radius:6px;padding:2px 8px;white-space:nowrap;color:#d6f5f2}
+.nfs b{color:#fff}.nfs i{font-style:normal;color:#8a99b3}
+.risk{margin:8px 0 6px;padding:10px 12px;border-radius:10px;background:rgba(255,77,77,.12);border:1px solid rgba(255,77,77,.45);border-left:4px solid #ff4d4d;color:#ffd6d6;font-size:13px;line-height:1.4}
+#pwBox{display:none}#pwBox.on{display:flex;position:fixed;inset:0;z-index:100;background:rgba(3,10,22,.72);align-items:center;justify-content:center}.pwcard{background:var(--card,#111f35);color:var(--ink,#e8eef8);border:1px solid rgba(255,138,31,.45);border-radius:14px;padding:20px 22px;width:min(360px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.5)}.pwcard h3{margin:0 0 6px}.pwcard input{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:10px 12px;border-radius:8px;border:1px solid rgba(147,165,187,.5);background:rgba(0,0,0,.2);color:inherit;font-size:15px}
+#syncPill.ok{border-color:rgba(46,204,113,.5);color:#7be3a6}#syncPill.bad{border-color:rgba(255,77,77,.5);color:#ff9d9d}
+</style>
+<script src="fb.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="brand"><div class="wrap brow"><div class="logo"><span class="lm" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#0b2a5b"/><path d="M9 26h6l3-12h9" stroke="#ff8a1f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="14" r="3" fill="#fff"/></svg></span><span><b>Roteirizador</b><small>Filial Rio de Janeiro</small></span></div><div class="pill" id="filePill">Sem relatório importado</div><div class="pill" id="syncPill" title="Onde a programação está salva">Só neste aparelho</div></div></header>
+<nav class="navbar"><div class="wrap nrow"><div id="nav" class="nlinks">
+    <a href="#conferencia">Conferência</a>
+    <a href="#escaninhos">Escaninhos</a>
+    <a href="#roteirizacao">Roteirização</a>
+    <a href="#carregamento">Carregamento noturno</a>
+    <a href="#importar">Importar SSW</a>
+    <a href="#cadastros">Frota e escaninhos</a>
+  </div><span class="live"><i></i>Painel operacional</span></div></nav>
+<section class="wrap hero"><div><p class="eyebrow">Programação de entregas</p><h1 id="ttl">Escaninhos</h1><p class="sub" id="sub"></p></div><button class="cta" id="ctaGen" type="button" style="border:0;cursor:pointer;min-height:48px">Gerar programação</button></section>
+<section class="wrap"><div class="kpis" id="kpis"></div></section>
+<main class="wrap" id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const D={"city":{"MAGE":"01","NITEROI":"03","NOVA IGUACU":"32","NILOPOLIS":"29","BELFORD ROXO":"29","DUQUE DE CAXIAS":"30","QUEIMADOS":"27","SAO JOAO DE MERITI":"28","MESQUITA":"29","ITABORAI":"03","JAPERI":"27","SAO GONCALO":"03"},"bai":{"RIO DE JANEIRO|ENGENHO DA RAINHA":"14","RIO DE JANEIRO|BANGU":"06","RIO DE JANEIRO|RECREIO DOS BANDEIRA":"08","NITEROI|ITAIPU":"04","RIO DE JANEIRO|TIJUCA":"15","NOVA IGUACU|LUZ":"33","RIO DE JANEIRO|CACHAMBI":"14","NITEROI|ICARAI":"03","RIO DE JANEIRO|COPACABANA":"16","NILOPOLIS|TROPICAL":"29","BELFORD ROXO|CENTRO":"29","BELFORD ROXO|GLAUCIA":"29","RIO DE JANEIRO|VARGEM PEQUENA":"11","RIO DE JANEIRO|TAQUARA":"09","RIO DE JANEIRO|PENHA":"26","MAGE|VILA INHOMI/FRAGOSO":"01","RIO DE JANEIRO|BONSUCESSO":"25","RIO DE JANEIRO|RAMOS":"25","RIO DE JANEIRO|JACAREPAGUA":"09","RIO DE JANEIRO|ITANHANGA":"07","RIO DE JANEIRO|MADUREIRA":"21","RIO DE JANEIRO|CADEG BENFICA":"12","RIO DE JANEIRO|ROCHA MIRANDA":"21","NOVA IGUACU|CACUIA":"32","RIO DE JANEIRO|ENGENHO DE DENTRO":"13","RIO DE JANEIRO|CAMPO GRANDE":"05","RIO DE JANEIRO|BRAZ DE PINA":"26","RIO DE JANEIRO|PENHA CIRCULAR":"26","DUQUE DE CAXIAS|VILA GUANABARA":"30","RIO DE JANEIRO|FREGUESIA":"09","RIO DE JANEIRO|GUARATIBA":"02","RIO DE JANEIRO|IPANEMA":"17","RIO DE JANEIRO|CURICICA":"11","RIO DE JANEIRO|SAO CRISTOVAO":"12","RIO DE JANEIRO|CENTRO":"22","RIO DE JANEIRO|MARE":"25","DUQUE DE CAXIAS|VILA FLAVIA":"30","RIO DE JANEIRO|VIGARIO GERAL":"26","NITEROI|CENTRO":"03","MAGE|MAURIMARCIA":"01","DUQUE DE CAXIAS|CENTRO":"30","RIO DE JANEIRO|GALEAO":"25","RIO DE JANEIRO|BARRA DA TIJUCA":"07","RIO DE JANEIRO|PIEDADE":"14","QUEIMADOS|JARDIM EXCELCIOR":"27","NITEROI|FONSECA":"03","NOVA IGUACU|CENTRO":"33","NITEROI|ILHA DA CONCEICAO":"03","RIO DE JANEIRO|QUINTINO BOCAIUVA":"14","RIO DE JANEIRO|CORDOVIL":"26","RIO DE JANEIRO|BOTAFOGO":"19","RIO DE JANEIRO|CATUMBI":"23","DUQUE DE CAXIAS|FIGUEIRA":"31","RIO DE JANEIRO|LEBLON":"17","DUQUE DE CAXIAS|PARQUE DUQUE":"30","RIO DE JANEIRO|BENFICA":"12","RIO DE JANEIRO|SANTA CRUZ":"02","RIO DE JANEIRO|ANIL":"10","RIO DE JANEIRO|COELHO NETO":"24","RIO DE JANEIRO|MANGUINHOS":"25","RIO DE JANEIRO|RIACHUELO":"13","RIO DE JANEIRO|PILARES":"14","RIO DE JANEIRO|BOM SUCESSO":"25","QUEIMADOS|CENTRO":"27","RIO DE JANEIRO|COSMOS":"02","NILOPOLIS|PAIOL DE POLVORA":"29","NITEROI|BARRETO":"03","NOVA IGUACU|JARDIM SAO JOAO":"33","DUQUE DE CAXIAS|DUQUE DE CAXIAS":"31","NOVA IGUACU|SANTA EUGENIA":"33","RIO DE JANEIRO|CAJU":"12","DUQUE DE CAXIAS|JARDIM PRIMAVERA":"31","RIO DE JANEIRO|HIGIENOPOLIS":"14","SAO JOAO DE MERITI|PARQUE ANALANDIA":"28","RIO DE JANEIRO|FREGUESIA (JACAREPAG":"09","RIO DE JANEIRO|PAVUNA":"28","RIO DE JANEIRO|RECREIO DOS BANDEIRANTES":"08","NITEROI|INGA":"03","RIO DE JANEIRO|HUMAITA":"19","RIO DE JANEIRO|TAQUARA/PECHINCHA":"09","RIO DE JANEIRO|MEIER":"13","NITEROI|SERRA GRANDE":"04","RIO DE JANEIRO|RIBEIRA":"25","DUQUE DE CAXIAS|PARQUE BOA VISTA II":"30","DUQUE DE CAXIAS|JARDIM VINTE E CINCO DE AGOSTO":"30","QUEIMADOS|DISTRITO INDUSTRIAL":"27","RIO DE JANEIRO|CASCADURA":"21","DUQUE DE CAXIAS|JARDIM GRAMACHO":"30","RIO DE JANEIRO|OLARIA":"25","NITEROI|PIRATININGA":"04","RIO DE JANEIRO|JARDIM BOTANICO":"18","RIO DE JANEIRO|LARANJEIRAS":"20","DUQUE DE CAXIAS|JARDIM 25 DE AGOSTO":"30","RIO DE JANEIRO|ESTACIO":"15","DUQUE DE CAXIAS|MANTIQUIRA":"31","RIO DE JANEIRO|PACIENCIA":"02","DUQUE DE CAXIAS|PARQUE PAULISTA":"31","RIO DE JANEIRO|ANDARAI":"15","SAO JOAO DE MERITI|VILAR DOS TELES":"28","DUQUE DE CAXIAS|CHACARAS RIO-PETROPOLIS":"31","DUQUE DE CAXIAS|BAIRRO - PARQUE ELDORADO":"31","MAGE|CENTRO":"01","RIO DE JANEIRO|LAGOA":"17","RIO DE JANEIRO|SANTO CRISTO":"23","RIO DE JANEIRO|RIO COMPRIDO":"15","RIO DE JANEIRO|VAZ LOBO":"21","RIO DE JANEIRO|JARDIM GUANABARA":"25","RIO DE JANEIRO|CD NOVA":"23","RIO DE JANEIRO|BRAS DE PINA":"26","DUQUE DE CAXIAS|VILA SAO SEBASTIAO":"30","MESQUITA|BANCO DE AREIA":"29","RIO DE JANEIRO|VARGEM GRANDE":"11","SAO JOAO DE MERITI|JARDIM MERITI":"28","NITEROI|SAO FRANCISCO":"04","MAGE|CENTRO (SURUI)":"01","RIO DE JANEIRO|FLAMENGO":"20","RIO DE JANEIRO|JARDIM SULACAP":"06","RIO DE JANEIRO|VILA VALQUEIRE":"21","SAO JOAO DE MERITI|CENTRO":"28","RIO DE JANEIRO|STA CRUZ":"02","RIO DE JANEIRO|REALENGO":"06","NITEROI|LARGO DA BATALHA":"04","RIO DE JANEIRO|VISTA ALEGRE":"26","SAO JOAO DE MERITI|VILA SAO JOAO":"28","MESQUITA|CENTRO":"29","RIO DE JANEIRO|COLEGIO":"21","NITEROI|BADU":"04","NOVA IGUACU|CABUCU":"33","RIO DE JANEIRO|INHOAIBA":"02","NOVA IGUACU|AUSTIN":"32","RIO DE JANEIRO|SENADOR CAMARA":"06","RIO DE JANEIRO|CIDADE NOVA":"23","RIO DE JANEIRO|GUADALUPE":"24","RIO DE JANEIRO|CIDADE DE DEUS":"10","NILOPOLIS|CABUIS":"29","NITEROI|CAMBOINHAS":"04","RIO DE JANEIRO|TANQUE":"09","RIO DE JANEIRO|PARQUE ANCHIETA":"29","NILOPOLIS|CENTRO":"29","RIO DE JANEIRO|BANCARIOS":"25","RIO DE JANEIRO|TAUA":"25","NOVA IGUACU|MIGUEL COUTO":"32","DUQUE DE CAXIAS|VILA ROSARIO":"30","RIO DE JANEIRO|MARECHAL":"24","RIO DE JANEIRO|FREGUESIA (JACAREPAGUA)":"09","RIO DE JANEIRO|PECHINCHA":"10","NOVA IGUACU|JARDIM ALVORADA":"33","RIO DE JANEIRO|SAO CONRADO":"18","RIO DE JANEIRO|RECREIO":"08","RIO DE JANEIRO|CATETE":"20","NITEROI|ITACOATIARA":"04","RIO DE JANEIRO|BARROS FILHO":"24","NOVA IGUACU|JARDIM IGUACU":"33","NOVA IGUACU|POSSE":"32","RIO DE JANEIRO|PRACA DA BANDEIRA":"15","RIO DE JANEIRO|GLORIA":"20","MAGE|PIABETA VILA INHOMIRIM":"01","RIO DE JANEIRO|ROCINHA":"18","MAGE|VILA SERRANA (VILA INHOMIRIM)":"01","RIO DE JANEIRO|VILA DA PENHA (LARGO DO BICAO)":"26","RIO DE JANEIRO|RICARDO DE ALBUQUERQUE":"29","RIO DE JANEIRO|LEME":"16","RIO DE JANEIRO|GRAJAU":"15","DUQUE DE CAXIAS|SARACURUNA":"31","NITEROI|JURUJUBA":"04","MAGE|PIABETA":"01","RIO DE JANEIRO|DEODORO":"06","RIO DE JANEIRO|VILA DA PENHA":"26","RIO DE JANEIRO|URCA":"19","RIO DE JANEIRO|PARQUE COLUMBIA":"29","NOVA IGUACU|MOQUETA":"33","RIO DE JANEIRO|ANCHIETA":"28","BELFORD ROXO|LOTE XV":"29","DUQUE DE CAXIAS|VL SAO LUIS":"30","DUQUE DE CAXIAS|JARDIM LEAL":"30","DUQUE DE CAXIAS|GRAMACHO":"30","RIO DE JANEIRO|CONJUNTO NOVO MUNDO":"02","RIO DE JANEIRO|HEGIENOPOLIS":"13","RIO DE JANEIRO|MARECHAL HERMES":"24","RIO DE JANEIRO|IRAJA":"24","RIO DE JANEIRO|VASCO DA GAMA":"12","NITEROI|JACARE":"03","NOVA IGUACU|VILA CRISTA":"32","NOVA IGUACU|JARDIM IMPERIO":"33","RIO DE JANEIRO|GAVEA":"18","SAO JOAO DE MERITI|VENDA VELHA":"28","RIO DE JANEIRO|S CRISTOVAO":"12","DUQUE DE CAXIAS|VILA SANTA CRUZ":"31","RIO DE JANEIRO|PEDRA DE GUARATIBA":"02","RIO DE JANEIRO|VIDIGAL":"18","SAO JOAO DE MERITI|PARQUE ARARUAMA":"28","RIO DE JANEIRO|DEL CASTILHO":"14","SAO JOAO DE MERITI|TOMAZINHO":"28","SAO JOAO DE MERITI|AGOSTINHO PORTO":"28","NOVA IGUACU|JUSCELINO":"33","NOVA IGUACU|SANTA RITA":"32","NOVA IGUACU|DA LUZ":"33","DUQUE DE CAXIAS|CHACARAS RIO PETROPOLIS":"31","RIO DE JANEIRO|BARRA OLIMPICA":"09","RIO DE JANEIRO|GARDENIA AZUL":"10","BELFORD ROXO|BOM PASTOR":"29","MAGE|JARDIM DA PAZ (GUIA DE PACOBAI":"01","NITEROI|PENDOTIBA":"04","MAGE|VILA ESPERANCA":"01","SAO JOAO DE MERITI|EDEN":"28","RIO DE JANEIRO|LARGO DO MACHADO":"20","NOVA IGUACU|PARAISO":"33","RIO DE JANEIRO|INHAUMA":"14","DUQUE DE CAXIAS|VILA SAO LUIZ":"30","RIO DE JANEIRO|MARACANA":"15","DUQUE DE CAXIAS|PARADA ANGELICA":"31","NITEROI|MATAPACA":"04","NOVA IGUACU|PONTO CHIC":"32","RIO DE JANEIRO|JACARE":"13","DUQUE DE CAXIAS|PQ BOA VISTA II":"30","RIO DE JANEIRO|SENADOR VASCONCELOS":"05","RIO DE JANEIRO|SANTISSIMO":"05","BELFORD ROXO|SAO JORGE":"29","RIO DE JANEIRO|JARDIM AMERICA":"26","RIO DE JANEIRO|COSME VELHO":"20","RIO DE JANEIRO|VILA KOSMOS":"26","RIO DE JANEIRO|ILHA DO GOVERNADOR":"25","RIO DE JANEIRO|OSWALDO CRUZ":"21","BELFORD ROXO|SANTA AMELIA":"29","MESQUITA|VILA EMIL":"29","DUQUE DE CAXIAS|SANTA CRUZ DA SERRA":"31","RIO DE JANEIRO|BENTO RIBEIRO":"21","RIO DE JANEIRO|RIO CUMPRIDO":"06","RIO DE JANEIRO|PC DA BANDEIRA":"15","DUQUE DE CAXIAS|JD VINTE DE CINCO DE":"30","RIO DE JANEIRO|PADRE MIGUEL":"06","DUQUE DE CAXIAS|NOVA CAMPINAS":"31","DUQUE DE CAXIAS|VILA SARAPUI":"30","MAGE|POCO ESCURO (SANTO ALEIXO)":"01","RIO DE JANEIRO|BAIRRO BARRA DA TIJUCA":"07","DUQUE DE CAXIAS|PARQUE XEREM":"31","RIO DE JANEIRO|SEPETIBA":"02","BELFORD ROXO|AREIA BRANCA":"29","RIO DE JANEIRO|MAGALHAES BASTOS":"06","RIO DE JANEIRO|MARIA DA GRACA":"13","BELFORD ROXO|HELIOPOLIS":"29","DUQUE DE CAXIAS|JARDIM VINTE E CINCO":"30","RIO DE JANEIRO|CPO GRANDE":"05","NOVA IGUACU|KENNEDY":"32","MESQUITA|COSMORAMA":"29","DUQUE DE CAXIAS|JD GRAMACHO":"30","RIO DE JANEIRO|VILA ISABEL":"15","DUQUE DE CAXIAS|PRQ STA LUCIA":"31","DUQUE DE CAXIAS|DOS PEREIRAS":"31","DUQUE DE CAXIAS|PILAR":"31","SAO JOAO DE MERITI|SAO MATEUS":"28","DUQUE DE CAXIAS|XEREM":"31","RIO DE JANEIRO|CAMPINHO":"21","NITEROI|SANTA ROSA":"03","MAGE|FRAGOSO (VILA INHOMIRIM)":"01","RIO DE JANEIRO|PARADA DE LUCAS":"26","RIO DE JANEIRO|ILHA DE GUARATIBA":"01","DUQUE DE CAXIAS|OLAVO BILAC":"30","DUQUE DE CAXIAS|CHACARAS ARCAMPO":"31","RIO DE JANEIRO|JD AMERICA":"26","DUQUE DE CAXIAS|JARDIM NOSSA SENHORA DO CARMO":"31","NOVA IGUACU|JD IMPERIO":"33","NOVA IGUACU|JARDIM TROPICAL":"32","RIO DE JANEIRO|B TIJUCA":"07","DUQUE DE CAXIAS|25 DE AGOSTO":"30","MESQUITA|JUSCELINO":"29","RIO DE JANEIRO|SAO FRANCISCO XAVIER":"13","RIO DE JANEIRO|SAUDE":"23","RIO DE JANEIRO|TOMAS COELHO":"14","SAO JOAO DE MERITI|JD. METROPOLIS":"28","RIO DE JANEIRO|CIDADE UNIVERSITARIA":"25","DUQUE DE CAXIAS|JD 25 DE AGOSTO":"30","RIO DE JANEIRO|BOMSUCESSO":"25","DUQUE DE CAXIAS|CAPIVARI":"31","NITEROI|RIO DO OURO":"04","DUQUE DE CAXIAS|TAQUARA":"31","RIO DE JANEIRO|ENGENHO NOVO":"13","RIO DE JANEIRO|TURIACU":"21","NOVA IGUACU|VILA NOVA":"33","RIO DE JANEIRO|CAMORIM":"11","RIO DE JANEIRO|SAO FRANCISCO XAVIE":"13","MESQUITA|JACUTINGA":"29","NOVA IGUACU|RIACHAO":"32","DUQUE DE CAXIAS|VILA SAO JUDAS TADEU":"31","RIO DE JANEIRO|ENCANTADO":"14","DUQUE DE CAXIAS|ITATIAIA":"30","RIO DE JANEIRO|ALTO DA BOA VISTA":"15","BELFORD ROXO|PARQUE FLORESTA":"29","DUQUE DE CAXIAS|CHACRINHA":"30","RIO DE JANEIRO|LINS DE VASCONCELOS":"13","NOVA IGUACU|CAONZE":"33","NITEROI|.":"03","NILOPOLIS|OLINDA":"29","MAGE|FRAGOSO":"01","RIO DE JANEIRO|BAIRRO - SANTA CRUZ":"02","NOVA IGUACU|JARDIM GUANDU":"33","SAO JOAO DE MERITI|PARQUE JURITI":"28","NILOPOLIS|NOSSA SENHORA DE FATIMA":"29","BELFORD ROXO|NOVA AURORA":"29","RIO DE JANEIRO|BAIRRO - OLARIA":"25","RIO DE JANEIRO|ROCHA":"13","NOVA IGUACU|PARQUE ROSARIO":"32","SAO JOAO DE MERITI|JARDIM METROPOLE":"28","RIO DE JANEIRO|VICENTE DE CARVALHO":"26","NOVA IGUACU|KM 32":"33","BELFORD ROXO|JARDIM BRASIL":"29","RIO DE JANEIRO|JARDIM CARIOCA":"25","MAGE|PIABETA (VILA INHOMIRIM)":"01","SAO JOAO DE MERITI|GRANDE RIO":"28","DUQUE DE CAXIAS|CHACARAS RIO PETROPO":"31","QUEIMADOS|QUEIMADOS":"27","QUEIMADOS|SARAPO":"27","NOVA IGUACU|RODILANDIA":"33","SAO JOAO DE MERITI|COELHO DA ROCHA":"28","RIO DE JANEIRO|REC BANDEIRANTES":"08","DUQUE DE CAXIAS|PARQUE LAFAIETE":"30","RIO DE JANEIRO|ILHA GOVERNADOR":"25","NITEROI|PONTA DAREIA":"03","RIO DE JANEIRO|COCOTA":"25","RIO DE JANEIRO|MENDANHA":"05","RIO DE JANEIRO|RECREIO DOS BANDEIR":"08","RIO DE JANEIRO|BARRA":"07","DUQUE DE CAXIAS|,":"31","NITEROI|SAO LOURENCO":"03","NITEROI|SAPE":"04","RIO DE JANEIRO|FREGUESIA (ILHA DO GOVERNADOR)":"25","BELFORD ROXO|JARDIM BOM PASTOR":"29","DUQUE DE CAXIAS|BAIRRO - JARDIM PRIMAVERA":"31","NILOPOLIS|CABRAL":"29","QUEIMADOS|PARQUE IPANEMA":"27","RIO DE JANEIRO|QUINTINO":"14","RIO DE JANEIRO|GARDENIA AZUL JPA":"10","MAGE|PIABETA (INHOMIRIM)":"01","DUQUE DE CAXIAS|VILA SAO LUIS":"30","RIO DE JANEIRO|ABOLICAO":"14","DUQUE DE CAXIAS|PARQUE ELDORADO":"31","NOVA IGUACU|MORRO AGUDO":"32","NOVA IGUACU|RANCHO NOVO":"32","SAO JOAO DE MERITI|JARDIM OLAVO BILAC":"28","RIO DE JANEIRO|IMPERIAL DE S CRISTOVAO":"12","SAO JOAO DE MERITI|VILA ROSALI":"28","RIO DE JANEIRO|SAMPAIO":"13","NITEROI|MACEIO":"04","DUQUE DE CAXIAS|IMBARIE":"31","SAO JOAO DE MERITI|VILA TIRADENTES":"28","MAGE|JARDIM GANDE":"01","NOVA IGUACU|LAFAIETE":"33","NITEROI|MARAVISTA":"04","RIO DE JANEIRO|PRACA SECA":"21","DUQUE DE CAXIAS|VILA CANAAN":"31","NOVA IGUACU|METROPOLE":"32","DUQUE DE CAXIAS|JARDIM ANHANGA":"31","MAGE|PIABETA INHOMIRIM":"01","DUQUE DE CAXIAS|VL ACTURA":"31","SAO JOAO DE MERITI|CENTRODE SAO JOAO DE MERITI":"28","RIO DE JANEIRO|CAMPO GARNDE":"05","RIO DE JANEIRO|CACUIA":"25","RIO DE JANEIRO|FREGUESIA JACAREPAG":"09","RIO DE JANEIRO|HIGIENA POLIS":"14","RIO DE JANEIRO|CAXAMBI":"14","RIO DE JANEIRO|MEYER":"13","NOVA IGUACU|ROSA DOS VENTOS":"33","RIO DE JANEIRO|FREGUESIA / JACAREPAGUA":"09","RIO DE JANEIRO|CAMPO DOS AFONSOS":"21","RIO DE JANEIRO|VILA MILITAR":"06","NOVA IGUACU|IGUACU":"33","RIO DE JANEIRO|JD CARIOCA":"25","MESQUITA|CHATUBA":"29","RIO DE JANEIRO|CASTELO":"22","NILOPOLIS|SANTA RITA":"29","NITEROI|PIRATINGA":"04","NITEROI|MARIA PAULA":"04","DUQUE DE CAXIAS|VILA LEOPOLDINA":"30","RIO DE JANEIRO|SANTA TERESA":"23","MAGE|FIGUEIRA":"01","NOVA IGUACU|VILA DE CAVA":"32","NITEROI|PONTA DA AREIA":"03","NOVA IGUACU|VILA GUIMARAES":"32","RIO DE JANEIRO|COMENDADOR SOARES":"22","NOVA IGUACU|PRATA":"32","RIO DE JANEIRO|PORTUGUESA":"25","BELFORD ROXO|DOS FERREIRAS":"29","MAGE|CENTRO (VILA INHOMIRIM)":"01","BELFORD ROXO|XAVANTES":"29","RIO DE JANEIRO|VIG GERAL":"26","RIO DE JANEIRO|SENADOR CAMAR":"06","DUQUE DE CAXIAS|PRQ URUGUAIANA":"31","DUQUE DE CAXIAS|CHACARA RIO PETROPOLIS":"31","SAO JOAO DE MERITI|PQ NOVO RIO":"28","NOVA IGUACU|CERAMICA":"32","RIO DE JANEIRO|TUBIACANGA":"25","DUQUE DE CAXIAS|ARQUE BOM RETIRO":"31","SAO JOAO DE MERITI|SAO JOAO DE MERITI":"28","SAO JOAO DE MERITI|JARDIM SANTO ANTONIO":"28","RIO DE JANEIRO|HONORIO GURGEL":"21","NITEROI|CHARITAS":"04","DUQUE DE CAXIAS|JARDIM SANTANA DO PILAR":"31","RIO DE JANEIRO|ACARI":"24","NOVA IGUACU|NOVA IGUACU":"21","SAO JOAO DE MERITI|ENGENHEIRO BELFORD":"28","SAO JOAO DE MERITI|JARDIM JOSE BONIFACIO":"28","RIO DE JANEIRO|VL ISABEL":"15","DUQUE DE CAXIAS|CAMPOS ELISIOS":"31","DUQUE DE CAXIAS|CHACARAS RIOPETROPOLIS":"31","NITEROI|SANTA BARBARA":"04","RIO DE JANEIRO|HIGIRNOPOLIS":"14","RIO DE JANEIRO|RECREIO DO BANDEIRANTES":"08","MESQUITA|BNH":"29","SAO JOAO DE MERITI|JD MERITI":"28","SAO JOAO DE MERITI|JD JOSE BONIFACIO/VILAR DOS TE":"28","NOVA IGUACU|CAMPO ALEGRE":"33","MESQUITA|ROCHA SOBRINHO":"29","RIO DE JANEIRO|SHOPPING METROPOLITANO JACAREP":"09","DUQUE DE CAXIAS|JARDIM BALNEARIO ANA CLARA":"31","RIO DE JANEIRO|FREGUESIAJACAREPAGUA":"09","RIO DE JANEIRO|JD BOTANICO":"18","RIO DE JANEIRO|BRAZ PINA":"26","BELFORD ROXO|BELFORD ROXO":"29","MESQUITA|SANTO ELIAS":"29","NILOPOLIS|NOVA CIDADE":"29","DUQUE DE CAXIAS|LAGUNA E DOURADOS":"30","RIO DE JANEIRO|MANGUEIRA":"12","RIO DE JANEIRO|CACHANBI":"14","QUEIMADOS|VILA CAMARIM":"27","SAO JOAO DE MERITI|PARQUE BARRETO":"28","RIO DE JANEIRO|BARRA DE TIJUCA":"07","MAGE|PARQUE SAYONARA (VILA INHOMIRI":"01","MAGE|VILA INHOMIRIM":"01","NILOPOLIS|NILOPOLIS":"29","BELFORD ROXO|FARRULA":"29","DUQUE DE CAXIAS|.":"31","DUQUE DE CAXIAS|ENGENHO DO PORTO":"30","RIO DE JANEIRO|AGUA SANTA":"14","DUQUE DE CAXIAS|SANTO ANTONIO":"31","NITEROI|BOA VIAGEM":"03","NITEROI|NITEROI":"03","NOVA IGUACU|ADRIANOPOLIS":"32","QUEIMADOS|TRES FONTES":"27","DUQUE DE CAXIAS|SAO LUIS":"30","DUQUE DE CAXIAS|VILA BERNADETE":"31","SAO JOAO DE MERITI|PAVUNA":"28","RIO DE JANEIRO|BARRA OLIMPICA/JACAREPAGUA":"09","QUEIMADOS|JARDIM RIACHAO":"27","RIO DE JANEIRO|PR BOTAFOGO":"19","RIO DE JANEIRO|AEROPORTO":"07","DUQUE DE CAXIAS|VILA OURO PRETO":"30","DUQUE DE CAXIAS|VILA SANTA ALICE":"31","RIO DE JANEIRO|RCR DOS BANDEIRANTE":"08","RIO DE JANEIRO|S CRUZ":"02","RIO DE JANEIRO|CMAPO GRANDE":"05","DUQUE DE CAXIAS|VILA MERETI":"30","NITEROI|FATIMA":"03","RIO DE JANEIRO|COSTA BARROS":"24","NITEROI|VITAL BRASIL":"03","RIO DE JANEIRO|MONERO":"25","RIO DE JANEIRO|STO CRISTO":"23","MAGE|SANTO ALEIXO":"01","RIO DE JANEIRO|CENTRAL DO BRASIL":"26","DUQUE DE CAXIAS|VILA NOSSA SENHORA DAS GRACAS":"31","DUQUE DE CAXIAS|PARQUE CHACRINHA":"30","RIO DE JANEIRO|PENHA CIRC":"26","RIO DE JANEIRO|BARRA TIJUCA":"07","DUQUE DE CAXIAS|JARDIM PIRATININGA":"31","RIO DE JANEIRO|VL VALQUEIRE":"21","SAO JOAO DE MERITI|PQ JURITI":"28","QUEIMADOS|VILA DO TINGUA":"27","NOVA IGUACU|JARDIM PERNAMBUCO":"33","RIO DE JANEIRO|TAGUARA":"09","MAGE|PARQUE DO IMPERADOR":"01","MAGE|BRITADOR (SANTO ALEIXO)":"01","RIO DE JANEIRO|BONSUSESSO":"21","RIO DE JANEIRO|GAMBOA":"23","BELFORD ROXO|VL STA TERESA":"29","RIO DE JANEIRO|RCR BANDEIRANTES":"08","NOVA IGUACU|NOVA IGUAU":"33","QUEIMADOS|CAMPO ALEGRE":"27","NOVA IGUACU|MARCO II":"33","RIO DE JANEIRO|MADURIERA":"21","NOVA IGUACU|PARQUE ANTARTICA":"32","RIO DE JANEIRO|SINELANDIA/CENTRO":"22","NOVA IGUACU|DA VIGA":"32","NITEROI|VILA PROGRESSO":"04","MAGE|VILA CARVALHO VILA I":"01","RIO DE JANEIRO|R MIRANDA":"21","RIO DE JANEIRO|BAIRRO - SAMPAIO":"13","RIO DE JANEIRO|RECREIO BANDEIRANTES":"08","NOVA IGUACU|MARAPICU":"33","NOVA IGUACU|.":"33","DUQUE DE CAXIAS|JD VINTE CINCO AGOS":"30","DUQUE DE CAXIAS|CAXIAS":"30","MAGE|VILA CARVALHO (VILA INHOMIRIM)":"01","MAGE|CIDADE HORACIO VILA":"01","BELFORD ROXO|JARDIM AMERICA":"29","RIO DE JANEIRO|JARDIM BANGU":"06","RIO DE JANEIRO|VL DA PENHA":"26","DUQUE DE CAXIAS|PARQUE DUQUE DE CAXIAS":"30","DUQUE DE CAXIAS|CHACARAS RIOPETROPO":"31","RIO DE JANEIRO|IMPERIAL DE S CRIST":"12","DUQUE DE CAXIAS|JD VINTE CINCO AGOST":"30","BELFORD ROXO|BARRO VERMELHO":"29","SAO JOAO DE MERITI|VL ROSALI":"28","RIO DE JANEIRO|CACUIA - ILHA DO GOVERNADOR":"25","BELFORD ROXO|NOVA PIAM":"29","RIO DE JANEIRO|BAIRRO - TODOS OS SANTOS":"13","NITEROI|ENGENHO DO MATO":"04","SAO JOAO DE MERITI|BAIRRO - CENTRO":"28","QUEIMADOS|SAO MIGUEL":"27","RIO DE JANEIRO|DIL CASTILHO":"21","RIO DE JANEIRO|ENGENHO DE DENT":"13","RIO DE JANEIRO|FREGUESIA JACAREPAGU":"09","RIO DE JANEIRO|GALPAO RIACHUELO":"13","ITABORAI|CENTRO":"03","BELFORD ROXO|NOSSA SENHORA DE FATIMA":"29","RIO DE JANEIRO|BARRA DE GUARATIBA":"02","RIO DE JANEIRO|RICARDO DE ALBUQUERQ":"28"},"fleet":[{"p":"AMV6C42","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"PENHA","per":"NOITE","fixa":800,"var":0},{"p":"BWE7D70","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"PAVUNA / NILOPOLIS / BELFORD ROXO","per":"NOITE","fixa":650,"var":0},{"p":"BWH7F13","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"CENTRO RIO","per":"NOITE","fixa":510,"var":10},{"p":"BWT6B28","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"DIA","fixa":650,"var":0},{"p":"CKT3D87","t":"TOCO","kg":6000,"m3":36,"ent":25,"rota":"DIVERSOS","per":"NOITE","fixa":800,"var":0},{"p":"CXA4J27","t":"IVECO BAU","kg":2400,"m3":10,"ent":18,"rota":"","per":"DIA","fixa":800,"var":0},{"p":"EUX4596","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"GOS1E13","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"BARRA DA TIJUCA","per":"NOITE","fixa":370,"var":11},{"p":"GVI2I22","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DUQUE DE CAXIAS","per":"NOITE","fixa":800,"var":0},{"p":"HNF0A44","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"NOITE","fixa":670,"var":0},{"p":"HOA1G36","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"NOITE","fixa":800,"var":0},{"p":"HOA1G48","t":"TOCO","kg":6000,"m3":36,"ent":25,"rota":"DIVERSOS","per":"NOITE","fixa":800,"var":0},{"p":"JFQ4808","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"CENTRO DO RIO - PARTE DE FORA","per":"NOITE","fixa":800,"var":0},{"p":"JJZ1F13","t":"TRUCK","kg":12000,"m3":55,"ent":20,"rota":"DUQUE DE CAXIAS - PARTE ALTA(CAÇULA)","per":"NOITE","fixa":800,"var":0},{"p":"KFW3947","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"MEIER","per":"NOITE","fixa":700,"var":0},{"p":"KMS6F50","t":"TRUCK","kg":12000,"m3":55,"ent":20,"rota":"DIVERSOS","per":"NOITE","fixa":760,"var":0},{"p":"KMY5448","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"RECREIO DOS BANDEIRANTES","per":"NOITE","fixa":650,"var":0},{"p":"KNV2351","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"ILHA DO GOVERNADOR","per":"NOITE","fixa":720,"var":0},{"p":"KPC9A26","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"QUEIMADOS","per":"NOITE","fixa":680,"var":0},{"p":"KPG6G23","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"","per":"NOITE","fixa":210,"var":9.5},{"p":"KPW0I85","t":"IVECO BAU","kg":1900,"m3":10,"ent":18,"rota":"BOTAFOGO","per":"","fixa":390,"var":10},{"p":"KPW7B33","t":"KIA BONGO","kg":1500,"m3":10,"ent":18,"rota":"CAMPO GRANDE","per":"NOITE","fixa":630,"var":0},{"p":"KPY5E93","t":"IVECO BAU","kg":1900,"m3":10,"ent":18,"rota":"COPACABANA","per":"DIA","fixa":370,"var":10.5},{"p":"KTJ5180","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"NITEROI - CENTRO","per":"NOITE","fixa":800,"var":0},{"p":"KVI6930","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DUQUE DE CAXIAS - ROTA PARTE ALTA","per":"DIA","fixa":800,"var":0},{"p":"KVK7I33","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"RAMOS / OLARIA /BONSUCESSO","per":"NOITE","fixa":700,"var":0},{"p":"KVY7E89","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"KWF5B05","t":"KIA BONGO","kg":1500,"m3":10,"ent":18,"rota":"DIVERSOS","per":"NOITE","fixa":600,"var":0},{"p":"KWK7I47","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"KWP6G68","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"DIA","fixa":800,"var":0},{"p":"KXB6F75","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"MEIER","per":"NOITE","fixa":780,"var":0},{"p":"KYJ3C92","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"MERCADÃO - MADUREIRA","per":"NOITE","fixa":800,"var":0},{"p":"KYN0I16","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"SÃO CRISTOVÃO","per":"NOITE","fixa":760,"var":0},{"p":"KYP6F82","t":"KIA BONGO","kg":1500,"m3":10,"ent":18,"rota":"DIVERSOS","per":"NOITE","fixa":550,"var":0},{"p":"KYT1865","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DUQUE DE CAXIAS - CENTRO","per":"","fixa":720,"var":0},{"p":"KZW3H11","t":"IVECO BAU","kg":1900,"m3":10,"ent":18,"rota":"PENHA - PRODUÇÃO","per":"NOITE","fixa":330,"var":9.5},{"p":"LAF5468","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"JACAREPAGUA","per":"NOITE","fixa":650,"var":0},{"p":"LAX1I74","t":"TRUCK","kg":12000,"m3":55,"ent":20,"rota":"DIVERSOS","per":"NOITE","fixa":800,"var":0},{"p":"LCI9256","t":"TRUCK","kg":12000,"m3":55,"ent":20,"rota":"DIVERSOS","per":"NOITE","fixa":800,"var":0},{"p":"LCM7B99","t":"IVECO BAU","kg":1900,"m3":10,"ent":18,"rota":"SÃO JOÃO DE MERITI","per":"NOITE","fixa":630,"var":0},{"p":"LSX1880","t":"3/4 RAMPA","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"NOITE","fixa":830,"var":0},{"p":"LIE6F12","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"NITERÓI PIRATININGA","per":"NOITE","fixa":800,"var":0},{"p":"LJA2E22","t":"TRUCK","kg":12000,"m3":55,"ent":20,"rota":"DIVERSOS","per":"NOITE","fixa":800,"var":0},{"p":"LJI9745","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"JACAREPAGUA","per":"DIA","fixa":650,"var":0},{"p":"LJM5628","t":"TOCO","kg":6000,"m3":36,"ent":25,"rota":"DIVERSOS","per":"DIA","fixa":650,"var":0},{"p":"LKK1G13","t":"TOCO","kg":6000,"m3":36,"ent":25,"rota":"DIVERSOS","per":"NOITE","fixa":800,"var":0},{"p":"LLE1E30","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"MADUREIRA","per":"","fixa":500,"var":10},{"p":"LLN4E96","t":"KIA BONGO","kg":1500,"m3":10,"ent":18,"rota":"BARRA DA TIJUCA","per":"DIA","fixa":330,"var":9.5},{"p":"LLY8H41","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"LLY9J41","t":"IVECO BAU","kg":1900,"m3":10,"ent":18,"rota":"LEME /LEBLON - ROCINHA","per":"NOITE","fixa":350,"var":11},{"p":"LNA4A09","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"DIA","fixa":730,"var":0},{"p":"LNC9355","t":"TOCO","kg":6000,"m3":36,"ent":25,"rota":"DIVERSOS","per":"DIA","fixa":800,"var":0},{"p":"LSK5C06","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"DIA","fixa":550,"var":0},{"p":"LPZ9F54","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"LQA4I43","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"NOITE","fixa":760,"var":0},{"p":"LQG1H30","t":"IVECO BAU","kg":1900,"m3":10,"ent":18,"rota":"","per":"NOITE","fixa":720,"var":0},{"p":"LQM9J38","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"LQT6B22","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"LRC4G26","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"LRU1D35","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"DIA","fixa":570,"var":0},{"p":"LSL1C93","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"TIJUCA","per":"DIA","fixa":350,"var":10},{"p":"LTD0413","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"NOVA IGUAÇU","per":"NOITE","fixa":800,"var":0},{"p":"MQS5G32","t":"TOCO","kg":6000,"m3":36,"ent":25,"rota":"DIVERSOS","per":"","fixa":650,"var":0},{"p":"MTC1H85","t":"KIA BONGO","kg":1500,"m3":10,"ent":18,"rota":"TIJUCA - CARRO DE APOIO","per":"","fixa":580,"var":0},{"p":"MTK7I78","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"BANGU","per":"DIA","fixa":750,"var":0},{"p":"NTW1B13","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"PPY9G84","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"","fixa":210,"var":9.5},{"p":"PUC1C85","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"PVC3J98","t":"3/4","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"NOITE","fixa":800,"var":0},{"p":"TDT6D47","t":"FIORINO","kg":500,"m3":2.5,"ent":12,"rota":"DIVERSOS","per":"NOITE","fixa":210,"var":9.5},{"p":"PYL8C01","t":"3/4 FROTA","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"","fixa":0,"var":0},{"p":"PYP7H95","t":"TRUCK FROTA","kg":12000,"m3":55,"ent":20,"rota":"DIVERSOS","per":"","fixa":0,"var":0},{"p":"QQF8F51","t":"TOCO FROTA","kg":6000,"m3":36,"ent":25,"rota":"DIVERSOS","per":"","fixa":0,"var":0},{"p":"QUV9F84","t":"3/4 FROTA","kg":3500,"m3":20,"ent":25,"rota":"DIVERSOS","per":"","fixa":0,"var":0},{"p":"KZE2G72","t":"KIA BONGO","kg":1500,"m3":10,"ent":18,"rota":"BARRA DA TIJUCA","per":"","fixa":550,"var":0}]};
+const KEY='roteirizador-rio-v2';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
+const pad2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addD=n=>{const d=today();d.setDate(d.getDate()+n);return ymd(d)};
+const dd=s=>{const d=pd(s);return d?Math.round((d-today())/864e5):null};
+const fmtD=s=>{const d=pd(s);return d?pad2(d.getDate())+'/'+pad2(d.getMonth()+1):'—'};
+const br2ymd=s=>{const m=String(s||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(!m)return'';const y=m[3].length===2?'20'+m[3]:m[3];return y==='2050'?'':y+'-'+pad2(m[2])+'-'+pad2(m[1])};
+const num=s=>parseFloat(String(s||'0').trim().replace(/\./g,'').replace(',','.'))||0;
+const kg=n=>Math.round(n).toLocaleString('pt-BR')+' kg';
+const nowStr=()=>{const d=new Date();return fmtD(ymd(d))+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
+const ESCN=["Magé / Piabeta", "Guaratiba / Santa Cruz / Sepetiba", "Niterói parte de baixo", "Niterói parte de cima", "Campo Grande", "Bangu / Realengo / Padre Miguel", "Barra da Tijuca", "Recreio", "Taquara", "Jacarepaguá I", "Jacarepaguá II", "São Cristóvão / Caju / Benfica / Vasco da Gama", "Méier", "Del Castilho / Cachambi", "Tijuca", "Copacabana", "Leblon / Ipanema", "Leblon / Gávea", "Botafogo", "Botafogo / Flamengo", "Madureira", "Centro do Rio", "Centro do Rio II", "Madureira II", "Ramos / Bonsucesso / Ilha", "Penha", "Queimados", "Meriti / Pavuna / Anchieta", "Nilópolis / Mesquita / Belford", "Caxias parte baixa", "Caxias parte alta", "Nova Iguaçu I", "Nova Iguaçu II"];
+const ZN=['Magé','Zona Oeste','Niterói','Niterói','Zona Oeste','Zona Oeste','Barra/Jacarepaguá','Barra/Jacarepaguá','Barra/Jacarepaguá','Barra/Jacarepaguá','Barra/Jacarepaguá','Centro/Tijuca','Méier','Méier','Centro/Tijuca','Zona Sul','Zona Sul','Zona Sul','Zona Sul','Zona Sul','Subúrbio','Centro/Tijuca','Centro/Tijuca','Subúrbio','Leopoldina','Leopoldina','Baixada','Baixada','Baixada','Caxias','Caxias','Baixada','Baixada'];
+const ONDA0={"01": 1, "02": 1, "03": 1, "04": 1, "05": 1, "06": 2, "07": 1, "08": 1, "09": 2, "10": 2, "11": 2, "12": 2, "13": 3, "14": 3, "15": 2, "16": 1, "17": 1, "18": 1, "19": 1, "20": 1, "21": 3, "22": 2, "23": 2, "24": 3, "25": 3, "26": 3, "27": 2, "28": 3, "29": 3, "30": 3, "31": 2, "32": 2, "33": 2};const KM={"01": 40, "02": 50, "03": 35, "04": 50, "05": 38, "06": 28, "07": 35, "08": 45, "09": 28, "10": 27, "11": 35, "12": 20, "13": 17, "14": 14, "15": 25, "16": 33, "17": 38, "18": 38, "19": 30, "20": 28, "21": 10, "22": 25, "23": 23, "24": 8, "25": 15, "26": 10, "27": 30, "28": 5, "29": 10, "30": 15, "31": 20, "32": 20, "33": 22};
+const OH={1:'07:30',2:'08:30',3:'09:30'};
+const ESC0=ESCN.map((nome,i)=>({n:pad2(i+1),nome,zona:ZN[i],cor:i<12?'VERMELHA':i<24?'AMARELA':'VERDE',onda:ONDA0[pad2(i+1)]||2}));
+const ondaOf=l=>Math.min(...l.esc.map(e=>+(S.esc.find(x=>x.n===e)?.onda||ONDA0[e]||2)));
+const FIX={"KTJ5180": "03", "KWF5B05": "03", "LLY8H41": "03", "LIE6F12": "04", "PVC3J98": "05", "HOA1G36": "05", "QUV9F84": "01", "CXA4J27": "02", "KVY7E89": "02", "MTK7I78": "06", "LLN4E96": "07", "GOS1E13": "07", "KMY5448": "08", "LJI9745": "09", "KWK7I47": "09", "LAF5468": "10,11", "LPZ9F54": "10,11", "KYN0I16": "12", "KXB6F75": "13", "KFW3947": "14", "LSL1C93": "15", "MTC1H85": "15", "KPY5E93": "16", "LLY9J41": "17,18", "KPW0I85": "19,20", "LLE1E30": "21,24", "KYJ3C92": "21,24", "BWH7F13": "22,23", "JFQ4808": "22,23", "KNV2351": "25", "KVK7I33": "25", "KZW3H11": "26", "AMV6C42": "26", "KPC9A26": "27", "LQA4I43": "28", "BWE7D70": "29", "GVI2I22": "30", "KYT1865": "30", "KVI6930": "31", "JJZ1F13": "31", "LQT6B22": "31", "LTD0413": "32,33", "EUX4596": "32,33"};
+const BRES={KTJ5180:'CENTRO',KWF5B05:'-CENTRO',LLY8H41:'-CENTRO',PVC3J98:'CEP<=59',HOA1G36:'CEP>59'};
+const FLEET0=()=>D.fleet.map(f=>Object.assign({},f,{ent:ENT[f.t]||f.ent,fix:FIX[f.p]||'',bres:BRES[f.p]||'',disp:f.per==='NOITE'||!!FIX[f.p]}));
+const CFGV=4;const FIOMAX=120;const TOL=1.1;const ENT={'FIORINO':30,'IVECO BAU':30,'KIA BONGO':25,'3/4':35,'3/4 RAMPA':35,'3/4 FROTA':35,'TOCO':25,'TOCO FROTA':25,'TRUCK':20,'TRUCK FROTA':20};
+const bOk=(v,n)=>{const r=String(v.bres||'').trim();if(!r)return true;const cm=r.match(/^CEP\s*(<=|>)\s*(\d+)$/i);if(cm){const c=String(n.cep||'').replace(/\D/g,'');if(c.length<5)return true;const x=+c.slice(3,5);return cm[1]==='<='?x<=+cm[2]:x>+cm[2]}const neg=r.startsWith('-');const L=r.replace(/^-/,'').split(',').map(x=>norm(x)).filter(Boolean);const hit=L.some(x=>norm(n.bairro).startsWith(x));return neg?!hit:hit};
+const RULES={"city": {"BELFORD ROXO": "29", "NILOPOLIS": "29", "MESQUITA": "29", "SAO JOAO DE MERITI": "28", "MAGE": "01", "QUEIMADOS": "27"}, "bai": {"RIO DE JANEIRO|SANTA CRUZ": "02", "RIO DE JANEIRO|SEPETIBA": "02", "RIO DE JANEIRO|CAJU": "12", "RIO DE JANEIRO|BENFICA": "12", "RIO DE JANEIRO|VASCO DA GAMA": "12", "RIO DE JANEIRO|BANGU": "06", "RIO DE JANEIRO|REALENGO": "06", "RIO DE JANEIRO|PADRE MIGUEL": "06", "RIO DE JANEIRO|DEODORO": "06", "RIO DE JANEIRO|MAGALHAES BASTOS": "06", "RIO DE JANEIRO|JARDIM SULACAP": "06", "RIO DE JANEIRO|PAVUNA": "28", "RIO DE JANEIRO|RICARDO DE ALBUQUERQU": "28", "RIO DE JANEIRO|ANCHIETA": "28", "RIO DE JANEIRO|RAMOS": "25", "RIO DE JANEIRO|OLARIA": "25", "RIO DE JANEIRO|BONSUCESSO": "25", "RIO DE JANEIRO|ILHA DO GOVERNADOR": "25", "RIO DE JANEIRO|COCOTA": "25", "NITEROI|CENTRO": "03", "NITEROI|ICARAI": "03", "NITEROI|BARRETO": "03", "NITEROI|FONSECA": "03", "NITEROI|SANTA ROSA": "03", "NITEROI|SAO LOURENCO": "03", "NITEROI|ILHA DA CONCEICAO": "03", "NITEROI|INGA": "03", "NITEROI|MARIA PAULA": "04", "NITEROI|PENDOTIBA": "04", "NITEROI|SAPE": "04", "NITEROI|BADU": "04", "NITEROI|SAO FRANCISCO": "04", "NITEROI|LARGO DA BATALHA": "04", "NITEROI|PIRATININGA": "04", "NITEROI|ITAIPU": "04"}};
+function ruleEsc(cidade,bairro){const c=norm(cidade),b=norm(bairro).slice(0,20);if(c==='RIO DE JANEIRO'&&b.includes('GUARATIBA'))return'02';if(c==='RIO DE JANEIRO'&&b.includes('SULACAP'))return'06';return RULES.bai[c+'|'+b]||RULES.city[c]||''}
+const OCR={"01": ["ent", "Entrega realizada"], "02": ["ent", "Merc entregue-inform via celular"], "03": ["comp", "Entrega realizada comprovante retido"], "04": ["desc", "Destinatario retira"], "06": ["nao", "Destinat alega pedido cancelad"], "07": ["desc", "Aguardando descarregamento no destinatario"], "08": ["nao", "Dest alega merc desac c/pedido"], "09": ["nao", "Destinat ausente/fechado"], "10": ["nao", "Ender destinat nao localizado"], "12": ["prog", "Area de risco"], "13": ["prog", "Entrega prejudicada p/horario"], "14": ["nao", "Aguardando agendamento pelo cliente"], "15": ["prog", "Entrega agendada pelo cliente"], "16": ["nao", "Carga nao transferida devido ao fluxo"], "18": ["div", "Troca de volume"], "19": ["nao", "Endereco errado por erro de nf"], "20": ["nao", "Endereco errado por erro de digitacao"], "21": ["nao", "Recusa-cliente informa falta de espaco recebimento"], "22": ["prog", "Recusa-apresentacao fora da janela de recebimento"], "23": ["div", "Recusa-apresentado fora do padrao de recebimento"], "24": ["nao", "Transp redespacho nao faz a praca"], "25": ["div", "Recusa no destino por avaria"], "26": ["nao", "Nota fiscal entregue"], "27": ["prog", "Mercadoria nao roteirizada"], "28": ["nao", "Entrega com ressalva"], "29": ["nao", "Cliente em recesso"], "31": ["prog", "Entrega programada"], "38": ["div", "Recusa no destino por falta de mercadoria"], "39": ["nao", "Pendencia de coleta"], "40": ["nao", "Baixa manual 5s"], "41": ["nao", "Anexado comprovante de entrega complementar"], "42": ["nao", "Rcc (ceva)"], "44": ["nao", "Carta de isencao"], "49": ["div", "Extravio de mercadoria"], "50": ["div", "Falta de mercadoria"], "51": ["prog", "Sobra de mercadoria"], "53": ["div", "Mercadoria avariada"], "55": ["nao", "Carga sinistrada"], "56": ["nao", "Apreensao fiscal"], "57": ["prog", "Conferencia de plataforma"], "61": ["prog", "Atraso de transferencia"], "62": ["prog", "Atraso por veiculo em manutencao / quebra"], "63": ["prog", "Veiculo quebrado (coleta/entrega)"], "70": ["nao", "Aguardando liberacao cobranca"], "71": ["div", "Mercadoria em processo de indenizacao"], "72": ["nao", "Devolucao autorizada"], "73": ["nao", "Entrega de devolucao"], "77": ["nao", "Transp aguard tratativa do embarcador"], "78": ["nao", "Becton dickinson - informativo de lacres"], "80": ["prog", "Manifestacoes / local com acesso bloqueado"], "81": ["nao", "Emissao pos horario de corte"], "82": ["nao", "Agendamento em transferencia"], "85": ["nao", "De acordo com a tratativa"], "86": ["nao", "Desacordo com a tratativa"], "88": ["nao", "Notificacao de debito enviada ao setor"], "90": ["prog", "Liberada pela cobranca"], "91": ["nao", "Mercadoria indenizada"], "93": ["nao", "Ctrc emit p/efeito frete/icms"], "94": ["prog", "Conhecimento substituido"], "96": ["nao", "Mercadoria devolvida"], "98": ["prog", "Pendencia solucionada"], "17": ["nao", "Subcontrato / redespacho"], "59": ["prog", "Chegada na unidade"], "58": ["prog", "Em transito com destino a unidade"], "69": ["prog", "Chegada na unidade"]};
+const HOLD=Object.fromEntries(Object.entries(OCR).filter(([k,v])=>v[0]==="nao").map(([k,v])=>[k,v[1]]));
+const DIV=new Set(Object.keys(OCR).filter(k=>OCR[k][0]==='div'));
+const REENT=new Set(['12','13','22']);
+
+function sample(){
+  let s=20261209;const r=()=>(s=s*16807%2147483647)/2147483647;const pick=a=>a[Math.floor(r()*a.length)];
+  const byE={};Object.entries(D.bai).forEach(([k,e])=>(byE[e]=byE[e]||[]).push(k.split('|')));
+  const rem=['Indústria Alfa Têxtil','Beta Alimentos','Gama Cosméticos','Delta Eletro','Ômega Farma','Sigma Calçados'];
+  const dst=['Mercado Bom Preço','Farmácia Vida Plena','Drogaria Popular','Casa & Cia Utilidades','Supermercado Estrela','Construção Forte','Distribuidora Ponto Certo','Papelaria Central','Auto Peças Rápido','Padaria Pão Nosso','Ótica Visão','Magazine Lar Feliz','Pet Shop Amigo Fiel','Clínica Saúde Total','Eletro Mais','Ferragens União','Atacado Rio Sul','Calçados Passo Certo'];
+  const rua=['Rua das Flores','Av. Central','Rua São José','Estrada do Campo','Rua Sete','Av. Brasil','Rua da Paz','Rua Nova'];
+  const out=[];
+  for(let i=0;i<320;i++){
+    const e=pad2(1+Math.floor(r()*33));const cb=pick(byE[e]||[['RIO DE JANEIRO','CENTRO']]);
+    const vol=1+Math.floor(r()*r()*25);const peso=Math.round(vol*(3+r()*25));
+    const k=r();const oc=k<.05?'14':k<.09?'50':k<.11?'53':k<.15?'09':k<.18?'15':'59';
+    const st=HOLD[oc]?'hold':DIV.has(oc)?'div':'lib';
+    const prog=oc==='15'?addD(r()<.5?1:4):'';
+    const setor=r()<.15?(r()<.5?'99':'98'):(+e)+' '+ESC0[+e-1].cor;
+    out.push({id:'X'+(900000+i),ctrc:'RIO'+(400000+i*7),nf:String(10000+Math.floor(r()*89999)),rem:pick(rem),dest:pick(dst),end:pick(rua)+' '+(10+Math.floor(r()*900)),bairro:cb[1],cidade:cb[0],setor,esc:setor.startsWith('9')?'':e,vol,peso,m3:+(peso/(170+r()*160)).toFixed(2),valor:Math.round(peso*(15+r()*90)),abc:pick(['A.','B.','C.','A1']),oc,ocData:addD(-Math.floor(r()*r()*r()*6)),ocTx:oc==='14'?'AGUARDANDO AGENDAMENTO PELO CLIENTE':oc==='50'?'SSWBAR - 1 VOL NAO CAPTURADOS EM DESCARGA':oc==='53'?'AVARIA DE EMBALAGEM':oc==='09'?'DESTINAT AUSENTE/FECHADO':'Chegada na unidade',prev:addD(Math.floor(r()*5)-2),prog,atraso:r()<.15?1+Math.floor(r()*5):0,status:oc==='15'&&dd(prog)>1?'hold':st,why:oc==='15'&&dd(prog)>1?'Agendada p/ '+fmtD(prog):HOLD[oc]||'',reent:REENT.has(oc)});
+  }
+  out.forEach(n=>{if(!n.esc)n.esc=findEsc(n.cidade,n.bairro)});
+  return out;
+}
+function fresh(){return{cfgv:CFGV,notes:[],fleet:FLEET0(),esc:ESC0,plan:null,cargas:[],learn:{},imp:null,demo:true}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Navegador sem espaço para salvar')}if(!S.demo)syncLater()};
+/* ---- programação salva na nuvem: aparece em qualquer telefone ou computador ---- */
+const DEV=(()=>{try{let d=localStorage.getItem(KEY+'-dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem(KEY+'-dev',d)}return d}catch(e){return'x'}})();
+const CH=250000;let DB=null,synced=false,pushing=false,again=false,pushT=0,lastMeta=null;
+const syncPill=(t,cls)=>{const e=$('#syncPill');if(e){e.textContent=t;e.className='pill'+(cls?' '+cls:'')}};
+function syncLater(){if(!DB||!synced)return;clearTimeout(pushT);syncPill('Salvando...');pushT=setTimeout(push,1500)}
+async function push(){if(!AUTH||!AUTH.currentUser){needLogin=true;syncPill('Só neste aparelho: toque aqui e digite a senha para salvar para todos','bad');return}if(pushing){again=true;return}pushing=true;again=false;
+  try{const old=S.syncVer,ver=Date.now().toString(36)+'-'+DEV;S.syncVer=ver;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    const js=JSON.stringify(S),n=Math.ceil(js.length/CH),col=DB.collection('rot/estado/partes');
+    for(let i=0;i<n;i++)await col.doc(ver+'_'+i).set({ver,i,s:js.slice(i*CH,(i+1)*CH)});
+    await DB.doc('rot/estado').set({ver,n,em:new Date().toISOString(),dev:DEV});
+    if(old){try{const q=await col.where('ver','==',old).get();for(const d of q.docs)await col.doc(d.id).delete()}catch(e){}}
+    syncPill('Salvo na nuvem '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),'ok')}
+  catch(e){syncPill(e&&e.code==='quota_exceeded'?'Nuvem cheia: só neste aparelho':(e&&(e.code==='invalid_argument'||e.code==='permission-denied')?'Sem permissão para salvar: só neste aparelho':'Falha ao salvar: tentando de novo'),'bad');if(!(e&&['quota_exceeded','invalid_argument','permission-denied'].includes(e.code)))again=true}
+  pushing=false;if(again)setTimeout(push,4000)}
+async function pull(m){const col=DB.collection('rot/estado/partes');const q=await col.where('ver','==',m.ver).get();
+  const parts=q.docs.map(d=>d.data()).sort((a,b)=>a.i-b.i);if(parts.length!==m.n)throw new Error('incompleto');
+  const o=JSON.parse(parts.map(x=>x.s).join(''));if(!o||!Array.isArray(o.notes))throw new Error('inválido');
+  S=o;S.syncVer=m.ver;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+async function onMeta(snap){
+  if(!snap.exists){if(!snap.metadata.fromCache){synced=true;if(!S.demo)push();else syncPill('Nuvem vazia: importe o 455','')}return}
+  const m=snap.data();lastMeta=m;
+  if(m.ver===S.syncVer){if(!snap.metadata.fromCache){synced=true;syncPill('Salvo na nuvem '+new Date(m.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),'ok')}return}
+  if(snap.metadata.fromCache)return;
+  try{syncPill('Baixando...');await pull(m);synced=true;syncPill('Atualizado da nuvem '+new Date(m.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),'ok');if(m.dev!==DEV)toast('Programação atualizada com a versão salva na nuvem')}
+  catch(e){synced=true;syncPill('Não consegui baixar da nuvem','bad')}}
+const FBC={apiKey:"AIzaSyD4nhYBopbpvvnWbrNXdeP_UWuLiLjGXbw",authDomain:"roteirizador-rio.firebaseapp.com",projectId:"roteirizador-rio",storageBucket:"roteirizador-rio.firebasestorage.app",messagingSenderId:"300799793341",appId:"1:300799793341:web:80319a4bf44bea58f2bfd4"};
+const FBEMAIL='andrew.santos@camilodossantos.com.br';let AUTH=null,needLogin=false;
+function fbLogin(pw){if(!AUTH||AUTH.currentUser)return;FB.signInWithEmailAndPassword(AUTH,FBEMAIL,pw).then(()=>{if(needLogin){needLogin=false;push()}}).catch(()=>toast('Senha certa aqui, mas a nuvem recusou o login: fale com o Andrew'))}
+(()=>{try{if(!window.FB){syncPill('Sem conexão com a nuvem: só neste aparelho','bad');return}
+  const app=FB.initializeApp(FBC),fs=FB.getFirestore(app);AUTH=FB.getAuth(app);
+  const wrap=s=>({exists:s.exists(),metadata:s.metadata,data:()=>s.data(),id:s.id});
+  const D=p=>{const r=FB.doc(fs,p);return{set:o=>FB.setDoc(r,o),delete:()=>FB.deleteDoc(r),onSnapshot:(f,e)=>FB.onSnapshot(r,{includeMetadataChanges:false},x=>f(wrap(x)),e)}};
+  const C=p=>({doc:id=>D(p+'/'+id),where:(k,op,v)=>({get:async()=>{const q=await FB.getDocs(FB.query(FB.collection(fs,p),FB.where(k,op,v)));return{docs:q.docs.map(wrap)}}})});
+  DB={doc:D,collection:C};syncPill('Conectando...');
+  const t=setTimeout(()=>{if(!synced)syncPill('Nuvem fora do ar: só neste aparelho','bad')},12000);
+  DB.doc('rot/estado').onSnapshot(s=>{clearTimeout(t);onMeta(s)},e=>{clearTimeout(t);syncPill('Nuvem indisponível: só neste aparelho','bad')})}catch(e){syncPill('Nuvem indisponível: só neste aparelho','bad')}})();
+try{AUTH&&FB.onAuthStateChanged(AUTH,u=>{if(u&&needLogin){needLogin=false;push()}})}catch(e){}
+document.addEventListener('click',ev=>{if(needLogin&&ev.target.closest&&ev.target.closest('#syncPill'))gate('salvar as alterações para todos',()=>{})});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3000)};
+function findEsc(cidade,bairro){
+  const c=norm(cidade),b=norm(bairro).slice(0,20);
+  const k=c+'|'+b;
+  if(S&&S.learn&&S.learn[k])return S.learn[k];
+  const re=ruleEsc(cidade,bairro);if(re)return re;
+  if(D.bai[k])return D.bai[k];
+  const hit=Object.keys(D.bai).find(x=>x.startsWith(c+'|')&&b.length>=6&&(x.slice(c.length+1).startsWith(b)||b.startsWith(x.slice(c.length+1))));
+  if(hit)return D.bai[hit];
+  return D.city[c]||'';
+}
+if(!S||!S.notes){S=fresh();S.notes=sample()}
+if(S.ondaV!==2){S.esc.forEach(e=>e.onda=ONDA0[e.n]||2);S.ondaV=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S.mRot3){S.fleet.forEach(f=>{if(f.p==='HOA1G48'&&f.fix==='05'){f.fix='';f.bres=''}if(['HOA1G36','QUV9F84','CXA4J27','KVY7E89','PVC3J98'].includes(f.p)){f.fix=FIX[f.p];f.bres=BRES[f.p]||'';f.disp=true}});S.mRot3=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S.cfgv===CFGV&&!S.m35){S.fleet.forEach(f=>{if(/^3\/4/.test(f.t)&&+f.ent===30)f.ent=35});S.m35=1;save()}
+if(!S.mFio){(S.fleet||[]).forEach(f=>{if(/FIORINO/.test(f.t)&&+f.ent<30)f.ent=30});S.mFio=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S.mRot4&&S.esc){S.esc.forEach(e=>{if(e.n==='06'&&e.nome==='Bangu')e.nome=ESCN[5];if(e.n==='12'&&e.nome==='São Cristóvão / Caju')e.nome=ESCN[11]});S.mRot4=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S.cfgv!==CFGV){S.fleet=FLEET0();S.esc=ESC0;S.cfgv=CFGV;S.plan=null;save()}
+const escBy=n=>S.esc.find(e=>e.n===n);
+const nById=id=>S.notes.find(n=>n.id===id);
+const isEsc=e=>/^(0[1-9]|[12]\d|3[0-3])$/.test(e||'');
+
+function prio(n){
+  let s=0;const r=[];
+  if(n.prog&&dd(n.prog)<=1){s+=100;r.push('Agendada '+fmtD(n.prog))}
+  if(n.atraso>0){s+=80+Math.min(n.atraso,10)*5;r.push(n.atraso+(n.atraso>1?' dias':' dia')+' de atraso')}
+  else if(n.prev){const d=dd(n.prev);if(d!==null&&d<0){s+=80;r.push('Previsão vencida')}else if(d===0){s+=60;r.push('Previsão hoje')}else if(d===1){s+=40;r.push('Previsão amanhã')}}
+  if(n.reent){s+=40;r.push('Reentrega')}
+  if(n.abc==='A1'){s+=30;r.push('Cliente A1')}else if(n.abc==='A.'){s+=20;r.push('Cliente A')}
+  return{s,r,lvl:s>=80?'Alta':s>=40?'Média':'Normal'};
+}
+const parado=n=>n.oc==='59'&&n.ocData?-dd(n.ocData):0;
+const stale=n=>parado(n)>=2;
+const ptag=n=>{const p=prio(n);return p.r.length?p.r.map(x=>'<span class="tag '+(p.lvl==='Alta'?'alta':'')+'">'+esc(x)+'</span>').join(''):'<span class="note">Normal</span>'};
+const inArm=n=>['lib','div','hold','conf'].includes(n.status);
+const diasFil=n=>n.ocData?Math.max(0,-(dd(n.ocData)??0)):0;
+const futura=n=>!!n.prev&&dd(n.prev)!==null&&dd(n.prev)>=2&&!(n.prog&&dd(n.prog)<=1)&&!(n.atraso>0)&&diasFil(n)<2;
+const antiga=n=>n.atraso>0||(n.prev&&dd(n.prev)!==null&&dd(n.prev)<=1)||(n.prog&&dd(n.prog)!==null&&dd(n.prog)<=1)||diasFil(n)>=2;
+
+function kpis(){
+  const N=S.notes,c=st=>N.filter(n=>n.status===st).length;
+  const lib=N.filter(n=>n.status==='lib'),arm=N.filter(inArm);
+  const al=lib.filter(n=>prio(n).lvl==='Alta').length,sem=lib.filter(n=>!isEsc(n.esc)).length;
+  const base=Math.max(1,arm.length);const card=(cls,lab,v,sub)=>'<div class="k '+cls+'"><span>'+lab+'</span><b>'+v.toLocaleString('pt-BR')+'</b><small>'+sub+'</small><div class="rep"><em>Do armazém</em><em>'+(cls.includes('main')?100:Math.min(100,v/base*100)).toFixed(1).replace('.',',')+'%</em><i><u style="width:'+(cls.includes('main')?100:Math.min(100,v/base*100)).toFixed(1)+'%"></u></i></div></div>';
+  $('#kpis').innerHTML=card('main','No armazém',arm.length,c('apont').toLocaleString('pt-BR')+' já apontadas no SSW')+card('g','Liberadas',lib.length,'Prontas para programar'+(sem?' · '+sem+' sem escaninho':''))+card('a top','Prioridade alta',al,'Agendadas, atrasadas ou vencendo')+card('r','Retidas / divergência',c('hold')+c('div')+c('conf'),c('div')+' divergências · '+c('hold')+' retidas')+card('g','Programadas',c('prog')+c('carr'),c('carr')+' já carregadas');
+  $('#sub').textContent=S.demo?'Dados de exemplo. Importe o relatório 455 do SSW para usar as notas reais.':'Relatório 455 importado em '+(S.imp?.em||'')+' · '+(S.imp?.resumo||'');
+  $('#filePill').textContent=S.demo?'Dados de exemplo':(S.imp?.arquivo||'Relatório 455');
+}
+const escOpts=sel=>'<option value="">—</option>'+S.esc.map(e=>'<option value="'+e.n+'"'+(sel===e.n?' selected':'')+'>'+e.n+' '+esc(e.nome)+'</option>').join('');
+function noteRows(list,o={}){
+  if(!list.length)return'<div class="empty-st">'+(o.empty||'Nenhuma nota aqui.')+'</div>';
+  const lim=o.lim||250,more=list.length>lim;list=list.slice(0,lim);
+  return(more?'<p class="note">Mostrando '+lim+' de '+o.total+'. Use a busca para achar uma nota específica.</p>':'')+'<div class="scroll"><table class="stack"><thead><tr>'+(o.check?'<th><input type="checkbox" id="ckAll" aria-label="Selecionar todas"></th>':'')+'<th>NF / CTRC</th><th>Destinatário</th><th>Bairro / cidade</th><th>Esc.</th><th class="num">Vol.</th><th class="num">Peso</th><th>Situação</th><th>Prioridade</th>'+(o.act?'<th></th>':'')+'</tr></thead><tbody>'+
+  list.map(n=>'<tr>'+(o.check?'<td><input type="checkbox" class="ck" data-id="'+esc(n.id)+'" aria-label="Selecionar NF '+esc(n.nf)+'"></td>':'')+'<td><b>'+esc(n.nf)+'</b><div class="note">'+esc(n.ctrc)+'</div></td><td>'+esc(n.dest)+'<div class="note">'+esc(n.rem)+'</div></td><td>'+esc(n.bairro)+'<div class="note">'+esc(n.cidade)+'</div></td><td>'+(o.pickEsc?'<select class="sm" data-setesc="'+esc(n.id)+'" aria-label="Escaninho">'+escOpts(n.esc)+'</select>':isEsc(n.esc)?'<b>'+esc(n.esc)+'</b>':'<span class="tag red">sem</span>')+(n.setor&&!n.setor.startsWith(String(+n.esc)+' ')?'<div class="note">setor SSW '+esc(n.setor.split(' ')[0])+'</div>':'')+'</td><td class="num">'+n.vol+'</td><td class="num">'+kg(n.peso)+'</td><td>'+stTag(n)+'</td><td>'+ptag(n)+'</td>'+(o.act?'<td style="white-space:nowrap">'+o.act(n)+'</td>':'')+'</tr>').join('')+'</tbody></table></div>';
+}
+function stTag(n){
+  const p=parado(n);
+  const m={lib:'<span class="tag">No escaninho</span>'+(n.comp?'<div><span class="tag">Coletar comprovante retido</span></div>':'')+(n.ocNova?'<div class="note">ocorrência '+esc(n.oc)+' fora da tabela</div>':'')+(n.salaConf?(n.faltaSala?'<div><span class="tag red">Apontada como FALTA: confirmar na sala</span></div>':'<div class="note">conferida na sala ('+esc(n.salaConf)+')</div>'):''),conf:'<span class="tag">Aguardando conferência</span>',div:'<span class="tag red">'+esc(n.ocTx||'Divergência')+'</span>',hold:'<span class="tag red">'+esc(n.why)+'</span>',prog:'<span class="tag ok">Programada '+esc(n.carga||'')+'</span>',carr:'<span class="tag ok">Carregada</span>',apont:'<span class="tag">Apontada SSW '+esc(n.veic||'')+'</span>',trans:'<span class="tag">Em trânsito p/ RIO</span>'}[n.status]||'';
+  return m+(p>=2&&inArm(n)?'<div class="note" style="color:var(--red)">'+p+' dias na filial</div>':'');
+}
+
+const V={};
+V.conferencia=()=>{
+  const p=S.notes.filter(n=>n.status==='conf'),dv=S.notes.filter(n=>n.status==='div');
+  return'<div class="row"><h2>Divergências da descarga ('+dv.length+')</h2><span class="sp"></span><button class="pri" id="libSel">Liberar selecionadas</button></div><p class="note">Notas com volume não capturado no SSWBAR, falta, avaria, troca de volume ou pendência de plataforma. Ficam fora da roteirização até o Iranildo conferir e liberar.</p>'+noteRows(dv.concat(p),{check:1,total:dv.length+p.length,empty:'Nenhuma divergência na descarga.',act:n=>'<button class="sm" data-lib="'+esc(n.id)+'">Liberar</button>'})+
+  '<div class="panel" style="margin-top:22px"><label class="chk"><input type="checkbox" id="cfgConf"'+(S.confHoje?' checked':'')+'> Exigir conferência manual das notas que chegaram hoje</label><p class="note" style="margin:6px 0 0">Desligado: as notas que o SSW já mostra no armazém sem pendência vão direto para os escaninhos. Ligado: as que tiveram chegada hoje esperam a liberação aqui. Vale a partir da próxima importação.</p></div>';
+};
+let selEsc=null,q='';
+V.escaninhos=()=>{
+  const lib=S.notes.filter(n=>n.status==='lib');
+  const by={};S.esc.forEach(e=>by[e.n]=[]);const sem=[];
+  lib.forEach(n=>(by[n.esc]||sem).push(n));
+  const mx=Math.max(1,...Object.values(by).map(a=>a.reduce((s,n)=>s+n.peso,0)));
+  const cells=S.esc.map(e=>{const a=by[e.n],w=a.reduce((s,n)=>s+n.peso,0);const hp=a.some(n=>prio(n).lvl==='Alta'),st=a.some(stale);
+    return'<button class="cell'+(a.length?'':' empty')+(selEsc===e.n?' sel':'')+'" style="--sc:var('+(e.cor==='VERMELHA'?'--s1':e.cor==='AMARELA'?'--s2':'--s3')+')" data-esc="'+e.n+'" aria-label="Escaninho '+e.n+', '+esc(e.nome)+', '+a.length+' notas"><span class="dots">'+(hp?'<i class="dot d-or"></i>':'')+(st?'<i class="dot d-red"></i>':'')+'</span><span class="n">'+e.n+'</span><span class="c">'+esc(e.nome)+'</span><span class="q">'+(a.length?a.length+' NF · '+(w>=1000?(w/1000).toFixed(1).replace('.',',')+' t':Math.round(w)+' kg'):'vazio')+'</span><span class="bar"><i style="width:'+(w/mx*100).toFixed(0)+'%"></i></span></button>'}).join('');
+  let h='<div class="row"><span class="sp"></span><input id="q" type="search" placeholder="Localizar NF, CTRC ou destinatário" value="'+esc(q)+'" style="width:min(100%,22em)"></div>';
+  if(q){const Q=norm(q);const r=S.notes.filter(n=>norm(n.nf+' '+n.ctrc+' '+n.dest).includes(Q));return h+'<h3 style="margin:16px 0 8px">'+r.length+' resultado(s) para "'+esc(q)+'"</h3>'+noteRows(r,{total:r.length,empty:'Nada encontrado.'})}
+  const e=selEsc&&escBy(selEsc);const list=(selEsc?by[selEsc]||[]:lib).slice().sort((a,b)=>prio(b).s-prio(a).s);
+  const hold=S.notes.filter(n=>n.status==='hold');
+  const AG=[['Hoje',0,0],['1 dia',1,1],['2–3 dias',2,3],['4–7 dias',4,7],['8+ dias',8,999]];
+  const dias=n=>n.ocData?Math.max(0,-dd(n.ocData)):0;
+  const grp=[['No escaninho',S.notes.filter(n=>n.status==='lib')],['Divergência',S.notes.filter(n=>n.status==='div')],['Retidas',S.notes.filter(n=>n.status==='hold')]];
+  const mxA=Math.max(1,...grp.flatMap(g=>AG.map(a=>g[1].filter(n=>dias(n)>=a[1]&&dias(n)<=a[2]).length)));
+  const heat=v=>v?'background:color-mix(in srgb,#ff5a3c '+Math.round(15+v/mxA*70)+'%,transparent)':'';
+  const aging='<div class="glass" style="margin:4px 0 18px"><div class="row" style="padding:16px 18px 6px"><div><h3>Aging na filial</h3><p class="note" style="margin:4px 0 0">Dias desde a última ocorrência, por situação. Quanto mais quente, mais nota parada.</p></div></div><div class="scroll" style="border:0;border-radius:0 0 14px 14px"><table class="heat"><thead><tr><th>Situação</th>'+AG.map(a=>'<th class="num">'+a[0]+'</th>').join('')+'<th class="num">Total</th></tr></thead><tbody>'+grp.map(g=>'<tr><td><b>'+g[0]+'</b></td>'+AG.map(a=>{const v=g[1].filter(n=>dias(n)>=a[1]&&dias(n)<=a[2]).length;return'<td class="num" style="'+heat(v)+'">'+v+'</td>'}).join('')+'<td class="num"><b>'+g[1].length+'</b></td></tr>').join('')+'</tbody></table></div></div>';
+  return h+aging+'<div class="legend" style="margin-top:10px"><span><i class="dot d-or"></i> tem prioridade alta</span><span><i class="dot d-red"></i> nota parada 2+ dias</span><span>barra = peso · faixa = cor do setor no SSW</span></div><div class="rack">'+cells+'</div>'+
+  (sem.length?'<div class="banner"><b>'+sem.length+' nota(s) sem escaninho.</b> O SSW mandou para um setor fora do 01–33 (ex.: 99) e o bairro não bateu com o histórico. Escolha o escaninho; a escolha fica aprendida para as próximas importações.</div>'+noteRows(sem,{pickEsc:1,total:sem.length}):'')+
+  '<div class="row" style="margin-top:14px"><h3>'+(e?'Escaninho '+esc(e.n)+' · '+esc(e.nome)+' <span class="note">('+esc(e.zona)+')</span>':'Todas as notas liberadas, por prioridade')+'</h3><span class="sp"></span>'+(selEsc?'<button class="sm" id="allEsc">Ver todas</button>':'')+'</div>'+noteRows(list,{total:list.length,empty:'Escaninho vazio.'})+
+  '<details><summary>Retidas, não saem hoje ('+hold.length+')</summary><p class="note">Aguardando agendamento, agendadas para depois de amanhã, cobrança, devolução, sinistro, retira ou redespacho.</p>'+noteRows(hold,{total:hold.length,act:n=>'<button class="sm" data-lib="'+esc(n.id)+'">Liberar</button>'})+'</details>';
+};
+
+function route(){
+  const cap=v=>({kg:(+v.kg||0)*TOL,m3:(+v.m3||0)*TOL,ent:+v.ent||99});
+  const veh=S.fleet.filter(v=>v.disp).map(v=>Object.assign({},v,{fixA:String(v.fix||'').split(/[,; ]+/).filter(Boolean).map(x=>pad2(+x))}));
+  const notes=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)).map(n=>({n,p:prio(n)})).sort((a,b)=>b.p.s-a.p.s||a.n.esc.localeCompare(b.n.esc));
+  const L=new Map();const used=new Set();
+  const key=n=>norm(n.dest)+'|'+norm(n.end);
+  const load=v=>{if(!L.has(v.p))L.set(v.p,{v,items:[],kg:0,m3:0,stops:new Set()});return L.get(v.p)};
+  const fits=(v,n)=>{const l=L.get(v.p),c=cap(v);const k=l?l.kg:0,m=l?l.m3:0,s=l?l.stops.size+(l.stops.has(key(n))?0:1):1;if(/FIORINO/.test(v.t||'')&&n.peso>FIOMAX)return false;return k+n.peso<=c.kg&&m+n.m3<=c.m3&&s<=c.ent};
+  const put=(v,it)=>{const l=load(v);l.items.push(it);l.kg+=it.n.peso;l.m3+=it.n.m3;l.stops.add(key(it.n));used.add(v.p)};
+  const zoneOf=e=>escBy(e)?.zona||'';const isFio=v=>/FIORINO/.test(v.t||'');
+  const out=[],rest=[];
+  for(const it of notes){const v=veh.find(v=>v.fixA.includes(it.n.esc)&&bOk(v,it.n)&&fits(v,it.n));v?put(v,it):rest.push(it)}
+  const dem={};rest.forEach(it=>{dem[it.n.esc]=(dem[it.n.esc]||0)+it.n.peso});
+  for(const it of rest){
+    const n=it.n,e=n.esc,z=zoneOf(e);
+    const seed=v=>used.has(v.p)&&!v.fixA.length&&L.get(v.p).seed===e&&fits(v,n);
+    let v=veh.find(seed)||veh.find(v=>v.fixA.length&&v.fixA.some(x=>zoneOf(x)===z)&&bOk(v,n)&&fits(v,n)&&L.get(v.p)&&L.get(v.p).kg<cap(v).kg*.7);
+    if(!v){const free=veh.filter(v=>!used.has(v.p)&&!v.fixA.length&&!isFio(v)&&cap(v).kg>=n.peso&&cap(v).m3>=n.m3).sort((a,b)=>a.kg-b.kg);
+      const w=free.find(v=>v.kg*TOL>=Math.min(dem[e],12000))||free[free.length-1];
+      if(w){put(w,it);const l=L.get(w.p);l.seed=e;l.zona=z;dem[e]-=n.peso;continue}
+      v=veh.find(v=>used.has(v.p)&&!v.fixA.length&&L.get(v.p).zona===z&&fits(v,n));
+      if(!v){out.push({id:n.id,why:veh.some(v=>cap(v).kg>=n.peso&&cap(v).m3>=n.m3)?'Sem veículo com espaço hoje':'Maior que qualquer veículo disponível'});continue}}
+    put(v,it);dem[e]-=n.peso;
+  }
+  const L2=new Map(notes.map(it=>[it.n.id,it]));
+  {const ce={};out.forEach(o=>{const n=L2.get(o.id)?.n;if(n)ce[n.esc]=(ce[n.esc]||0)+1});out.sort((a,b)=>{const na=L2.get(a.id)?.n,nb=L2.get(b.id)?.n;if(!na||!nb)return 0;return(ce[nb.esc]-ce[na.esc])||na.esc.localeCompare(nb.esc)||(L2.get(b.id).p.s-L2.get(a.id).p.s)})}
+  for(let i=0;i<out.length;i++){const it=L2.get(out[i].id);if(!it)continue;const n=it.n,e=n.esc,z=zoneOf(e);
+    let f=veh.find(v=>isFio(v)&&used.has(v.p)&&L.get(v.p).seed===e&&fits(v,n))||veh.find(v=>isFio(v)&&used.has(v.p)&&L.get(v.p).zona===z&&fits(v,n));
+    if(!f){f=veh.find(v=>isFio(v)&&!used.has(v.p)&&(!v.fixA.length||v.fixA.includes(e))&&fits(v,n));if(f){put(f,it);const l=L.get(f.p);l.seed=e;l.zona=z;out.splice(i--,1);continue}}
+    if(f){put(f,it);out.splice(i--,1)}}
+  for(let i=out.length-1;i>=0;i--){const it=L2.get(out[i].id);if(!it||!antiga(it.n))continue;const n=it.n,e=n.esc,z=zoneOf(e);
+    const occ=v=>{const l=L.get(v.p),c=cap(v);const k=(l?l.kg:0)+n.peso,m=(l?l.m3:0)+n.m3;return Math.max(k/c.kg,m/c.m3)};
+    const okV=v=>!(isFio(v)&&n.peso>FIOMAX);
+    const by=a=>a.filter(okV).sort((x,y)=>occ(x)-occ(y))[0];
+    const mine=v=>(v.fixA.includes(e)&&bOk(v,n))||(used.has(v.p)&&L.get(v.p).seed===e);
+    const near=v=>used.has(v.p)&&(L.get(v.p).zona===z||v.fixA.some(x=>zoneOf(x)===z));
+    const v=veh.find(v=>(mine(v)||near(v))&&okV(v)&&fits(v,n))||by(veh.filter(mine))||by(veh.filter(v=>mine(v)||near(v)))||by(veh.filter(v=>used.has(v.p)));
+    if(!v)continue;
+    {const l=L.get(v.p);if(l&&!fits(v,n)){const cand=l.items.filter(x=>futura(x.n)).sort((a,b)=>a.p.s-b.p.s||b.n.peso-a.n.peso);
+      for(const x of cand){if(fits(v,n))break;l.items.splice(l.items.indexOf(x),1);l.kg-=x.n.peso;l.m3-=x.n.m3;l.stops=new Set(l.items.map(y=>key(y.n)));out.push({id:x.n.id,why:'Prazo futuro (vence '+fmtD(x.n.prev)+'): saiu para dar lugar a nota que não pode ficar'})}}}
+    const ok=fits(v,n);put(v,it);const l=L.get(v.p);if(!ok)(l.forced=l.forced||[]).push(n.id);out.splice(i,1)}
+  out.forEach(o=>{const it=L2.get(o.id);if(it&&futura(it.n)&&!/^Prazo futuro/.test(o.why))o.why='Prazo futuro (vence '+fmtD(it.n.prev)+'): pode esperar, carro cheio'});
+
+  const loads=[...L.values()].map(l=>{
+    const g={};l.items.forEach(x=>{const k=key(x.n);(g[k]=g[k]||{dest:x.n.dest,end:x.n.end,bairro:x.n.bairro,cidade:x.n.cidade,esc:x.n.esc,ids:[],kg:0,vol:0,hi:0}).ids.push(x.n.id);g[k].kg+=x.n.peso;g[k].vol+=x.n.vol;g[k].hi=Math.max(g[k].hi,x.p.s)});
+    const stops=Object.values(g).sort((a,b)=>a.esc.localeCompare(b.esc)||norm(a.bairro).localeCompare(norm(b.bairro))||norm(a.end).localeCompare(norm(b.end)));
+    return{p:l.v.p,t:l.v.t,rota:l.v.rota,fixo:l.v.fixA.length>0,kgCap:+l.v.kg,m3Cap:+l.v.m3,entCap:+l.v.ent||0,forced:l.forced||[],kg:l.kg,m3:l.m3,ids:l.items.map(x=>x.n.id),esc:[...new Set(l.items.map(x=>x.n.esc))].sort(),stops};
+  }).sort((a,b)=>a.esc[0].localeCompare(b.esc[0]));
+  loads.forEach((l,i)=>l.id='C'+(i+1));
+  return{loads,out,at:nowStr(),livres:veh.filter(v=>!used.has(v.p)).map(v=>v.p+' ('+v.t+')')};
+}
+
+function rebuild(l){
+  const g={};let kgT=0,m3T=0;
+  l.ids.forEach(id=>{const n=nById(id);if(!n)return;kgT+=n.peso;m3T+=n.m3;const k=norm(n.dest)+'|'+norm(n.end);(g[k]=g[k]||{dest:n.dest,end:n.end,bairro:n.bairro,cidade:n.cidade,esc:n.esc,ids:[],kg:0,vol:0,hi:0}).ids.push(id);g[k].kg+=n.peso;g[k].vol+=n.vol;g[k].hi=Math.max(g[k].hi,prio(n).s)});
+  const old=(l.stops||[]).map(s=>norm(s.dest)+'|'+norm(s.end));
+  l.stops=Object.values(g).sort((a,b)=>{const ia=old.indexOf(norm(a.dest)+'|'+norm(a.end)),ib=old.indexOf(norm(b.dest)+'|'+norm(b.end));if(ia>=0&&ib>=0)return ia-ib;if(ia>=0)return -1;if(ib>=0)return 1;return a.esc.localeCompare(b.esc)||norm(a.bairro).localeCompare(norm(b.bairro))});
+  if(l.forced)l.forced=l.forced.filter(id=>l.ids.includes(id));
+  l.kg=kgT;l.m3=m3T;l.esc=[...new Set(l.ids.map(id=>nById(id)?.esc).filter(Boolean))].sort();
+}
+function moveIds(ids,dest){
+  const P=S.plan;if(!P)return;
+  P.loads.forEach(l=>{const b=l.ids.length;l.ids=l.ids.filter(id=>!ids.includes(id));if(l.ids.length!==b)rebuild(l)});
+  P.out=P.out.filter(o=>!ids.includes(o.id));
+  if(dest==='__out'){ids.forEach(id=>P.out.push({id,why:'Retirada manualmente'}))}
+  else{let l=P.loads.find(x=>x.p===dest);
+    if(!l){const v=S.fleet.find(f=>f.p===dest);if(!v)return;l={id:'C'+(P.loads.length+1),p:v.p,t:v.t,rota:v.rota,fixo:!!v.fix,kgCap:+v.kg,m3Cap:+v.m3,ids:[],stops:[],kg:0,m3:0,esc:[]};P.loads.push(l);P.livres=P.livres.filter(x=>!x.startsWith(v.p+' '))}
+    l.ids.push(...ids.filter(id=>!l.ids.includes(id)));l.manual=1;rebuild(l)}
+  for(let i=P.loads.length-1;i>=0;i--)if(!P.loads[i].ids.length){const l=P.loads[i];P.livres.push(l.p+' ('+l.t+')');P.loads.splice(i,1)}
+}
+function swapVeh(from,to){
+  const P=S.plan,a=P.loads.find(l=>l.p===from);if(!a)return;const b=P.loads.find(l=>l.p===to);const v=S.fleet.find(f=>f.p===to);if(!v)return;
+  const setV=(l,v)=>{l.p=v.p;l.t=v.t;l.rota=v.rota;l.fixo=!!v.fix;l.kgCap=+v.kg;l.m3Cap=+v.m3};
+  if(b){const va=S.fleet.find(f=>f.p===from);setV(b,va)}else{P.livres=P.livres.filter(x=>!x.startsWith(to+' '));P.livres.push(from+' ('+a.t+')')}
+  setV(a,v);a.manual=1;
+}
+const destOpts=(cur)=>{const P=S.plan;const used=P.loads.map(l=>'<option value="'+esc(l.p)+'"'+(l.p===cur?' disabled':'')+'>'+esc(l.p)+' · '+esc(l.t)+' ('+kg(l.kg)+' / '+kg(l.kgCap)+')</option>').join('');const free=S.fleet.filter(f=>f.disp&&!P.loads.some(l=>l.p===f.p)).map(f=>'<option value="'+esc(f.p)+'">'+esc(f.p)+' · '+esc(f.t)+' (vazio)</option>').join('');return'<option value="">Mover para...</option><optgroup label="Cargas">'+used+'</optgroup>'+(free?'<optgroup label="Veículos livres">'+free+'</optgroup>':'')+(cur?'<option value="__out">Tirar da programação (fica p/ amanhã)</option>':'')};
+const entCapOf=l=>l.entCap||+(S.fleet.find(f=>f.p===l.p)?.ent)||ENT[l.t]||0;
+function risco(l){const pk=l.kg/l.kgCap*100,pm=l.m3/l.m3Cap*100,ec=entCapOf(l);const r=[];
+  if(pk>TOL*100+.5)r.push('peso '+pk.toFixed(0)+'%');if(pm>TOL*100+.5)r.push('cubagem '+pm.toFixed(0)+'%');if(ec&&l.stops.length>ec)r.push(l.stops.length+' entregas (limite '+ec+')');
+  return{r,f:(l.forced||[]).length}}
+const avisoTxt=l=>{const k=risco(l);if(!k.r.length&&!k.f)return'';return(k.f?k.f+' nota(s) que não podem ficar (antigas ou com previsão até amanhã) forçada(s) neste carro, não cabiam pelo cálculo. ':'')+(k.r.length?'Carro passou de '+k.r.join(', ')+'. ':'')+'É perigoso liberar o carro com essa quantidade de notas: confirme com o motorista e o conferente antes de liberar.'+(()=>{const f=l.ids.filter(id=>{const n=nById(id);return n&&futura(n)}).length;return f?' Dá para tirar '+f+' nota(s) de prazo futuro deste carro.':''})()};
+function loadCard(l,o={}){
+  const pk=l.kg/l.kgCap*100,pm=l.m3/l.m3Cap*100;const over=pk>TOL*100+.5||pm>TOL*100+.5;const av=avisoTxt(l);
+  const m=(lab,p,txt)=>'<div class="mrow"><span>'+lab+'</span><div class="meter"><i class="'+(p>100?'hi':'')+'" style="width:'+Math.min(100,p).toFixed(0)+'%"></i></div><span class="num">'+txt+'</span></div>';
+  return'<div class="panel load"><h3>'+esc(l.p)+' · '+esc(l.t)+' <span class="note">'+esc(l.id)+' · '+(l.fixo?'rota fixa'+(l.rota&&l.rota!=='DIVERSOS'?' '+esc(l.rota):''):'diversos')+' · esc. '+l.esc.map(esc).join(', ')+'</span>'+(/FIORINO/.test(l.t||'')?'<span class="tag">produção</span>':'')+(l.manual?'<span class="tag">ajustada</span>':'')+(o.status?'<span class="tag '+(o.status==='Carregada'?'ok':'')+'">'+o.status+'</span>':'')+(av?'<span class="tag red">⚠ risco</span>':'')+'</h3>'+(av?'<div class="risk"><b>⚠ Atenção, carro em risco.</b> '+esc(av)+'</div>':'')+
+  m('Peso',pk,kg(l.kg)+' ('+pk.toFixed(0)+'%)')+m('Cubagem',pm,l.m3.toFixed(1).replace('.',',')+' m³ ('+pm.toFixed(0)+'%)')+
+  '<div class="note">'+ondaOf(l)+'ª onda (saída até '+OH[ondaOf(l)]+') · '+l.stops.length+' entregas · '+l.ids.length+' NF'+(over?' · <b style="color:var(--red)">acima da capacidade</b>':'')+'</div>'+(o.body?o.body(l):
+  '<ol class="stops">'+l.stops.map((s,i)=>'<li><b>'+esc(s.dest)+'</b> · '+esc(s.end)+', '+esc(s.bairro)+' <span class="note">(esc. '+esc(s.esc)+', '+s.ids.length+' NF, '+kg(s.kg)+')</span>'+'<div class="nfs">'+s.ids.map(id=>{const n=nById(id);return n?'<span><b>NF '+esc(n.nf)+'</b> · CTRC '+esc(n.ctrc)+' <i>'+n.vol+' vol</i></span>':''}).join('')+'</div>'+(s.hi>=80?' <span class="tag alta">prioridade</span>':'')+(s.ids.some(id=>nById(id)?.comp)?' <span class="tag">coletar comprovante retido</span>':'')+(s.ids.some(id=>nById(id)?.faltaSala)?' <span class="tag red">confirmar na sala</span>':'')+(s.ids.some(id=>(l.forced||[]).includes(id))?' <span class="tag red">não pode ficar: em aberto</span>':'')+(s.ids.some(id=>{const n=nById(id);return n&&futura(n)})?' <span class="tag">prazo futuro, pode sair</span>':'')+(o.edit?'<div class="row" style="gap:6px;margin-top:4px"><button class="sm" data-up="'+esc(l.p)+'|'+i+'" aria-label="Subir entrega"'+(i?'':' disabled')+'>↑</button><button class="sm" data-dn="'+esc(l.p)+'|'+i+'" aria-label="Descer entrega"'+(i<l.stops.length-1?'':' disabled')+'>↓</button><select class="sm" data-mv="'+esc(s.ids.join(','))+'" aria-label="Mover entrega">'+destOpts(l.p)+'</select></div>':'')+'</li>').join('')+'</ol>'+(o.edit?'<div class="row" style="margin-top:10px"><button class="sm" data-ct="'+esc(l.id)+'">Copiar CTRCs (opção 35)</button><label class="note">Trocar veículo:</label><select class="sm" data-swap="'+esc(l.p)+'">'+'<option value="">escolher placa...</option>'+S.fleet.filter(f=>f.disp&&f.p!==l.p).map(f=>'<option value="'+esc(f.p)+'">'+esc(f.p)+' · '+esc(f.t)+(S.plan.loads.some(x=>x.p===f.p)?' (troca as cargas)':' (livre)')+'</option>').join('')+'</select></div>':''))+'</div>';
+}
+V.roteirizacao=()=>{
+  const P=S.plan,lib=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)).length,nv=S.fleet.filter(v=>v.disp).length;
+  let h='<div class="row"><h2>Roteirização</h2><span class="sp"></span><button class="or" id="gen">Gerar programação ('+lib+' notas, '+nv+' veículos)</button>'+(P?'<button id="expPlan">Baixar para enviar (abre sem login)</button><button class="pri" id="okPlan">Confirmar e enviar ao noturno</button><button id="clrPlan">Descartar</button>':'')+'</div><p class="note">Tudo pode ser ajustado à mão depois de gerar: mover entrega entre carros, mudar a ordem, trocar a placa ou tirar da programação. 1) Cada placa de rota fixa pega primeiro as notas dos seus escaninhos, por prioridade (agendada, atrasada, previsão vencida/hoje/amanhã, reentrega, cliente A). 2) O que sobra vai para os carros "diversos" como reforço de um escaninho só (como a base faz), e só mistura com vizinho da mesma região se faltar carro. 3) Respeita peso (peso calculado do SSW, com 10% de folga), cubagem e nº máximo de entregas de cada placa. Veículos e escaninhos fixos se ajustam em "Frota e escaninhos".</p>';
+  if(!P)return h+'<div class="empty-st">Clique em <b>Gerar programação</b> para montar as cargas com as notas liberadas nos escaninhos.</div>';
+  const tk=P.loads.reduce((s,l)=>s+l.kg,0),ti=P.loads.reduce((s,l)=>s+l.ids.length,0);
+  const mix=P.loads.filter(l=>l.esc.length>2).length;h+='<div class="panel" style="margin:10px 0 16px"><b>'+P.loads.length+' cargas</b>'+' com '+ti+' notas e '+kg(tk)+' · '+(P.loads.length-mix)+' cargas com até 2 escaninhos'+' · gerada às '+esc(P.at)+(P.out.length?' · <b style="color:var(--red)">'+P.out.length+' notas ficaram para o próximo dia</b>':'')+(P.loads.some(l=>avisoTxt(l))?'<div class="risk" style="margin-top:10px"><b>⚠ '+P.loads.filter(l=>avisoTxt(l)).length+' carro(s) em risco</b> com '+P.loads.reduce((s,l)=>s+(l.forced||[]).length,0)+' nota(s) que não podem ficar colocadas acima do limite. Nota antiga ou com previsão até amanhã nunca fica de fora: ela fica em aberto no carro da rota, e o carro aparece marcado abaixo. Avalie antes de liberar.</div>':'')+(P.livres.length?'<div class="note">Veículos sem carga: '+P.livres.map(esc).join(', ')+'</div>':'')+'</div><div class="grid2">'+P.loads.map(l=>loadCard(l,{edit:1})).join('')+'</div>';
+  if(P.out.length){const o=P.out.map(x=>Object.assign({},nById(x.id),{why:x.why})).filter(n=>n.id).sort((a,b)=>prio(b).s-prio(a).s);h+='<h3 style="margin:28px 0 8px">Ficaram para o próximo dia</h3>'+noteRows(o,{total:o.length,act:n=>'<select class="sm" data-mv="'+esc(n.id)+'" aria-label="Colocar em carga">'+destOpts('').replace('Mover para...','Colocar em...')+'</select>'})}
+  return h;
+};
+V.carregamento=()=>{
+  const ap={};S.notes.filter(n=>n.status==='apont').forEach(n=>(ap[n.veic]=ap[n.veic]||[]).push(n));
+  const apH=Object.keys(ap).length?'<details><summary>Já apontadas para entrega no SSW ('+S.notes.filter(n=>n.status==='apont').length+')</summary><div class="scroll"><table><thead><tr><th>Veículo</th><th class="num">NF</th><th class="num">Peso</th></tr></thead><tbody>'+Object.entries(ap).sort((a,b)=>b[1].length-a[1].length).map(([v,a])=>'<tr><td>'+esc(v)+'</td><td class="num">'+a.length+'</td><td class="num">'+kg(a.reduce((s,n)=>s+n.peso,0))+'</td></tr>').join('')+'</tbody></table></div></details>':'';
+  if(!S.cargas.length)return'<h2>Carregamento noturno</h2><div class="empty-st" style="margin-top:14px">Nenhuma carga confirmada ainda. Gere e confirme a programação na aba Roteirização.</div>'+apH;
+  return'<div class="row"><h2>Carregamento noturno</h2><span class="sp"></span><button id="expCarg">Baixar para enviar (abre sem login)</button><button id="cpAll">Copiar todos os romaneios</button><button id="newDay">Fechar dia (tirar as carregadas)</button></div><p class="note">Carregue na ordem das ondas: a 1ª onda são as rotas mais longe da filial (Pavuna, Dutra) ou que cruzam a ponte e a Zona Sul, que precisam sair primeiro. Dentro do baú, a última entrega entra primeiro. O romaneio copiado traz os CTRCs para apontar a placa no SSW.</p>'+[1,2,3].map(o=>{const cs=S.cargas.filter(l=>ondaOf(l)===o);return cs.length?'<h3 style="margin:22px 0 10px">'+o+'ª onda · saída até '+OH[o]+' <span class="note">('+cs.length+' carros)</span></h3><div class="grid2">'+cs.map(l=>{const done=l.ids.every(id=>nById(id)?.status==='carr');
+    return loadCard(l,{status:done?'Carregada':'A carregar',body:l=>'<ol class="stops" reversed>'+l.stops.slice().reverse().map(s=>'<li><b>'+esc(s.dest)+'</b> <span class="note">esc. '+esc(s.esc)+' · '+esc(s.bairro)+'</span><div>'+s.ids.map(id=>{const n=nById(id);if(!n)return'';return'<label class="chk" style="margin:4px 12px 0 0;font-size:13px"><input type="checkbox" data-carr="'+esc(id)+'"'+(n.status==='carr'?' checked':'')+'> NF '+esc(n.nf)+' · CTRC '+esc(n.ctrc)+' ('+n.vol+' vol)</label>'}).join('')+'</div></li>').join('')+'</ol><div class="row" style="margin-top:10px"><button class="sm" data-cp="'+esc(l.id)+'">Copiar romaneio</button><button class="sm" data-ct="'+esc(l.id)+'">Copiar CTRCs (opção 35)</button><button class="sm" data-allc="'+esc(l.id)+'">Marcar tudo carregado</button></div>'})}).join('')+'</div>':''}).join('')+apH;
+};
+V.importar=()=>'<h2>Importar relatório 455 do SSW</h2><div class="grid2" style="margin-top:14px"><div class="panel"><h3>Arquivo exportado</h3><p class="note">Selecione o arquivo gerado pelo 455 (Arquivo = E, Excel/CSV). Pode ser o .sswweb, .csv ou .txt. O arquivo é lido só neste navegador.</p><input type="file" id="ssw" accept=".sswweb,.csv,.txt,text/plain"><p class="note" id="impMsg">'+(S.imp?'Última importação: '+esc(S.imp.em)+' · '+esc(S.imp.resumo):'Nenhum relatório importado ainda.')+'</p></div><div class="panel"><h3>Como gerar no SSW</h3><ol style="margin:6px 0 0;padding-left:1.2em;font-size:14px"><li>Opção 455, Unidade <b>RIO</b> com <b>R</b> (recebedora).</li><li>Período de emissão: últimos 31 dias.</li><li>Entrega: <b>P</b> (pendentes), para o arquivo vir só com o que não foi entregue.</li><li>Arquivo: <b>E</b>. Dados complementares: <b>B</b> (ocorrências).</li></ol><p class="note">O sistema usa: Localização Atual (no armazém, apontado, em trânsito), Setor de Destino (escaninho), última ocorrência (agendamento, divergência, reentrega), previsão, entrega programada, dias de atraso, peso, cubagem e ABC do pagador.</p></div></div>';
+V.cadastros=()=>'<div class="row"><h2>Frota e escaninhos</h2><span class="sp"></span><button id="saveCfg" class="pri">Salvar</button><button id="reset">Restaurar padrão</button></div><p class="note">Frota da planilha FROTA RIO (sem os cavalos). "Escaninhos fixos" vem da planilha ROTAS POR NÚMERO (quais placas saem em cada escaninho); deixe em branco para carro "diversos". "Bairros" limita a placa dentro do escaninho: CENTRO = só Centro; -CENTRO = tudo menos Centro; CEP<=59 / CEP>59 = divide pelo 4º e 5º dígito do CEP (precisa da coluna CEP no 455). Marque quem está disponível hoje à noite.</p><h3 style="margin:16px 0 8px">Frota ('+S.fleet.filter(v=>v.disp).length+' disponíveis hoje)</h3><div class="scroll"><table class="cfg"><thead><tr><th>Hoje</th><th>Placa</th><th>Tipo</th><th>Rota (planilha)</th><th>Escaninhos fixos</th><th>Bairros</th><th class="num">Peso máx.</th><th class="num">m³</th><th class="num">Entregas máx.</th><th>Período</th></tr></thead><tbody>'+S.fleet.map((f,i)=>'<tr><td><input type="checkbox" id="v_'+i+'_disp"'+(f.disp?' checked':'')+' aria-label="Disponível hoje '+esc(f.p)+'"></td><td><b>'+esc(f.p)+'</b></td><td style="white-space:nowrap">'+esc(f.t)+'</td><td class="note">'+esc(f.rota)+'</td><td><input type="text" id="v_'+i+'_fix" value="'+esc(f.fix)+'" style="width:7em"></td><td><input type="text" id="v_'+i+'_bres" value="'+esc(f.bres||'')+'" placeholder="todos" style="width:8em" aria-label="Restrição de bairro '+esc(f.p)+'"></td>'+['kg','m3','ent'].map(k=>'<td><input type="number" min="0" step="any" id="v_'+i+'_'+k+'" value="'+esc(f[k])+'" style="width:6.5em"></td>').join('')+'<td class="note">'+esc(f.per||'—')+'</td></tr>').join('')+'</tbody></table></div><h3 style="margin:22px 0 8px">Escaninhos</h3><p class="note">A região agrupa escaninhos vizinhos nos carros diversos.</p><div class="scroll"><table class="cfg"><thead><tr><th>Nº</th><th>Nome</th><th>Região</th><th>Onda de saída</th><th class="num">km da filial</th><th>Cor SSW</th></tr></thead><tbody>'+S.esc.map((e,i)=>'<tr><td><b>'+e.n+'</b></td><td><input type="text" id="e_'+i+'_nome" value="'+esc(e.nome)+'" style="min-width:12em"></td><td><input type="text" id="e_'+i+'_zona" value="'+esc(e.zona)+'" style="min-width:10em"></td><td><select id="e_'+i+'_onda" aria-label="Onda do escaninho '+e.n+'">'+[1,2,3].map(o=>'<option value="'+o+'"'+(+e.onda===o?' selected':'')+'>'+o+'ª (até '+OH[o]+')</option>').join('')+'</select></td><td class="num">~'+(KM[e.n]||'?')+'</td><td class="note">'+e.cor+'</td></tr>').join('')+'</tbody></table></div>';
+
+const VIEWS=['conferencia','escaninhos','roteirizacao','carregamento','importar','cadastros'];
+function render(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'escaninhos';
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  const T={conferencia:'Conferência',escaninhos:'Escaninhos',roteirizacao:'Roteirização',carregamento:'Carregamento noturno',importar:'Importar relatório 455',cadastros:'Frota e escaninhos'};$('#ttl').textContent=T[v];
+  $('#main').innerHTML=(S.demo&&v!=='importar'?'<div class="banner" style="margin-bottom:16px">Você está vendo <b>dados de exemplo</b> (clientes fictícios). Vá em <a href="#importar">Importar SSW</a> e carregue o relatório 455 para ver as notas reais da filial.</div>':'')+V[v]();kpis();
+}
+const commit=m=>{save();render();if(m)toast(m)};
+function liberar(ids){
+  let sem=0;
+  ids.forEach(id=>{const n=nById(id);if(!n)return;n.status='lib';n.manual='lib';n.lib=nowStr();if(!isEsc(n.esc))n.esc=findEsc(n.cidade,n.bairro);if(!isEsc(n.esc))sem++});
+  commit(ids.length+' nota(s) liberada(s)'+(sem?', '+sem+' sem escaninho':''));
+}
+const romaneio=l=>(avisoTxt(l)?'*** ATENCAO: '+avisoTxt(l)+' ***\n':'')+'CARGA '+l.id+' - PLACA '+l.p+' ('+l.t+') - '+ondaOf(l)+'a ONDA, SAIDA ATE '+OH[ondaOf(l)]+(l.fixo&&l.rota!=='DIVERSOS'?' - ROTA '+l.rota:'')+'\nEscaninhos: '+l.esc.join(', ')+' | '+kg(l.kg)+' | '+l.m3.toFixed(1).replace('.',',')+' m³ | '+l.stops.length+' entregas\n'+l.stops.map((s,i)=>(i+1)+'. '+s.dest+' - '+s.end+', '+s.bairro+' ('+s.cidade+') - '+s.ids.map(id=>{const n=nById(id);return'NF '+n?.nf+' / CTRC '+n?.ctrc}).join('; ')).join('\n')+'\nCTRCs: '+l.ids.map(id=>nById(id)?.ctrc).join(' ');
+function exportHTML(loads,out,titulo){const e=esc,dt=fmtD(ymd(today()));const kpi=loads.reduce((a,l)=>(a.n+=l.ids.length,a.k+=l.kg,a),{n:0,k:0});
+const card=l=>{const av=avisoTxt(l),pk=Math.round(l.kg/l.kgCap*100);return'<div class="c'+(av?' r':'')+'"><div class="h"><b>'+e(l.p)+'</b> · '+e(l.t)+(l.fixo&&l.rota!=='DIVERSOS'?' · rota '+e(l.rota):'')+'<span>'+kg(l.kg)+' de '+kg(l.kgCap)+' ('+pk+'%) · '+l.m3.toFixed(1).replace('.',',')+' m³ · '+l.stops.length+' entregas</span></div><div class="s">Escaninhos: '+e(l.esc.join(', '))+'</div>'+(av?'<div class="w">⚠ '+e(av)+'</div>':'')+'<ol>'+l.stops.map(s=>'<li><b>'+e(s.dest)+'</b> · '+e(s.end)+', '+e(s.bairro)+(s.cidade?' ('+e(s.cidade)+')':'')+' <i>esc. '+e(s.esc)+'</i><div class="n">'+s.ids.map(id=>{const n=nById(id);return n?'<span>NF '+e(n.nf)+' · CTRC '+e(n.ctrc)+' · '+n.vol+' vol'+((l.forced||[]).includes(id)?' <em>em aberto</em>':'')+'</span>':''}).join('')+'</div></li>').join('')+'</ol></div>'};
+const body=[1,2,3].map(o=>{const cs=loads.filter(l=>ondaOf(l)===o);return cs.length?'<h2>'+o+'ª onda · saída até '+e(OH[o])+' ('+cs.length+' carros)</h2>'+cs.map(card).join(''):''}).join('');
+const fora=(out||[]).map(x=>{const n=nById(x.id);return n?'<tr><td>'+e(n.nf)+'</td><td>'+e(n.ctrc)+'</td><td>'+e(n.dest)+'</td><td>'+e(n.bairro)+'</td><td>'+e(x.why||'')+'</td></tr>':''}).join('');
+return'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Programação Filial Rio '+e(dt)+'</title><style>body{font:14px/1.45 system-ui,Arial,sans-serif;background:#12151b;color:#e6e9ef;margin:0;padding:14px;max-width:960px;margin:auto}h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:22px 0 8px;color:#f0a35e}.c{background:#1b2029;border:1px solid #2c3442;border-radius:10px;padding:12px;margin:10px 0}.c.r{border-color:#e05a5a}.h{font-size:15px}.h span{display:block;color:#9aa4b5;font-size:13px}.s{color:#9aa4b5;font-size:13px}.w{background:#3a1d1f;color:#ffb4b4;border-radius:8px;padding:8px;margin:8px 0}ol{padding-left:22px;margin:8px 0 0}li{margin:6px 0}i{color:#9aa4b5}.n span{display:inline-block;margin:2px 10px 0 0;font-size:12.5px;color:#c9d1dd}em{color:#ff8a8a;font-style:normal}table{border-collapse:collapse;width:100%;font-size:12.5px}td{border-top:1px solid #2c3442;padding:4px}.k{color:#9aa4b5}</style></head><body><h1>'+e(titulo)+' · Filial Rio · '+e(dt)+'</h1><div class="k">'+loads.length+' cargas · '+kpi.n+' notas · '+kg(kpi.k)+' · gerado em '+e(nowStr())+'. Somente leitura.</div>'+body+(fora?'<h2>Ficaram para o próximo dia ('+(out||[]).length+')</h2><table>'+fora+'</table>':'')+'</body></html>'}
+async function baixar(loads,out,titulo){if(!loads||!loads.length)return toast('Não há cargas para baixar');const html=exportHTML(loads,out,titulo),fn='programacao-rio-'+fmtD(ymd(today())).replace('/','-')+'.html';
+try{const d=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(d){await d.save({filename:fn,data:html});return toast('Arquivo salvo: envie pelo WhatsApp, abre em qualquer celular')}}catch(err){const c=err&&err.code;if(c==='declined')return toast('Download cancelado');}
+try{const u=URL.createObjectURL(new Blob([html],{type:'text/html'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Arquivo baixado: envie pelo WhatsApp')}catch(e2){toast('Não foi possível baixar aqui')}}
+const copy=t=>{try{navigator.clipboard.writeText(t).then(()=>toast('Copiado'),()=>toast('Não foi possível copiar'))}catch(e){toast('Não foi possível copiar')}};
+
+function parseSSW(txt){
+  const lines=txt.split(/\r?\n/);let H=null;const rows=[];
+  for(const l of lines){const c=l.split(';');if(c[0]==='1'&&!H)H=c.map(norm);else if(c[0]==='2'&&H)rows.push(c)}
+  if(!H)throw new Error('Cabeçalho do 455 não encontrado');
+  const ix=n=>H.indexOf(norm(n));const need=['Serie/Numero CTRC','Localizacao Atual','Setor de Destino'];
+  for(const k of need)if(ix(k)<0)throw new Error('Coluna "'+k+'" não encontrada no arquivo');
+  const g=(r,k)=>{const i=ix(k);return i<0?'':(r[i]||'').trim()};
+  const out=[];const hoje=ymd(today());
+  for(const r of rows){
+    if(g(r,'Unidade Receptora')!=='RIO')continue;
+    const loc=norm(g(r,'Localizacao Atual'));let status='';
+    if(loc.includes('NO ARMAZEM DA UNIDADE RIO DE JANEIRO'))status='lib';else if(loc.startsWith('RCS RIO')&&loc.includes('APONTADO PARA ENTREGA'))status='apont';else if(loc.includes('EM TRANSITO COM DESTINO A UNIDADE RIO'))status='trans';else continue;
+    const oc=g(r,'Codigo da Ultima Ocorrencia').padStart(2,'0'),ocTx=g(r,'Complemento da Ultima Ocorrencia'),ocData=br2ymd(g(r,'Data da Ultima Ocorrencia'));
+    let prog=br2ymd(g(r,'Entrega Programada'));if(!prog&&oc==='15'){const m=ocTx.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})/);if(m)prog=br2ymd(m[1])}
+    const setorRaw=g(r,'Setor de Destino').replace(/\s+/g,' ');const sm=setorRaw.match(/^(\d+) (VERMELHA|AMARELA|VERDE)$/);
+    const cidade=g(r,'Cidade do Destinatario'),bairro=g(r,'Bairro do Destinatario');
+    const n={id:g(r,'Serie/Numero CTRC'),ctrc:g(r,'Serie/Numero CTRC'),nf:g(r,'Numero da Nota Fiscal').replace(/^0+/,''),rem:g(r,'Cliente Remetente'),dest:g(r,'Cliente Destinatario'),end:g(r,'Endereco do Destinatario'),bairro,cidade,setor:setorRaw,esc:sm&&+sm[1]<=33?pad2(sm[1]):'',vol:num(g(r,'Quantidade de Volumes')),peso:num(g(r,'Peso Calculado em Kg')),m3:num(g(r,'Cubagem em m3')),valor:num(g(r,'Valor da Mercadoria')),cep:(()=>{const i=H.findIndex(h=>h.includes('CEP')&&(h.includes('DEST')||h.includes('ENTREGA')));return i<0?'':(r[i]||'').trim()})(),abc:g(r,'ABC Pagador'),oc,ocTx,ocData,prev:br2ymd(g(r,'Previsao de Entrega')),prog,atraso:num(g(r,'Quantidade de Dias de Atraso')),status,why:'',reent:REENT.has(oc),veic:status==='apont'?(loc.split('VEICULO:')[1]||'').trim():''};
+    {const re=String(n.cep||'').replace(/\D/g,'')==='21870402'?'06':ruleEsc(cidade,bairro);if(re&&re!==n.esc){if(n.esc)n.corr=1;n.esc=re}}
+    {const NR=['01','03','04','27','30','31','32','33'],isRio=norm(cidade)==='RIO DE JANEIRO',e=+n.esc;
+     if(n.esc&&((isRio&&NR.includes(n.esc))||(!isRio&&e>=2&&e<=26))){const h=D.bai[norm(cidade)+'|'+norm(bairro).slice(0,20)]||(!isRio?D.city[norm(cidade)]:'');if(h&&h!==n.esc){n.esc=h;n.corr=1}else if(!h){n.esc='';}}}
+    if(!n.esc)n.esc=findEsc(cidade,bairro);
+    if(status==='apont'&&!S.fleet.some(f=>f.p===n.veic)){
+      n.salaConf=n.veic||'sem placa';n.veic='';
+      status='lib';n.status='lib';if(/^FALTA/.test(n.salaConf))n.faltaSala=1;
+    }
+    const R=OCR[oc];
+    if(R&&R[0]==='ent')continue;
+    if(R&&R[0]==='desc'&&status==='lib'){n.status='hold';n.why=R[1]+' (desconsiderar)'}
+    if(R&&R[0]==='comp')n.comp=1;
+    if(!R&&status==='lib')n.ocNova=1;
+    if(status==='lib'&&n.status==='lib'&&/CAMILO DOS SANTOS/.test(norm(n.dest))){n.status='hold';n.why='Destinatário é a própria Camilo (interno)'}
+    if(status==='lib'&&n.status==='lib'){
+      if(HOLD[oc]){n.status='hold';n.why=HOLD[oc]}
+      else if(prog&&dd(prog)>1){n.status='hold';n.why='Agendada p/ '+fmtD(prog)}
+      else if(DIV.has(oc))n.status='div';
+      else if(S.confHoje&&oc==='59'&&ocData===hoje)n.status='conf';
+    }
+    out.push(n);
+  }
+  return out;
+}
+function importar(list,arquivo){
+  const old=new Map(S.notes.filter(()=>!S.demo).map(n=>[n.id,n]));
+  list.forEach(n=>{const o=old.get(n.id);if(!o)return;
+    if(n.status!=='apont'&&n.status!=='trans'&&['prog','carr'].includes(o.status)){n.status=o.status;n.carga=o.carga}
+    else if(o.manual==='lib'&&['div','hold','conf'].includes(n.status)){n.status='lib';n.manual='lib'}
+    if(o.escManual){n.esc=o.esc;n.escManual=1}});
+  const keepIds=new Set(list.map(n=>n.id));
+  const kept=S.demo?[]:S.notes.filter(n=>!keepIds.has(n.id)&&['prog','carr'].includes(n.status));
+  S.notes=list.concat(kept);S.demo=false;S.plan=null;
+  if(!S.cargas)S.cargas=[];
+  const c=st=>list.filter(n=>n.status===st).length;
+  const sc=list.filter(n=>n.salaConf).length,on=[...new Set(list.filter(n=>n.ocNova).map(n=>n.oc))];S.imp={em:nowStr(),arquivo,resumo:list.length+' CTRCs da RIO: '+(sc?sc+' apontadas em placa de conferência voltaram para programar, ':'')+(c('lib')+c('div')+c('hold')+c('conf'))+' no armazém, '+c('apont')+' apontados, '+c('trans')+' em trânsito'+(on.length?', ocorrências fora da tabela (programadas normalmente): '+on.join(', '):'')+(list.filter(n=>n.corr).length?', '+list.filter(n=>n.corr).length+' com setor SSW corrigido pela planilha de rotas':'')};
+  commit('Importado: '+S.imp.resumo);location.hash='escaninhos';
+}
+
+const PWH='78d8965541081156aadcc95336a1511ae4dc1cf94c8672258dfc05b6499b9af3';let unlockUntil=0,pwPend=null;
+function sha256(str){const K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
+  const b=new TextEncoder().encode(str),l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(b);m[l]=128;const dv=new DataView(m.buffer);dv.setUint32(n-4,l*8);
+  let H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];const w=new Array(64);const r=(x,y)=>(x>>>y)|(x<<(32-y));
+  for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+    let[a,bb,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+    H=H.map((x,i)=>(x+[a,bb,c,d,e,f,g,h][i])|0)}
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+function gate(acao,fn){if(Date.now()<unlockUntil)return fn();pwPend=fn;let m=$('#pwBox');if(!m){m=document.createElement('div');m.id='pwBox';document.body.appendChild(m)}
+  m.innerHTML='<div class="pwcard" role="dialog" aria-modal="true" aria-labelledby="pwT"><h3 id="pwT">Senha necessária</h3><p class="note">Para '+esc(acao)+' é preciso a senha da operação.</p><input type="password" id="pwIn" autocomplete="off" aria-label="Senha"><div class="note" id="pwErr" style="color:var(--red);min-height:18px"></div><div class="row" style="justify-content:flex-end;gap:8px"><button id="pwCancel">Cancelar</button><button class="or" id="pwOk">Entrar</button></div></div>';
+  m.className='on';setTimeout(()=>$('#pwIn')&&$('#pwIn').focus(),30)}
+function pwTry(){const i=$('#pwIn');if(!i)return;if(sha256(i.value)===PWH){unlockUntil=Date.now()+15*60000;fbLogin(i.value);const f=pwPend;pwPend=null;$('#pwBox').className='';$('#pwBox').innerHTML='';f&&f()}else{$('#pwErr').textContent='Senha incorreta.';i.value='';i.focus()}}
+function pwClose(){pwPend=null;const m=$('#pwBox');if(m){m.className='';m.innerHTML=''}const f=$('#ssw');if(f)f.value=''}
+document.addEventListener('keydown',ev=>{if(ev.target&&ev.target.id==='pwIn'){if(ev.key==='Enter')pwTry();if(ev.key==='Escape')pwClose()}});
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='pwOk')return pwTry();if(b.id==='pwCancel')return pwClose();
+  if(d.esc){selEsc=selEsc===d.esc?null:d.esc;render();return}
+  if(d.lib)return liberar([d.lib]);
+  if(b.id==='libSel'){const ids=[...document.querySelectorAll('.ck:checked')].map(c=>c.dataset.id);return ids.length?liberar(ids):toast('Selecione ao menos uma nota')}
+  if(b.id==='allEsc'){selEsc=null;return render()}
+  if(d.up||d.dn){const[pl,i]=(d.up||d.dn).split('|');const l=S.plan.loads.find(x=>x.p===pl),j=+i,k=d.up?j-1:j+1;if(l&&l.stops[k]){[l.stops[j],l.stops[k]]=[l.stops[k],l.stops[j]];l.manual=1;save();render()}return}
+  if(b.id==='ctaGen')return gate('gerar a programação',()=>{S.plan=route();save();location.hash='roteirizacao';render();toast('Programação gerada: '+S.plan.loads.length+' cargas')});
+  if(b.id==='gen')return gate('gerar a programação',()=>{S.plan=route();commit('Programação gerada: '+S.plan.loads.length+' cargas')});
+  if(b.id==='expPlan')return baixar(S.plan?.loads,S.plan?.out,'Programação');
+  if(b.id==='expCarg')return baixar(S.cargas,null,'Carregamento noturno');
+  if(b.id==='clrPlan'){S.plan=null;return commit('Programação descartada')}
+  if(b.id==='okPlan'){const P=S.plan,tag=fmtD(ymd(today())).replace('/','');P.loads.forEach(l=>{l.id=l.id+'-'+tag;l.ids.forEach(id=>{const n=nById(id);if(n){n.status='prog';n.carga=l.p}})});S.cargas=S.cargas.concat(P.loads);S.plan=null;commit(P.loads.length+' cargas enviadas ao carregamento noturno');location.hash='carregamento';return}
+  if(d.ct){const l=S.cargas.find(x=>x.id===d.ct)||S.plan?.loads.find(x=>x.id===d.ct);return l&&copy(l.ids.map(id=>nById(id)?.ctrc).join('\n'))}
+  if(d.cp)return copy(romaneio(S.cargas.find(x=>x.id===d.cp)));
+  if(b.id==='cpAll')return copy(S.cargas.map(romaneio).join('\n\n'));
+  if(d.allc){S.cargas.find(x=>x.id===d.allc).ids.forEach(id=>{const n=nById(id);if(n)n.status='carr'});return commit('Carga marcada como carregada')}
+  if(b.id==='newDay'){const keep=S.cargas.filter(l=>!l.ids.every(id=>nById(id)?.status==='carr'));const gone=new Set(S.cargas.filter(l=>!keep.includes(l)).flatMap(l=>l.ids));S.notes=S.notes.filter(n=>!gone.has(n.id));S.cargas=keep;return commit('Dia fechado: '+gone.size+' notas carregadas saíram da lista')}
+  if(b.id==='saveCfg'){S.fleet.forEach((f,i)=>{f.disp=$('#v_'+i+'_disp').checked;f.fix=$('#v_'+i+'_fix').value.trim();f.bres=$('#v_'+i+'_bres').value.trim().toUpperCase();['kg','m3','ent'].forEach(k=>f[k]=Math.max(0,+$('#v_'+i+'_'+k).value||0))});S.esc.forEach((e,i)=>{e.nome=$('#e_'+i+'_nome').value.trim();e.zona=$('#e_'+i+'_zona').value.trim();e.onda=+$('#e_'+i+'_onda').value});return commit('Cadastros salvos')}
+  if(b.id==='reset'){if(d.sure){const keep=S.demo?null:S.notes;S=fresh();if(keep){S.notes=keep;S.demo=false}else S.notes=sample();return commit('Frota e escaninhos restaurados')}d.sure=1;b.textContent='Clique de novo para confirmar'}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.id==='ckAll')document.querySelectorAll('.ck').forEach(c=>c.checked=t.checked);
+  if(t.dataset.carr){const n=nById(t.dataset.carr);if(n){n.status=t.checked?'carr':'prog';commit()}}
+  if(t.dataset.setesc){const n=nById(t.dataset.setesc);if(n&&t.value){n.esc=t.value;n.escManual=1;S.learn[norm(n.cidade)+'|'+norm(n.bairro).slice(0,20)]=t.value;S.notes.forEach(x=>{if(x.status==='lib'&&!isEsc(x.esc))x.esc=findEsc(x.cidade,x.bairro)});commit('NF '+n.nf+' no escaninho '+t.value)}}
+  if(t.dataset.mv&&t.value){const ids=t.dataset.mv.split(',');moveIds(ids,t.value);return commit(t.value==='__out'?ids.length+' NF tirada(s) da programação':ids.length+' NF movida(s) para '+t.value)}
+  if(t.dataset.swap&&t.value){swapVeh(t.dataset.swap,t.value);return commit('Carga passou para '+t.value)}
+  if(t.id==='cfgConf'){S.confHoje=t.checked;save()}
+  if(t.id==='ssw'&&t.files[0]){const f=t.files[0];return gate('importar um novo relatório do SSW',()=>{$('#impMsg').textContent='Lendo '+f.name+' ('+(f.size/1048576).toFixed(1)+' MB)...';
+    f.arrayBuffer().then(buf=>{const txt=new TextDecoder('windows-1252').decode(buf);const list=parseSSW(txt);if(!list.length)throw new Error('Nenhum CTRC da unidade RIO encontrado');importar(list,f.name)}).catch(e=>{$('#impMsg').textContent='Não consegui ler: '+e.message;toast('Erro na importação')})})}
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){q=ev.target.value;clearTimeout(q.h);const pos=ev.target.selectionStart;setTimeout(()=>{if(q!==ev.target.value)return;render();const i=$('#q');if(i){i.focus();i.setSelectionRange(pos,pos)}},250)}});
+addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>
