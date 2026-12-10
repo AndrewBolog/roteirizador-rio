@@ -420,17 +420,25 @@ V.escaninhos=()=>{
   '<details><summary>Retidas, não saem hoje ('+hold.length+')</summary><p class="note">Aguardando agendamento, agendadas para depois de amanhã, cobrança, devolução, sinistro, retira ou redespacho.</p>'+noteRows(hold,{total:hold.length,act:n=>'<button class="sm" data-lib="'+esc(n.id)+'">Liberar</button>'})+'</details>';
 };
 
+const DEDIC=[{nome:'PROFARMA',re:/PROFARMA/},{nome:'AMAZON',re:/AMAZON/},{nome:'VENANCIO',re:/\bVENANCIO\b/},{nome:'RAIA',re:/\bRAIA\b|RAIADROGASIL/},{nome:'PACHECO',re:/DROGARIAS? PACHECO/},{nome:'PETROBRAS CORDOVIL',re:/PETROBRAS/,bai:/CORDOVIL/},{nome:'AMERICANAS',re:/AMERICANAS/},{nome:'CARREFOUR',re:/CARREFOUR/}];
+const dedOf=n=>{const d=norm(n.dest),b=norm(n.bairro);const x=DEDIC.find(r=>r.re.test(d)&&(!r.bai||r.bai.test(b)));return x?x.nome:''};
 function route(){
   const cap=v=>isBig(v)?{kg:+v.kg||0,m3:+v.m3||0,ent:Math.min(+v.ent||BIGENT,BIGENT)}:{kg:(+v.kg||0)*TOL,m3:(+v.m3||0)*TOL,ent:+v.ent||99};
   const veh=S.fleet.filter(v=>v.disp).map(v=>Object.assign({},v,{fixA:String(v.fix||'').split(/[,; ]+/).filter(Boolean).map(x=>pad2(+x))}));
-  const notes=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)).map(n=>({n,p:prio(n)})).sort((a,b)=>b.p.s-a.p.s||a.n.esc.localeCompare(b.n.esc));
+  const notesAll=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)).map(n=>({n,p:prio(n)})).sort((a,b)=>b.p.s-a.p.s||a.n.esc.localeCompare(b.n.esc));
+  const dedIt=notesAll.filter(it=>dedOf(it.n)),notes=notesAll.filter(it=>!dedOf(it.n));
   const L=new Map();const used=new Set();
   const key=n=>norm(n.dest)+'|'+norm(n.end);
   const load=v=>{if(!L.has(v.p))L.set(v.p,{v,items:[],kg:0,m3:0,stops:new Set()});return L.get(v.p)};
-  const fits=(v,n)=>{const l=L.get(v.p),c=cap(v);const k=l?l.kg:0,m=l?l.m3:0,s=l?l.stops.size+(l.stops.has(key(n))?0:1):1;if(grande(v,n))return false;return k+n.peso<=c.kg&&m+n.m3<=c.m3&&s<=c.ent};
+  const fits=(v,n)=>{const l=L.get(v.p),c=cap(v);if(l&&l.ded)return false;const k=l?l.kg:0,m=l?l.m3:0,s=l?l.stops.size+(l.stops.has(key(n))?0:1):1;if(grande(v,n))return false;return k+n.peso<=c.kg&&m+n.m3<=c.m3&&s<=c.ent};
   const put=(v,it)=>{const l=load(v);l.items.push(it);l.kg+=it.n.peso;l.m3+=it.n.m3;l.stops.add(key(it.n));used.add(v.p)};
   const zoneOf=e=>escBy(e)?.zona||'';const isFio=v=>/FIORINO/.test(v.t||'');
   const out=[],rest=[];
+  {const G=new Map();dedIt.forEach(it=>{const k=key(it.n);if(!G.has(k))G.set(k,[]);G.get(k).push(it)});
+   for(const g of G.values()){const kg=g.reduce((a,x)=>a+x.n.peso,0),m3=g.reduce((a,x)=>a+x.n.m3,0),vol=kg>250||m3>1.5,nm=dedOf(g[0].n);
+    const c=veh.filter(v=>!used.has(v.p)&&!v.fixA.length&&!isFio(v)&&(!isBig(v)||vol)&&cap(v).kg>=kg&&cap(v).m3>=m3).sort((a,b)=>a.kg-b.kg)[0];
+    if(!c){g.forEach(x=>out.push({id:x.n.id,why:'Carro dedicado ('+nm+'): sem veículo livre que comporte, separe um carro só para ela'}));continue}
+    g.forEach(x=>put(c,x));const l=L.get(c.p);l.ded=nm;l.seed=g[0].n.esc;l.zona=zoneOf(g[0].n.esc)}}
   for(const it of notes){const v=veh.find(v=>v.fixA.includes(it.n.esc)&&bOk(v,it.n)&&fits(v,it.n));v?put(v,it):rest.push(it)}
   const dem={};rest.forEach(it=>{dem[it.n.esc]=(dem[it.n.esc]||0)+it.n.peso});
   for(const it of rest){
@@ -452,7 +460,7 @@ function route(){
     if(f){put(f,it);out.splice(i--,1)}}
   for(let i=out.length-1;i>=0;i--){const it=L2.get(out[i].id);if(!it||!antiga(it.n))continue;const n=it.n,e=n.esc,z=zoneOf(e);
     const occ=v=>{const l=L.get(v.p),c=cap(v);const k=(l?l.kg:0)+n.peso,m=(l?l.m3:0)+n.m3;return Math.max(k/c.kg,m/c.m3)};
-    const okV=v=>!grande(v,n)&&(!isBig(v)||fits(v,n));
+    const okV=v=>!(L.get(v.p)&&L.get(v.p).ded)&&!grande(v,n)&&(!isBig(v)||fits(v,n));
     const by=a=>a.filter(okV).sort((x,y)=>occ(x)-occ(y))[0];
     const mine=v=>(v.fixA.includes(e)&&bOk(v,n))||(used.has(v.p)&&L.get(v.p).seed===e);
     const near=v=>used.has(v.p)&&(L.get(v.p).zona===z||v.fixA.some(x=>zoneOf(x)===z));
@@ -466,7 +474,7 @@ function route(){
   const loads=[...L.values()].map(l=>{
     const g={};l.items.forEach(x=>{const k=key(x.n);(g[k]=g[k]||{dest:x.n.dest,end:x.n.end,bairro:x.n.bairro,cidade:x.n.cidade,esc:x.n.esc,ids:[],kg:0,vol:0,hi:0}).ids.push(x.n.id);g[k].kg+=x.n.peso;g[k].vol+=x.n.vol;g[k].hi=Math.max(g[k].hi,x.p.s)});
     const stops=Object.values(g).sort((a,b)=>a.esc.localeCompare(b.esc)||norm(a.bairro).localeCompare(norm(b.bairro))||norm(a.end).localeCompare(norm(b.end)));
-    return{p:l.v.p,t:l.v.t,rota:l.v.rota,fixo:l.v.fixA.length>0,kgCap:+l.v.kg,m3Cap:+l.v.m3,entCap:+l.v.ent||0,forced:l.forced||[],kg:l.kg,m3:l.m3,ids:l.items.map(x=>x.n.id),esc:[...new Set(l.items.map(x=>x.n.esc))].sort(),stops};
+    return{p:l.v.p,t:l.v.t,rota:l.v.rota,fixo:l.v.fixA.length>0,kgCap:+l.v.kg,m3Cap:+l.v.m3,entCap:+l.v.ent||0,forced:l.forced||[],ded:l.ded||'',kg:l.kg,m3:l.m3,ids:l.items.map(x=>x.n.id),esc:[...new Set(l.items.map(x=>x.n.esc))].sort(),stops};
   }).sort((a,b)=>a.esc[0].localeCompare(b.esc[0]));
   loads.forEach((l,i)=>l.id='C'+(i+1));
   return{loads,out,at:nowStr(),livres:veh.filter(v=>!used.has(v.p)).map(v=>v.p+' ('+v.t+')')};
@@ -505,7 +513,7 @@ const avisoTxt=l=>{const k=risco(l);if(!k.r.length&&!k.f)return'';return(k.f?k.f
 function loadCard(l,o={}){
   const pk=l.kg/l.kgCap*100,pm=l.m3/l.m3Cap*100;const over=pk>TOL*100+.5||pm>TOL*100+.5;const av=avisoTxt(l);
   const m=(lab,p,txt)=>'<div class="mrow"><span>'+lab+'</span><div class="meter"><i class="'+(p>100?'hi':'')+'" style="width:'+Math.min(100,p).toFixed(0)+'%"></i></div><span class="num">'+txt+'</span></div>';
-  return'<div class="panel load"><h3>'+esc(l.p)+' · '+esc(l.t)+' <span class="note">'+esc(l.id)+' · '+(l.fixo?'rota fixa'+(l.rota&&l.rota!=='DIVERSOS'?' '+esc(l.rota):''):'diversos')+' · esc. '+l.esc.map(esc).join(', ')+'</span>'+(/FIORINO/.test(l.t||'')||PROD[l.p]?'<span class="tag">produção</span>':'')+(l.manual?'<span class="tag">ajustada</span>':'')+(o.status?'<span class="tag '+(o.status==='Carregada'?'ok':'')+'">'+o.status+'</span>':'')+(av?'<span class="tag red">⚠ risco</span>':'')+'</h3>'+(av?'<div class="risk"><b>⚠ Atenção, carro em risco.</b> '+esc(av)+'</div>':'')+
+  return'<div class="panel load"><h3>'+esc(l.p)+' · '+esc(l.t)+' <span class="note">'+esc(l.id)+' · '+(l.fixo?'rota fixa'+(l.rota&&l.rota!=='DIVERSOS'?' '+esc(l.rota):''):'diversos')+' · esc. '+l.esc.map(esc).join(', ')+'</span>'+(l.ded?'<span class="tag red">carro dedicado: '+esc(l.ded)+'</span>':'')+(/FIORINO/.test(l.t||'')||PROD[l.p]?'<span class="tag">produção</span>':'')+(l.manual?'<span class="tag">ajustada</span>':'')+(o.status?'<span class="tag '+(o.status==='Carregada'?'ok':'')+'">'+o.status+'</span>':'')+(av?'<span class="tag red">⚠ risco</span>':'')+'</h3>'+(av?'<div class="risk"><b>⚠ Atenção, carro em risco.</b> '+esc(av)+'</div>':'')+
   m('Peso',pk,kg(l.kg)+' ('+pk.toFixed(0)+'%)')+m('Cubagem',pm,l.m3.toFixed(1).replace('.',',')+' m³ ('+pm.toFixed(0)+'%)')+
   '<div class="note">'+ondaOf(l)+'ª onda (saída até '+OH[ondaOf(l)]+') · '+l.stops.length+' entregas · '+l.ids.length+' NF'+(over?' · <b style="color:var(--red)">acima da capacidade</b>':'')+'</div>'+(o.body?o.body(l):
   '<ol class="stops">'+l.stops.map((s,i)=>'<li><b>'+esc(s.dest)+'</b> · '+esc(s.end)+', '+esc(s.bairro)+' <span class="note">(esc. '+esc(s.esc)+', '+s.ids.length+' NF, '+kg(s.kg)+')</span>'+'<div class="nfs">'+s.ids.map(id=>{const n=nById(id);return n?'<span><b>NF '+esc(n.nf)+'</b> · CTRC '+esc(n.ctrc)+' <i>'+n.vol+' vol</i></span>':''}).join('')+'</div>'+(s.hi>=80?' <span class="tag alta">prioridade</span>':'')+(s.ids.some(id=>nById(id)?.comp)?' <span class="tag">coletar comprovante retido</span>':'')+(s.ids.some(id=>nById(id)?.faltaSala)?' <span class="tag red">confirmar na sala</span>':'')+(s.ids.some(id=>(l.forced||[]).includes(id))?' <span class="tag red">não pode ficar: em aberto</span>':'')+(s.ids.some(id=>{const n=nById(id);return n&&futura(n)})?' <span class="tag">prazo futuro, pode sair</span>':'')+(o.edit?'<div class="row" style="gap:6px;margin-top:4px"><button class="sm" data-up="'+esc(l.p)+'|'+i+'" aria-label="Subir entrega"'+(i?'':' disabled')+'>↑</button><button class="sm" data-dn="'+esc(l.p)+'|'+i+'" aria-label="Descer entrega"'+(i<l.stops.length-1?'':' disabled')+'>↓</button><select class="sm" data-mv="'+esc(s.ids.join(','))+'" aria-label="Mover entrega">'+destOpts(l.p)+'</select></div>':'')+'</li>').join('')+'</ol>'+(o.edit?'<div class="row" style="margin-top:10px"><button class="sm" data-ct="'+esc(l.id)+'">Copiar CTRCs (opção 35)</button><label class="note">Trocar veículo:</label><select class="sm" data-swap="'+esc(l.p)+'">'+'<option value="">escolher placa...</option>'+S.fleet.filter(f=>f.disp&&f.p!==l.p).map(f=>'<option value="'+esc(f.p)+'">'+esc(f.p)+' · '+esc(f.t)+(S.plan.loads.some(x=>x.p===f.p)?' (troca as cargas)':' (livre)')+'</option>').join('')+'</select></div>':''))+'</div>';
