@@ -444,8 +444,8 @@ V.escaninhos=()=>{
   '<details><summary>Retidas, não saem hoje ('+hold.length+')</summary><p class="note">Aguardando agendamento, agendadas para depois de amanhã, cobrança, devolução, sinistro, retira ou redespacho.</p>'+noteRows(hold,{total:hold.length,act:n=>'<button class="sm" data-lib="'+esc(n.id)+'">Liberar</button>'})+'</details>';
 };
 
-const DEDIC=[{nome:'PROFARMA',re:/PROFARMA/},{nome:'AMAZON',re:/AMAZON/},{nome:'VENANCIO',re:/\bVENANCIO\b/},{nome:'RAIA',re:/\bRAIA\b|RAIADROGASIL/},{nome:'PACHECO',re:/DROGARIAS? PACHECO/},{nome:'PETROBRAS CORDOVIL',re:/PETROBRAS/,bai:/CORDOVIL/},{nome:'AMERICANAS',re:/AMERICANAS/},{nome:'CARREFOUR',re:/CARREFOUR/}];
-const dedOf=n=>{const d=norm(n.dest),b=norm(n.bairro);const x=DEDIC.find(r=>r.re.test(d)&&(!r.bai||r.bai.test(b)));return x?x.nome:''};
+const DEDIC=[{nome:'PROFARMA',re:/PROFARMA/},{nome:'AMAZON',re:/AMAZON/},{nome:'VENANCIO',re:/\bVENANCIO\b/},{nome:'RAIA',re:/\bRAIA\b|RAIADROGASIL/},{nome:'PACHECO',re:/DROGARIAS? PACHECO/},{nome:'PETROBRAS CORDOVIL',re:/PETROBRAS/,bai:/CORDOVIL/},{nome:'AMERICANAS',re:/AMERICANAS/},{nome:'CARREFOUR CAXIAS',re:/CARREFOUR/,cid:/CAXIAS/}];
+const dedOf=n=>{const d=norm(n.dest),b=norm(n.bairro);const x=DEDIC.find(r=>r.re.test(d)&&(!r.bai||r.bai.test(b))&&(!r.cid||r.cid.test(norm(n.cidade))));return x?x.nome:''};
 function route(){
   const cap=v=>RESV[v.p]?{kg:Math.min(+v.kg||0,RESV[v.p].kg),m3:+v.m3||0,ent:RESV[v.p].ent}:isBig(v)?{kg:+v.kg||0,m3:+v.m3||0,ent:Math.min(+v.ent||BIGENT,BIGENT)}:{kg:(+v.kg||0)*TOL,m3:(+v.m3||0)*TOL,ent:+v.ent||99};
   const veh=S.fleet.filter(v=>v.disp&&!COLETA.includes(v.p)).map(v=>Object.assign({},v,{fixA:String(v.fix||'').split(/[,; ]+/).filter(Boolean).map(x=>pad2(+x))}));

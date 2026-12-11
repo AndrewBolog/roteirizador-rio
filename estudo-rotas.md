@@ -721,3 +721,10 @@ Andrew: São Lourenço estava no KTJ5180, mas é dos outros carros; por enquanto
 - SOESC: notas do 03 só entram em KTJ5180 (Centro), KWF5B05 e LLY8H41. Nenhum outro carro (HNF0A44, livres, dedicados, reforço) pega 03.
 - Notas antigas do 03 que não cabem não são mais forçadas acima do limite: ficam fora com o motivo "Rota 03 só tem ... e não cabe sem passar do limite: decida se inclui", e aparecem na lista da rota filtrada.
 - Teste: 455 antigo, 2 notas do 03 ficam para decisão; 455 novo, 1. Forçadas e extras sem mudança nas outras rotas.
+
+## Carrefour: carro dedicado só em Caxias (11/12)
+
+Andrew: o Carrefour agendado com carro dedicado é só o de Duque de Caxias; nas demais rotas vai no carro da rota.
+
+- DEDIC: entrada CARREFOUR agora exige cidade DUQUE DE CAXIAS (campo cid). Os outros Carrefour seguem a regra normal da rota.
+- Teste: Carrefour simulado no 07 (Rio) foi no LLN4E96 junto da rota; Carrefour de Caxias (29) saiu sozinho no KPG6G23. Forçadas/extras sem mudança.
