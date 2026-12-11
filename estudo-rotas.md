@@ -736,3 +736,11 @@ Andrew: na Barra da Tijuca, abaixo de 12900 é rota 07 e acima é rota 08.
 - Lido como o número na Av. das Américas (CEP não serve: 22790-702 vai do 12100 ao 15500).
 - Regra no import: bairro Barra da Tijuca ou Recreio + endereço na Av. das Américas → número < 12900 = 07, ≥ 12900 = 08. Vale por cima do setor do SSW e da faixa de CEP. Outras ruas da Barra seguem como antes.
 - 455 novo: "Das Américas 12100" (vinha 08) passou para 07; "Av. das Américas 7700" (vinha 10) passou para 07; 13850 em diante fica 08. Forçadas/extras sem mudança.
+
+## Barra/Recreio pelo endereço, mesmo com setor 09 no CT-e (11/12)
+
+Andrew: se o CT-e vem como rota 9, considerar o endereço: Recreio dos Bandeirantes é rota 08, Barra da Tijuca é rota 07.
+
+- No import, para o Rio: bairro RECREIO → 08; bairro BARRA DA TIJUCA → 07 (CEP 22790-22792 e 22795-22799, que são Recreio, → 08). Vale por cima do setor do SSW (09, 15, 16, 25, 99...).
+- Depois disso a regra da Av. das Américas (< 12900 = 07, ≥ 12900 = 08) decide.
+- 455 antigo: 7 notas da Barra/Recreio que vinham como 09 (Ayrton Senna 2150/5500, José Silva de Azevedo Neto 200, Jorge Fontenelle) foram para 07/08. Forçadas 4→3 (notas 6→5), extras 0. 455 novo sem mudança nos totais.
