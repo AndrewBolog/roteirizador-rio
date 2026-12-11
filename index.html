@@ -469,6 +469,7 @@ function route(){
   const dem={};rest.forEach(it=>{dem[it.n.esc]=(dem[it.n.esc]||0)+it.n.peso});
   for(const it of rest){
     const n=it.n,e=n.esc,z=zoneOf(e);
+    if(favN(n)){const f=veh.find(v=>isFio(v)&&used.has(v.p)&&L.get(v.p).fav&&fits(v,n))||veh.find(v=>isFio(v)&&!used.has(v.p)&&!v.fixA.length&&fits(v,n));if(f){const nw=!used.has(f.p);put(f,it);const l=L.get(f.p);if(nw){l.seed=e;l.zona=z;l.fav=1}dem[e]-=n.peso;continue}}
     const seed=v=>used.has(v.p)&&!v.fixA.length&&L.get(v.p).seed===e&&fits(v,n);
     let v=veh.find(seed)||veh.find(v=>v.fixA.length&&v.fixA.some(x=>zoneOf(x)===z)&&bOk(v,n)&&fits(v,n)&&L.get(v.p)&&L.get(v.p).kg<cap(v).kg*.7);
     if(!v){const free=veh.filter(v=>!used.has(v.p)&&!v.fixA.length&&!isFio(v)&&!grande(v,n)&&!favBlock(v,n)&&cap(v).kg>=n.peso&&cap(v).m3>=n.m3).sort((a,b)=>a.kg-b.kg);
