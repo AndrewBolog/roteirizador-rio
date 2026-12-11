@@ -744,3 +744,10 @@ Andrew: se o CT-e vem como rota 9, considerar o endereço: Recreio dos Bandeiran
 - No import, para o Rio: bairro RECREIO → 08; bairro BARRA DA TIJUCA → 07 (CEP 22790-22792 e 22795-22799, que são Recreio, → 08). Vale por cima do setor do SSW (09, 15, 16, 25, 99...).
 - Depois disso a regra da Av. das Américas (< 12900 = 07, ≥ 12900 = 08) decide.
 - 455 antigo: 7 notas da Barra/Recreio que vinham como 09 (Ayrton Senna 2150/5500, José Silva de Azevedo Neto 200, Jorge Fontenelle) foram para 07/08. Forçadas 4→3 (notas 6→5), extras 0. 455 novo sem mudança nos totais.
+
+## Taquara só no LJI9745/KWK7I47 (11/12)
+
+Andrew: Taquara é do LJI9745 e do KWK7I47; tirar do LAF5468.
+
+- Algumas notas de Taquara têm CEP na faixa da Freguesia (22740-22779), que é do LAF5468/LPZ9F54. Agora nota do 09 com bairro TAQUARA não entra nesses carros e pode entrar no LJI9745/KWK7I47.
+- Teste: 455 novo, Taquara 12 no KWK7I47 e 6 no LJI9745 (antes 1 no LAF5468); 455 antigo, 9 no KWK7I47 e 8 no LJI9745 (Taquara de Caxias segue no 31). Forçadas/extras sem mudança.
