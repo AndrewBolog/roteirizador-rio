@@ -628,6 +628,7 @@ function parseSSW(txt){
      if(n.esc&&((isRio&&NR.includes(n.esc))||(!isRio&&e>=2&&e<=26))){const h=D.bai[norm(cidade)+'|'+norm(bairro).slice(0,20)]||(!isRio?D.city[norm(cidade)]:'');if(h&&h!==n.esc){n.esc=h;n.corr=1}else if(!h){n.esc='';}}}
     if(!n.esc)n.esc=findEsc(cidade,bairro);
     {const ce=cepEsc(n.cep);if(ce&&ce!==n.esc){n.esc=ce;n.corr=1}}
+    {const m=/BARRA DA TIJUCA|RECREIO/.test(norm(bairro))&&norm(n.end).match(/AMERICAS\D{0,8}?(\d{1,6})/);if(m){const be=+m[1]<12900?'07':'08';if(be!==n.esc){n.esc=be;n.corr=1}}}
     {const k=norm(n.dest)+' '+norm(n.end);const cr=CLIRULE.find(x=>x.re.test(k));if(cr){n.esc=cr.esc;n.cliRule=cr.nome;if(cr.p)n.cliP=cr.p}}
     if(status==='apont'&&!S.fleet.some(f=>f.p===n.veic)){
       n.salaConf=n.veic||'sem placa';n.veic='';

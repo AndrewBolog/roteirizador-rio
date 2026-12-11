@@ -728,3 +728,11 @@ Andrew: o Carrefour agendado com carro dedicado é só o de Duque de Caxias; nas
 
 - DEDIC: entrada CARREFOUR agora exige cidade DUQUE DE CAXIAS (campo cid). Os outros Carrefour seguem a regra normal da rota.
 - Teste: Carrefour simulado no 07 (Rio) foi no LLN4E96 junto da rota; Carrefour de Caxias (29) saiu sozinho no KPG6G23. Forçadas/extras sem mudança.
+
+## Barra da Tijuca: Av. das Américas divide 07 e 08 (11/12)
+
+Andrew: na Barra da Tijuca, abaixo de 12900 é rota 07 e acima é rota 08.
+
+- Lido como o número na Av. das Américas (CEP não serve: 22790-702 vai do 12100 ao 15500).
+- Regra no import: bairro Barra da Tijuca ou Recreio + endereço na Av. das Américas → número < 12900 = 07, ≥ 12900 = 08. Vale por cima do setor do SSW e da faixa de CEP. Outras ruas da Barra seguem como antes.
+- 455 novo: "Das Américas 12100" (vinha 08) passou para 07; "Av. das Américas 7700" (vinha 10) passou para 07; 13850 em diante fica 08. Forçadas/extras sem mudança.
