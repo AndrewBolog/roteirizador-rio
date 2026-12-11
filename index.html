@@ -432,6 +432,16 @@ function route(){
   const veh=S.fleet.filter(v=>v.disp).map(v=>Object.assign({},v,{fixA:String(v.fix||'').split(/[,; ]+/).filter(Boolean).map(x=>pad2(+x))}));
   const notesAll=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)).map(n=>({n,p:prio(n)})).sort((a,b)=>b.p.s-a.p.s||a.n.esc.localeCompare(b.n.esc));
   const dedIt=notesAll.filter(it=>dedOf(it.n)),notes=notesAll.filter(it=>!dedOf(it.n));
+  const swaps=[];
+  {const isF=v=>/FIORINO/.test(v.t||'');const grp=new Map();
+   veh.filter(v=>v.fixA.length&&!isF(v)&&!String(v.bres||'').trim()).forEach(v=>{const k=v.fixA.slice().sort().join(',');if(!grp.has(k))grp.set(k,[]);grp.get(k).push(v)});
+   for(const [k,vs] of grp){const es=k.split(',');if(veh.some(v=>!vs.includes(v)&&!isF(v)&&v.fixA.some(x=>es.includes(x))))continue;
+    const ns=notes.filter(it=>es.includes(it.n.esc)).map(it=>it.n);if(!ns.length)continue;
+    const kg=ns.reduce((a,n)=>a+n.peso,0),m3=ns.reduce((a,n)=>a+n.m3,0),st=new Set(ns.map(n=>norm(n.dest)+'|'+norm(n.end))).size;
+    if(ns.some(n=>n.peso>FIOMAX))continue;
+    const fs=veh.filter(f=>isF(f)&&!swaps.some(s=>s.fio===f.p)&&(f.fixA.length?f.fixA.some(x=>es.includes(x)):true)&&kg<=+f.kg&&m3<=+f.m3&&st<=(+f.ent||30)).sort((a,b)=>(b.fixA.length?1:0)-(a.fixA.length?1:0));
+    const f=fs[0];if(!f)continue;
+    f.fixA=es.slice();vs.forEach(v=>{v.fixA=[];v.livre=k});swaps.push({esc:k,fio:f.p,liberados:vs.map(v=>v.p),kg:Math.round(kg),ent:st})}}
   const L=new Map();const used=new Set();
   const key=n=>norm(n.dest)+'|'+norm(n.end);
   const load=v=>{if(!L.has(v.p))L.set(v.p,{v,items:[],kg:0,m3:0,stops:new Set()});return L.get(v.p)};
@@ -451,7 +461,7 @@ function route(){
     const seed=v=>used.has(v.p)&&!v.fixA.length&&L.get(v.p).seed===e&&fits(v,n);
     let v=veh.find(seed)||veh.find(v=>v.fixA.length&&v.fixA.some(x=>zoneOf(x)===z)&&bOk(v,n)&&fits(v,n)&&L.get(v.p)&&L.get(v.p).kg<cap(v).kg*.7);
     if(!v){const free=veh.filter(v=>!used.has(v.p)&&!v.fixA.length&&!isFio(v)&&!grande(v,n)&&cap(v).kg>=n.peso&&cap(v).m3>=n.m3).sort((a,b)=>a.kg-b.kg);
-      const w=free.find(v=>(PREF[v.p]||[]).includes(e))||free.find(v=>v.kg*TOL>=Math.min(dem[e],12000))||free[free.length-1];
+      const w=free.find(v=>(PREF[v.p]||[]).includes(e))||free.find(v=>v.livre&&v.livre.split(',').some(x=>zoneOf(x)===z))||free.find(v=>v.kg*TOL>=Math.min(dem[e],12000))||free[free.length-1];
       if(w){put(w,it);const l=L.get(w.p);l.seed=e;l.zona=z;dem[e]-=n.peso;continue}
       v=veh.find(v=>used.has(v.p)&&!v.fixA.length&&L.get(v.p).zona===z&&fits(v,n));
       if(!v){out.push({id:n.id,why:veh.some(v=>cap(v).kg>=n.peso&&cap(v).m3>=n.m3)?'Sem veículo com espaço hoje':'Maior que qualquer veículo disponível'});continue}}
@@ -483,7 +493,7 @@ function route(){
     return{p:l.v.p,t:l.v.t,rota:l.v.rota,fixo:l.v.fixA.length>0,kgCap:+l.v.kg,m3Cap:+l.v.m3,entCap:+l.v.ent||0,forced:l.forced||[],ded:l.ded||'',kg:l.kg,m3:l.m3,ids:l.items.map(x=>x.n.id),esc:[...new Set(l.items.map(x=>x.n.esc))].sort(),stops};
   }).sort((a,b)=>a.esc[0].localeCompare(b.esc[0]));
   loads.forEach((l,i)=>l.id='C'+(i+1));
-  return{loads,out,at:nowStr(),livres:veh.filter(v=>!used.has(v.p)).map(v=>v.p+' ('+v.t+')')};
+  return{loads,out,swaps,at:nowStr(),livres:veh.filter(v=>!used.has(v.p)).map(v=>v.p+' ('+v.t+')')};
 }
 
 function rebuild(l){
@@ -529,7 +539,7 @@ V.roteirizacao=()=>{
   let h='<div class="row"><h2>Roteirização</h2><span class="sp"></span><button class="or" id="gen">Gerar programação ('+lib+' notas, '+nv+' veículos)</button>'+(P?'<button id="expPlan">Baixar para enviar (abre sem login)</button><button class="pri" id="okPlan">Confirmar e enviar ao noturno</button><button id="clrPlan">Descartar</button>':'')+'</div><p class="note">Tudo pode ser ajustado à mão depois de gerar: mover entrega entre carros, mudar a ordem, trocar a placa ou tirar da programação. 1) Cada placa de rota fixa pega primeiro as notas dos seus escaninhos, por prioridade (agendada, atrasada, previsão vencida/hoje/amanhã, reentrega, cliente A). 2) O que sobra vai para os carros "diversos" como reforço de um escaninho só (como a base faz), e só mistura com vizinho da mesma região se faltar carro. 3) Respeita peso (peso calculado do SSW, sem folga; quando a cubagem do SSW vem baixa ou zerada, conta no mínimo 1 m³ a cada 300 kg), cubagem e nº máximo de entregas de cada placa. Veículos e escaninhos fixos se ajustam em "Frota e escaninhos".</p>';
   if(!P)return h+'<div class="empty-st">Clique em <b>Gerar programação</b> para montar as cargas com as notas liberadas nos escaninhos.</div>';
   const tk=P.loads.reduce((s,l)=>s+l.kg,0),ti=P.loads.reduce((s,l)=>s+l.ids.length,0);
-  const mix=P.loads.filter(l=>l.esc.length>2).length;h+='<div class="panel" style="margin:10px 0 16px"><b>'+P.loads.length+' cargas</b>'+' com '+ti+' notas e '+kg(tk)+' · '+(P.loads.length-mix)+' cargas com até 2 escaninhos'+' · gerada às '+esc(P.at)+(P.out.length?' · <b style="color:var(--red)">'+P.out.length+' notas ficaram para o próximo dia</b>':'')+(P.loads.some(l=>avisoTxt(l))?'<div class="risk" style="margin-top:10px"><b>⚠ '+P.loads.filter(l=>avisoTxt(l)).length+' carro(s) em risco</b> com '+P.loads.reduce((s,l)=>s+(l.forced||[]).length,0)+' nota(s) que não podem ficar colocadas acima do limite. Nota antiga ou com previsão até amanhã nunca fica de fora: ela fica em aberto no carro da rota, e o carro aparece marcado abaixo. Avalie antes de liberar.</div>':'')+(P.out.some(o=>o.extra)?'<div class="risk" style="margin-top:10px"><b>⚠ '+P.out.filter(o=>o.extra).length+' nota(s) antiga(s) não cabem em nenhum carro da noite</b>: pedir carro extra ou caminhão. Estão no fim da página, em "Ficaram para o próximo dia".</div>':'')+(P.livres.length?'<div class="note">Veículos sem carga: '+P.livres.map(esc).join(', ')+'</div>':'')+'</div><div class="grid2">'+P.loads.map(l=>loadCard(l,{edit:1})).join('')+'</div>';
+  const mix=P.loads.filter(l=>l.esc.length>2).length;h+='<div class="panel" style="margin:10px 0 16px"><b>'+P.loads.length+' cargas</b>'+' com '+ti+' notas e '+kg(tk)+' · '+(P.loads.length-mix)+' cargas com até 2 escaninhos'+' · gerada às '+esc(P.at)+(P.out.length?' · <b style="color:var(--red)">'+P.out.length+' notas ficaram para o próximo dia</b>':'')+(P.loads.some(l=>avisoTxt(l))?'<div class="risk" style="margin-top:10px"><b>⚠ '+P.loads.filter(l=>avisoTxt(l)).length+' carro(s) em risco</b> com '+P.loads.reduce((s,l)=>s+(l.forced||[]).length,0)+' nota(s) que não podem ficar colocadas acima do limite. Nota antiga ou com previsão até amanhã nunca fica de fora: ela fica em aberto no carro da rota, e o carro aparece marcado abaixo. Avalie antes de liberar.</div>':'')+((P.swaps||[]).length?'<div class="note" style="margin-top:10px">Rota com pouca carga foi de Fiorino: '+P.swaps.map(w=>'esc. '+esc(w.esc)+' ('+w.kg+' kg, '+w.ent+' entregas) na '+esc(w.fio)+', '+w.liberados.map(esc).join(', ')+' ficou livre para reforçar região próxima').join(' · ')+'</div>':'')+(P.out.some(o=>o.extra)?'<div class="risk" style="margin-top:10px"><b>⚠ '+P.out.filter(o=>o.extra).length+' nota(s) antiga(s) não cabem em nenhum carro da noite</b>: pedir carro extra ou caminhão. Estão no fim da página, em "Ficaram para o próximo dia".</div>':'')+(P.livres.length?'<div class="note">Veículos sem carga: '+P.livres.map(esc).join(', ')+'</div>':'')+'</div><div class="grid2">'+P.loads.map(l=>loadCard(l,{edit:1})).join('')+'</div>';
   if(P.out.length){const o=P.out.map(x=>Object.assign({},nById(x.id),{why:x.why})).filter(n=>n.id).sort((a,b)=>prio(b).s-prio(a).s);h+='<h3 style="margin:28px 0 8px">Ficaram para o próximo dia</h3>'+noteRows(o,{total:o.length,act:n=>'<select class="sm" data-mv="'+esc(n.id)+'" aria-label="Colocar em carga">'+destOpts('').replace('Mover para...','Colocar em...')+'</select>'})}
   return h;
 };
