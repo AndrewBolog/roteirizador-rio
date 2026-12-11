@@ -487,8 +487,8 @@ function route(){
     if(favN(n)){const f=veh.find(v=>isFio(v)&&used.has(v.p)&&L.get(v.p).fav&&fits(v,n))||veh.find(v=>isFio(v)&&!used.has(v.p)&&!v.fixA.length&&fits(v,n));if(f){const nw=!used.has(f.p);put(f,it);const l=L.get(f.p);if(nw){l.seed=e;l.zona=z;l.fav=1}dem[e]-=n.peso;continue}}
     if(volum(n)){const dv=veh.find(v=>isBig(v)&&used.has(v.p)&&L.get(v.p).div&&L.get(v.p).zona===z&&fits(v,n));if(dv){put(dv,it);dem[e]-=n.peso;continue}}
     const seed=v=>used.has(v.p)&&!v.fixA.length&&L.get(v.p).seed===e&&fits(v,n);
-    let v=veh.find(seed)||veh.find(v=>v.fixA.length&&v.fixA.some(x=>zoneOf(x)===z)&&bOk(v,n)&&fits(v,n)&&L.get(v.p)&&L.get(v.p).kg<cap(v).kg*.7);
-    if(!v){const free=veh.filter(v=>!used.has(v.p)&&!v.fixA.length&&!isFio(v)&&!grande(v,n)&&!favBlock(v,n)&&cap(v).kg>=n.peso&&cap(v).m3>=n.m3).sort((a,b)=>a.kg-b.kg);
+    let v=veh.find(seed)||veh.find(v=>v.fixA.length&&v.fixA.includes(e)&&bOk(v,n)&&fits(v,n)&&L.get(v.p)&&L.get(v.p).kg<cap(v).kg*.7);
+    if(!v){const free=veh.filter(v=>!used.has(v.p)&&!v.fixA.length&&!isFio(v)&&(!v.livre||v.livre.split(',').some(x=>zoneOf(x)===z))&&!grande(v,n)&&!favBlock(v,n)&&cap(v).kg>=n.peso&&cap(v).m3>=n.m3).sort((a,b)=>a.kg-b.kg);
       const w=free.find(v=>(PREF[v.p]||[]).includes(e))||free.find(v=>v.livre&&v.livre.split(',').some(x=>zoneOf(x)===z))||free.find(v=>v.kg*TOL>=Math.min(dem[e],12000))||free[free.length-1];
       if(w){put(w,it);const l=L.get(w.p);l.seed=e;l.zona=z;dem[e]-=n.peso;continue}
       v=veh.find(v=>used.has(v.p)&&!v.fixA.length&&L.get(v.p).zona===z&&fits(v,n));
@@ -506,8 +506,8 @@ function route(){
     const okV=v=>!(L.get(v.p)&&L.get(v.p).ded)&&!favBlock(v,n)&&!ponte(v,n)&&!grande(v,n)&&(!isBig(v)||fits(v,n));
     const by=a=>a.filter(okV).sort((x,y)=>occ(x)-occ(y))[0];
     const mine=v=>(v.fixA.includes(e)&&bOk(v,n))||(used.has(v.p)&&L.get(v.p).seed===e);
-    const near=v=>used.has(v.p)&&(L.get(v.p).zona===z||v.fixA.some(x=>zoneOf(x)===z));
-    const v=veh.find(v=>(mine(v)||near(v))&&okV(v)&&fits(v,n))||veh.filter(v=>used.has(v.p)&&okV(v)&&fits(v,n)).sort((a,b)=>(near(b)?1:0)-(near(a)?1:0)||occ(a)-occ(b))[0]||by(veh.filter(mine))||by(veh.filter(v=>mine(v)||near(v)))||by(veh.filter(v=>used.has(v.p)));
+    const near=v=>used.has(v.p)&&(L.get(v.p).zona===z||v.fixA.some(x=>zoneOf(x)===z));const own=v=>!v.fixA.length||mine(v)||v.fixA.some(x=>zoneOf(x)===z);
+    const v=veh.find(v=>(mine(v)||near(v))&&okV(v)&&fits(v,n))||veh.filter(v=>used.has(v.p)&&own(v)&&okV(v)&&fits(v,n)).sort((a,b)=>(near(b)?1:0)-(near(a)?1:0)||occ(a)-occ(b))[0]||by(veh.filter(mine))||by(veh.filter(v=>mine(v)||near(v)))||by(veh.filter(v=>used.has(v.p)&&own(v)));
     if(!v)continue;
     {const l=L.get(v.p);if(l&&!fits(v,n)){const cand=l.items.filter(x=>futura(x.n)).sort((a,b)=>a.p.s-b.p.s||b.n.peso-a.n.peso);
       for(const x of cand){if(fits(v,n))break;l.items.splice(l.items.indexOf(x),1);l.kg-=x.n.peso;l.m3-=x.n.m3;l.stops=new Set(l.items.map(y=>key(y.n)));out.push({id:x.n.id,why:'Prazo futuro (vence '+fmtD(x.n.prev)+'): saiu para dar lugar a nota que não pode ficar'})}}}
