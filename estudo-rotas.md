@@ -759,3 +759,11 @@ Andrew: pode programar normalmente ocorrência 53 (mercadoria avariada) e 50 (fa
 - OCR 50 e 53 passaram de "div" (divergência, fora da programação) para "prog" (entram como nota liberada).
 - 455 novo: notas na programação 555 → 643, cargas 55 → 57, forçadas 0, extras 0.
 - 455 antigo (dados velhos, muitas divergências paradas): 1256 → 1364 notas, forçadas 3 → 17 (29 notas), 9 pedidos de carro extra. Se pesar no dia a dia, dá para limitar por idade da ocorrência.
+
+## KWF5B05 leva mais que 1.500 kg (11/12)
+
+Andrew bipou no KWF5B05 sozinho as notas do KWF, do LLY8H41 e as vencendo: 25 CTRCs, 1.539 kg, 5,95 m³ (print do SSW).
+
+- Capacidade do KWF5B05 passou de 1.500 para 1.600 kg (migração mKWF na frota salva). Cubagem segue 10 m³.
+- Limite real ainda a confirmar com o Andrew.
+- 455 novo: rota 03 cabe no KTJ5180 (Centro) + KWF5B05 (1.276 / 1.600 kg); LLY8H41 fica livre. Forçadas/extras sem mudança.
