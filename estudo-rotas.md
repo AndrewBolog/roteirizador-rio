@@ -1,0 +1,714 @@
+# Estudo de rotas por CEP · Filial Rio
+
+Cada rota é estudada a partir dos romaneios reais (SSW 0146). Para cada uma: faixas de CEP (5 dígitos), bairros, tamanho típico da carga e o que entrou no roteirizador.
+
+## Escaninho 01 · Magé (QUV9F84, 3/4 FROTA)
+
+**Base:** 10 romaneios entre 04/11 e 30/11, com 207 CTRCs, todos no QUV9F84. Um carro só por dia. Nenhum dia precisou de um segundo carro.
+
+**Faixa de CEP:** 25900 a 25937, o município de Magé inteiro.
+
+| CEP | Notas | Dias com entrega (de 10) | Bairros |
+|---|---|---|---|
+| 25900 | 41 | 10 | Centro, BNH, Santo Aleixo |
+| 25901–25903 | 6 | 2 | Figueira, Vila Nova, Citrolândia, Mundo Novo |
+| 25908 | 3 | 3 | Gandé, Jd Santo Antônio |
+| 25911–25914 | 15 | 5 | Santo Aleixo: Poço Escuro, Vila Velha, Britador, Cascata, Jardim Gandé |
+| 25915 | 10 | 7 | Piabetá, Centro |
+| 25920–25922 | 9 | 4 | Santo Aleixo, Suruí, Campinho |
+| 25925–25926 | 3 | 2 | Guia de Pacobaíba: São Lourenço, Jd da Paz |
+| 25930 | 3 | 3 | Mauá: Maurimárcia, Praia da Esperança |
+| 25931 | 86 | 10 | Piabetá / Vila Inhomirim |
+| 25935–25937 | 16 | 6 | Fragoso, Pq Sayonara, Pq Caçula, Sampaio, Jd Nazareno, Pq Santana |
+
+**Os dois pontos fixos da rota:** Centro de Magé (25900) e Piabetá/Inhomirim (25931). Os dois aparecem em todos os dias e somam 61% das notas.
+
+**Tamanho da carga:**
+
+| | Mínimo | Média | Máximo |
+|---|---|---|---|
+| NF | 5 | 19 | 30 |
+| Entregas | 5 | 13 | 23 |
+| Peso real | 1,2 t | 2,1 t | 3,2 t |
+
+**Peso real x peso calculado:** em média, o peso calculado do SSW ficou 23% acima do peso real. No dia 17/11, por exemplo, foram 3.565 kg calculados para 2.010 kg reais.
+
+**Exceção:** em 23/11, o carro levou 2 NF de Nova Iguaçu (R. Juiz Antônio Belot de Souza).
+
+**No roteirizador:** CEP de 25900 a 25939 vai sempre para o escaninho 01, mesmo que o bairro ou a cidade venham escritos errados. O site já mandava todo Magé para o 01. No 455 de 11/12, as 55 notas com CEP de Magé caíram no 01.
+
+**Fora da rota:** Guapimirim (CEP 25940 em diante) é atendido por outra filial e não entra no carro de Magé. Confirmado pelo Andrew em 11/12.
+
+## Escaninho 02 · Guaratiba / Santa Cruz / Sepetiba (CXA4J27 IVECO + KVY7E89 Fiorino)
+
+**Base:** 17 romaneios entre 04/11 e 30/11. Um deles (12/11) veio repetido. São 9 do KVY7E89 e 7 do CXA4J27, que só rodaram juntos em 3 dias (06/11, 09/11 e 30/11). Nos outros dias, um carro só fez a rota.
+
+**Como a rota é dividida: por região e por peso.**
+
+| | KVY7E89 (Fiorino) | CXA4J27 (IVECO) |
+|---|---|---|
+| Região principal | Guaratiba (CEP 23020–23036): Guaratiba, Pedra, Ilha e Barra de Guaratiba. Sepetiba (23530–23545). | Santa Cruz (23510–23595), Paciência (23573–23587), Cosmos e Inhoaíba (23060–23073) |
+| Peso por nota | média de 24 kg, máximo de 265 kg | média de 90 kg, chega a 1.500 kg |
+| Carga do dia | 160–450 kg reais, 7–17 entregas | 0,7–2,9 t reais, 7–16 entregas |
+
+Nos três dias em que os dois carros rodaram, a Fiorino ficou com Guaratiba e Sepetiba, e o IVECO com Santa Cruz, Paciência e Cosmos. Uma nota leve de Santa Cruz às vezes entra na Fiorino para completar a carga.
+
+**No roteirizador:**
+- **Prioridade da Fiorino.** No escaninho 02, a KVY7E89 tem prioridade nos CEPs 23020–23039 (Guaratiba) e 23530–23549 (Sepetiba), desde que a nota tenha até 120 kg. O CXA4J27 fica com Santa Cruz, Paciência, Cosmos, Inhoaíba e todas as notas pesadas.
+- **Ordem de enchimento.** A Fiorino enche primeiro com o 02. Só depois ela completa com outras rotas, como o 06.
+- **Dia com pouca carga.** Se o 02 inteiro couber na Fiorino, ela faz a rota sozinha e o IVECO fica livre para reforçar outra rota.
+
+## Escaninho 03 — Centro de Niterói (KTJ5180, 3/4)
+
+Fonte: 18 romaneios do KTJ5180, de 03/11 a 30/11 (435 notas).
+
+- **Área:** 95% das notas são do Centro de Niterói, com CEP 24020 (238 notas) e 24030 (174 notas). Às vezes ele também pega Ilha da Conceição (24050), o 24000 (Centro genérico) e a área de São Domingos e General Andrade Neves (24210).
+- **Icaraí (24220/24230):** apareceu só 8 vezes em 435 notas, sempre nota pesada. O padrão é Icaraí ficar com os outros carros do 03.
+- **Volume por dia:** de 9 a 34 notas, de 7 a 32 entregas e de 0,9 a 2,5 t de peso real. A média por nota é 64 kg e a mediana é 35 kg. 70 notas passaram de 120 kg.
+- **Clientes que se repetem:** ASICS (entregas agendadas), Calçados Sonho, J.C.F. Balthazar, Pernambuco Motos, Elétrica Portugal e Impar.
+
+**Regra no site:**
+- O KTJ5180 só recebe notas com CEP de 24000 a 24039, que é o Centro propriamente dito. A regra vale também quando o bairro vem em branco ou escrito errado.
+- Ajuste de 11/12: Ponta d'Areia (24040), Ilha da Conceição (24050) e Ingá/São Domingos (24210) saíram da faixa do KTJ. Nos romaneios, quem faz esses CEPs é a Fiorino ou o carro de Icaraí.
+- Conferência com os romaneios: 418 das 435 notas do KTJ (96%) caem nessa faixa. As 17 de fora são 10 de Icaraí pesado e 7 notas soltas.
+- Ele não pega nota de outra cidade, nem no repasse de notas atrasadas.
+- O KWF5B05 (carro de Icaraí) não pega notas de 24000 a 24039. O LLY8H41 (Fiorino) pega o Centro só como sobra.
+
+### Escaninho 03: Icaraí e o resto de Niterói (LLY8H41 Fiorino e HOA1G36 3/4)
+
+Fonte: 20 romaneios, de 03/11 a 30/11. LLY8H41 tem 16 romaneios e 250 notas. HOA1G36 tem 6 romaneios e 116 notas.
+
+**Fiorino LLY8H41**
+- Sai quase todo dia.
+- Faz Icaraí (124 notas), Fonseca (32), Santa Rosa (16), Barreto (13) e Ingá (8).
+- Também faz 22 notas leves do Centro, quando o Centro sobra.
+- São só notas leves: a maior tem 100 kg, a média é 15 kg e o total fica entre 140 e 410 kg por dia.
+- Leva de 10 a 28 notas por dia.
+
+**3/4 HOA1G36**
+- Saiu só em 6 dias (04, 10, 11, 12, 13 e 30/11), sempre junto com a Fiorino.
+- Faz sobretudo Icaraí (77 notas) e Ingá, com as notas pesadas. A média é 96 kg, a maior tem 1.093 kg e 27 notas passaram de 120 kg.
+- Leva de 0,8 a 2,9 t por dia.
+- O Ministério Público aparece 14 vezes.
+
+**Leitura dos dados:**
+- O Centro fica com o KTJ5180.
+- A Fiorino desafoga Icaraí e os bairros em volta.
+- Quando Icaraí tem carga pesada, entra um carro maior.
+
+**Regra no site:**
+- A Fiorino LLY8H41 não tem mais o bloqueio do Centro. As notas do Centro vão primeiro para o KTJ5180, e quando ele lota a Fiorino pega o que sobrar.
+- Nota acima de 120 kg nunca vai para a Fiorino.
+
+## Escaninho 04: Niterói Região Oceânica e Pendotiba (LIE6F12, 3/4)
+
+Fonte: 15 romaneios do LIE6F12, de 04/11 a 30/11 (277 notas). Nesse período só esse carro fez a rota.
+
+- **Bairros:** Itaipu (56 notas), Piratininga (45), São Francisco (29), Pendotiba (22), Serra Grande (18), Baldeador (11), Maravista (11), Charitas, Jurujuba, Badu, Camboinhas, Rio do Ouro e Engenho do Mato.
+- **CEPs:**
+  - 24310 a 24370 (240 notas)
+  - 24140 e 24141, Baldeador e Caramujo (16 notas)
+  - Pegou só 12 notas soltas do Centro e de Icaraí.
+- **Volume por dia:** de 14 a 31 notas, de 13 a 31 entregas e de 0,7 a 2,4 t de peso real. A média por nota é 70 kg e 44 notas passaram de 120 kg.
+- **O carro nunca saiu de Niterói.** Apareceu só uma nota fora, de São João de Meriti.
+
+**Regras no site (11/12):**
+- Os CEPs 24310 a 24379 e 24140 a 24141 vão para o 04, mesmo quando o bairro vem escrito errado (ITAUPU, PIRAPITINGA, em branco) ou mapeado para o 03 (Jacaré, Baldeador).
+- Regra da ponte: carro de Niterói (03 e 04) só leva nota de Niterói, e carro do lado do Rio não leva nota de Niterói.
+
+## Escaninho 05: Campo Grande (PVC3J98 3/4, mais KPW7B33 em novembro e HOA1G36 em dezembro)
+
+Fonte: 28 romaneios.
+- PVC3J98: 15 romaneios, 322 notas.
+- KPW7B33 (KIA Bongo): 8 romaneios em novembro, 135 notas.
+- HOA1G36: 5 romaneios de 03/12 a 09/12, 95 notas.
+
+**Divisão confirmada: os dois primeiros números depois do "230" do CEP.**
+- **PVC3J98 fica com 23010 a 23059.** As faixas mais fortes são 23045, 23050 e 23052, mais 23040/23042 e 23010 a 23017. Das notas dele com CEP 230xx, 314 de 319 (98%) estão nessa faixa.
+- **O segundo carro fica com 23060 a 23099.** As faixas mais fortes são 23070 a 23097: 23080, 23085, 23087 e 23092.
+  - Em novembro esse carro foi o KPW7B33: 127 de 132 notas (96%) na faixa.
+  - Em dezembro passou a ser o HOA1G36: 91 de 93 notas (98%) na faixa.
+- **Volume por dia:**
+  - PVC3J98: de 13 a 35 notas e de 0,95 a 2,7 t.
+  - KPW7B33: de 13 a 22 notas e de 0,6 a 1,3 t.
+  - HOA1G36: de 11 a 25 notas e de 1,2 a 3,4 t.
+- **Cuidado:** Cosmos, Inhoaíba e Paciência (rota 02) usam CEPs no meio dessas faixas (23058 a 23066 e 23073). Por isso o escaninho continua sendo definido pelo bairro, e a divisão por CEP vale só dentro do 05.
+
+**Regra no site:** já estava certa.
+- O PVC3J98 é "CEP<=59" e o HOA1G36 é "CEP>59". O site lê os dígitos 4 e 5 do CEP, o que equivale a 23059.
+- Não foi preciso mudar nada.
+
+## Escaninho 06: Bangu, Realengo e Sulacap (MTK7I78, 3/4)
+
+Fonte: 18 romaneios do MTK7I78, de 03/11 a 30/11 (454 notas). Só esse carro fez a rota no período.
+
+- **Bairros:** Bangu (218 notas), Realengo (60), Jardim Sulacap (59), Padre Miguel (49), Magalhães Bastos (17), Deodoro (10), Senador Camará (10), Campo dos Afonsos (6) e Vila Kennedy (4).
+- **CEPs:**
+  - 21810 a 21875: Bangu, Padre Miguel, Senador Camará e Vila Kennedy.
+  - 21710 a 21775: Realengo, Sulacap e Campo dos Afonsos.
+  - 21610 a 21616: Deodoro e Magalhães Bastos.
+  - Juntas, essas faixas cobrem 98% das notas.
+- **Volume por dia:** de 17 a 34 notas, de 17 a 31 entregas e de 0,7 a 2,6 t de peso real. A média por nota é 60 kg e 81 notas passaram de 120 kg.
+
+**Regra no site (11/12):** os CEPs 21700 a 21879 vão para o 06, mesmo com bairro escrito errado ou em branco.
+- Isso corrige Campo dos Afonsos, que a planilha mandava para o 21, mas que nos romaneios sempre sai no MTK7I78.
+- Também corrige uma nota com CEP de Realengo e bairro "Benfica".
+- Deodoro e Magalhães Bastos (2161x) continuam indo pelo bairro, porque Marechal Hermes (rota 24) usa os mesmos CEPs.
+
+## Escaninho 07: Barra da Tijuca (GOS1E13 3/4 e LLN4E96 KIA Bongo)
+
+Fonte: 35 romaneios, de 03/11 a 30/11. Veio um arquivo duplicado, que foi descartado.
+- GOS1E13: 18 romaneios, 526 notas.
+- LLN4E96: 17 romaneios, 379 notas.
+- Os dois saem juntos quase todo dia.
+
+**Divisão por CEP:**
+- **GOS1E13 (3/4)** faz o começo da Barra e o Itanhangá: 22611 a 22641, que inclui Jardim Oceânico, Armando Lombardi e Tijucamar (22631 tem 165 notas). Faz também a maior parte do 22640, o CEP genérico da Av. das Américas (211 notas).
+  - Por dia: de 22 a 39 notas e de 0,65 a 3,0 t.
+  - Média de 46 kg por nota; 43 notas passaram de 120 kg.
+- **LLN4E96 (KIA Bongo)** faz a Barra do meio para o fim: 22775 e 22776 (102 notas) e 22790 a 22793 (170 notas). No 22640 entra como apoio (92 notas, a maioria no BarraShopping, Av. das Américas 4666).
+  - Por dia: de 16 a 31 notas e de 0,2 a 1,5 t.
+  - Média de 35 kg por nota; a maior nota teve 351 kg.
+
+**Regra no site (11/12):** LLN4E96 = "07@22770-22799+22640".
+- O KIA tem prioridade nas notas do 07 com CEP de 22770 a 22799.
+- O 22640 ele só pega se sobrar espaço.
+- Do 22611 ao 22641 e o Itanhangá ficam com o GOS1E13.
+- O formato "+" foi criado agora: a faixa antes do "+" tem prioridade, e a faixa depois do "+" só é permitida.
+
+## Escaninho 08: Recreio (KMY5448)
+
+Fonte: 20 romaneios do KMY5448, de 03/11 a 30/11 (435 notas). Só esse carro fez a rota no período; em 12/11 ele saiu duas vezes.
+
+- **CEPs:** 22790 (327 notas) e 22795 (57) cobrem 88% das notas. Também aparecem 22640 (28 notas, Av. das Américas) e 22783 (6).
+- **Bairros:** Recreio dos Bandeirantes, escrito de muitas formas (REC BANDEIRANTES, RECREIO DOS BANDEIR e outras), mais 35 notas com bairro "Barra da Tijuca".
+- **Volume por dia:** de 7 a 31 notas e de 0,2 a 1,9 t de peso real. A média por nota é 45 kg e 42 notas passaram de 120 kg.
+
+**Regras no site (11/12):**
+- Os CEPs 22790 a 22792 e 22795 a 22799 vão para o 08, mesmo com bairro errado. Isso corrigiu 5 notas no 455 de 10/12: Recreio que caía no 07, no 09 e no 16.
+- O 22793 continua sendo do 07: nos romaneios, o LLN4E96 fez esse CEP 168 vezes.
+- A prioridade do LLN4E96 passou a ser 22770 a 22794, para não pegar o 22795 do Recreio.
+
+## Escaninhos 09, 10 e 11: Jacarepaguá (LAF5468, LPZ9F54, LJI9745, KWK7I47)
+
+Fonte: 60 romaneios, de 03/11 a 30/11.
+- LAF5468: 18 romaneios, 403 notas.
+- LJI9745: 17 romaneios, 272 notas.
+- LPZ9F54: 14 romaneios, 179 notas.
+- KWK7I47: 11 romaneios, 164 notas.
+
+**Os 4 carros trabalham em duas duplas por região, não por escaninho.** Em cada dupla, um 3/4 leva as notas pesadas e uma Fiorino leva as leves.
+- **Freguesia, Anil, Pechincha, Gardênia, Cidade de Deus e Itanhangá: CEP 22740 a 22779**
+  - LAF5468 (3/4): média de 67 kg por nota, de 14 a 34 notas e de 1,0 a 2,3 t por dia.
+  - LPZ9F54 (Fiorino): média de 11 kg por nota, maior nota de 61 kg, até 227 kg por dia.
+- **Taquara, Tanque, Curicica, Vargem Pequena, Vargem Grande e Camorim: CEP 22710 a 22739 e 22780 a 22789**
+  - LJI9745 (3/4): média de 103 kg por nota, com notas de até 3,5 t e até 5,4 t por dia.
+  - KWK7I47 (Fiorino): média de 13 kg por nota, maior nota de 67 kg, até 280 kg por dia.
+- O 22775 (Jacarepaguá genérico e Barra Olímpica) aparece nas duas duplas, mas a maior parte foi com LAF e LPZ (157 contra 70).
+
+**Diferença em relação à planilha ROTAS:**
+- A planilha põe Freguesia no 09 (o escaninho de LJI e KWK) e Curicica e Vargens no 11 (o escaninho de LAF e LPZ).
+- Na prática é o contrário: a Freguesia sai com LAF e LPZ, e Curicica e Vargens saem com LJI e KWK.
+
+**Regra no site (11/12):**
+- Os 4 carros ficam fixos em 09, 10 e 11.
+- LAF5468 e LPZ9F54 fazem só o CEP 22740 a 22779, e têm prioridade nessa faixa.
+- LJI9745 e KWK7I47 fazem o resto dos três escaninhos.
+- Nota acima de 120 kg nunca vai para Fiorino.
+
+## Escaninho 12: São Cristóvão, Benfica, Vasco e Caju (KYN0I16)
+
+Fonte: 18 romaneios do KYN0I16, de 03/11 a 30/11 (341 notas). Só esse carro fez a rota no período.
+
+- **CEPs:** 20910 a 20941, com 319 notas (93%). Os mais fortes são 20941 (73 notas), 20930 (52), 20921 (48), 20910 (46) e 20940 (46).
+- **Bairros:** São Cristóvão (226), Benfica (69), Vasco da Gama (18) e Praça da Bandeira (4).
+- **Volume por dia:** de 12 a 26 notas e de 0,5 a 1,9 t de peso real. A média por nota é 69 kg e 57 notas passaram de 120 kg.
+- A placa certa é KYN0I16. O "KYN0I6" que aparecia nos apontamentos era erro de digitação.
+
+**Regra no site (11/12):** os CEPs 20910 a 20941 vão para o 12. No 455 de 10/12, isso corrigiu notas de São Cristóvão que o setor do SSW mandava para o 26.
+
+## Escaninhos 13 e 14: Méier (KXB6F75) e Del Castilho/Cachambi (KFW3947)
+
+Fonte: 41 romaneios, de 03/11 a 30/11.
+- KXB6F75: 19 romaneios, 433 notas.
+- KFW3947: 19 romaneios, 539 notas.
+- TDT6D47: 2 romaneios, 24 notas.
+- LQM9J38: 1 romaneio, 13 notas.
+
+**KXB6F75 (3/4, escaninho 13)**
+- Bairros: Méier (162 notas), Engenho de Dentro, Engenho Novo, Riachuelo, Jacaré, São Francisco Xavier, Lins, Rocha e Sampaio.
+- CEPs: 20710 a 20735 (178 notas) e 20950 a 20975 (112 notas). Também faz um pouco de 20770 a 20785.
+- Por dia: de 12 a 33 notas e de 0,8 a 2,5 t. Média de 77 kg por nota.
+
+**KFW3947 (3/4, escaninho 14)**
+- Bairros: Del Castilho (181 notas), Cachambi (93), Pilares, Higienópolis, Inhaúma, Piedade, Quintino, Todos os Santos e Tomás Coelho.
+- CEPs: 20740 a 20771 (com 20760, 20765 e 20771 como os mais fortes) e 21050 a 21061 (89 notas).
+- Por dia: de 6 a 59 notas e de 0,4 a 2,8 t. Média de 65 kg por nota.
+
+**As Fiorinos TDT6D47 e LQM9J38** entraram só 3 vezes, com notas leves (máximo de 56 kg), para desafogar os dois 3/4.
+
+**Regras no site (11/12):** a tabela de bairros já batia em 85% a 90% das notas. Entraram faixas de CEP só onde os dados não deixam dúvida:
+- 20710 a 20730 e 20950 a 20979 vão para o 13.
+- 20760 a 20766 e 21050 a 21061 vão para o 14.
+- Isso corrigiu as notas do Jacarezinho (21050), que o SSW espalhava por 09, 21, 22, 23, 25 e 26.
+- A faixa de 20735 a 20785 é dividida entre os dois carros, então continua indo pelo bairro.
+
+**Fiorinos de apoio no 13 e no 14 (11/12, ajustado conforme o Andrew)**
+- A TDT6D47 e a LQM9J38 não são fixas no 13 e no 14. Elas entram só para desafogar quando a rota estoura.
+- **Regra no site:**
+  - As duas ficam livres. Quando sobra nota leve do 13 ou do 14, a Fiorina escolhida é uma delas, antes das outras.
+  - Se o 13 e o 14 não estouram, elas ficam disponíveis para qualquer outra rota.
+  - A TDT6D47 continua fixa no 19 e no 20, porque foi o que ela fez nos apontamentos de 10/12.
+
+## Escaninho 15: Tijuca (LSL1C93 3/4 e MTC1H85 KIA Bongo)
+
+Fonte: 24 romaneios, de 03/11 a 30/11.
+- LSL1C93: 13 romaneios, de 03/11 a 19/11, 417 notas.
+- MTC1H85: 11 romaneios, 215 notas.
+- Os dois saíram juntos em 8 dias.
+
+**LSL1C93 (3/4, notas pesadas)**
+- Bairros: Tijuca baixa, Rio Comprido, Maracanã, Catumbi, Praça da Bandeira e Estácio.
+- CEPs: 20250 a 20271 (183 notas) e 20511/20520 (142 notas).
+- Por dia: de 24 a 46 notas e de 1,1 a 2,9 t. Média de 64 kg por nota.
+
+**MTC1H85 (KIA Bongo, notas leves)**
+- Bairros: Andaraí, Vila Isabel, Grajaú e Tijuca alta.
+- CEPs: 20530 a 20561 (107 notas). Quando sobra espaço, também faz parte do 2052x e entrou em Botafogo algumas vezes para ajudar.
+- Por dia: de 11 a 26 notas e de 0,5 a 1,05 t. Média de 37 kg por nota.
+
+**Regra no site (11/12, corrigida conforme o Andrew):**
+- O LSL1C93 é o carro fixo da rota e sai sempre. Ele faz o 15 inteiro.
+- O MTC1H85 é apoio: só recebe nota do 15 depois que o LSL1C93 lota, e não tem prioridade por CEP.
+- A divisão por região que aparece nos romaneios é só reflexo de como a sobra foi separada nos dias em que o 15 lotou.
+
+## Escaninho 16: Copacabana e Leme (KPY5E93, IVECO baú)
+
+Fonte: 19 romaneios do KPY5E93, de 03/11 a 30/11 (488 notas). Só esse carro fez a rota no período.
+
+- **CEPs:** 22010 a 22081, com 438 notas (90%). Também aparecem 28 notas de Ipanema (22410 a 22421).
+- **Bairros:** Copacabana (404 notas), Leme (14) e Ipanema (28).
+- **Volume por dia:** de 3 a 39 notas, até 37 entregas e de 0,6 a 2,1 t de peso real. A média por nota é 45 kg e 40 notas passaram de 120 kg.
+- O cadastro do IVECO tem 1.900 kg. Em pelo menos um dia o carro levou 2,1 t reais.
+
+**Regra no site (11/12):** os CEPs 22010 a 22089 vão para o 16, mesmo com bairro errado. As notas de Ipanema continuam indo pelo bairro para o 17. Quando o 17 estoura, a sobra pode ir para o KPY5E93.
+
+## Escaninhos 17 e 18: Ipanema, Leblon, Gávea e São Conrado (LLY9J41, IVECO baú)
+
+Fonte: 16 romaneios do LLY9J41, de 03/11 a 30/11 (540 notas). Um só carro faz os dois escaninhos.
+
+- **Bairros:** Leblon (199 notas), Ipanema (166), Gávea (61), São Conrado (40), Jardim Botânico (34), Lagoa (14), Vidigal e Rocinha.
+- **CEPs:**
+  - 22410 a 22441: Ipanema, Leblon e Lagoa (360 notas).
+  - 22450 a 22471: Gávea e Jardim Botânico (131 notas).
+  - 22610: São Conrado (38 notas).
+- **Volume por dia:** de 19 a 45 notas, até 42 entregas e de 0,7 a 1,4 t de peso real. São notas leves: média de 31 kg, e a maior teve 280 kg.
+
+**Regra no site (11/12):**
+- O LLY9J41 continua fixo no 17 e no 18.
+- Os CEPs 22410 a 22441 vão para o 17, e os CEPs 22450 a 22479 e 22610 vão para o 18. Isso cobre as notas com bairro em branco.
+- O LSX1880 (3/4 rampa) é o primeiro carro chamado quando sobra nota, como já estava pelo aprendizado de 10/12.
+
+## Escaninhos 19 e 20: Botafogo, Flamengo, Catete e Laranjeiras (KPW0I85, carro de produção)
+
+Fonte: 13 romaneios do KPW0I85, de 09/11 a 30/11 (437 notas). Um só carro faz os dois escaninhos.
+
+- **Bairros:** Botafogo (250 notas), Catete (48), Flamengo (43), Laranjeiras (24), Humaitá (12), Glória (12), Cosme Velho (8) e Urca (8).
+- **CEPs:**
+  - 22210 a 22245: Catete, Glória, Flamengo, Laranjeiras e Cosme Velho.
+  - 22250 a 22291: Botafogo, Humaitá e Urca.
+  - Juntas, essas faixas cobrem 98% das notas.
+- **Volume por dia:** de 23 a 43 notas, até 41 entregas e de 0,6 a 1,5 t de peso real. A média por nota é 34 kg; 25 notas passaram de 120 kg e a maior teve 480 kg.
+
+**Regras no site (11/12):**
+- O KPW0I85 continua fixo no 19 e no 20, como carro de produção. Ele pode passar de 35 notas, e nota acima de 250 kg ou 1,5 m³ vai para carro maior.
+- Os CEPs 22210 a 22249 vão para o 20, e os CEPs 22250 a 22299 vão para o 19. Isso cobre as notas com bairro em branco.
+- A capacidade do KPY5E93 (Copacabana) fica em 1.900 kg, confirmado pelo Andrew.
+
+## Escaninhos 21 e 24: Madureira e subúrbio (LLE1E30 e KYJ3C92, os dois 3/4)
+
+Fonte: 38 romaneios, de 03/11 a 30/11. Os dois carros saíram juntos nos 19 dias.
+- LLE1E30: 541 notas.
+- KYJ3C92: 325 notas.
+
+**LLE1E30 (carga fracionada)**
+- Bairros: Madureira (221 notas), Cascadura (64), Vila Valqueire (38), Irajá (38), Rocha Miranda (30), Bento Ribeiro (29), Praça Seca (20), Colégio (20), Marechal Hermes e Oswaldo Cruz.
+- CEPs: 21310 a 21381, mais 21230 a 21235 e 21510 a 21555.
+- Por dia: de 16 a 47 notas, até 40 entregas e de 0,9 a 2,9 t.
+- Média de 74 kg por nota; 36 notas passaram de 250 kg (7%), e a maior teve 743 kg.
+
+**KYJ3C92 (carga pesada)**
+- Bairros: Madureira (133 notas, quase todas no 21360), Turiaçu (58), Guadalupe (46), Coelho Neto (32), Irajá e Barros Filho.
+- CEPs: 21360, 21530 a 21545 e 21660 a 21675.
+- Por dia: de 4 a 34 notas e de 1,3 a 3,5 t.
+- Média de 142 kg por nota; 106 notas passaram de 120 kg, e a maior teve 3,2 t.
+
+**Leitura dos dados:** a divisão principal é por peso, como o Andrew já tinha passado: fracionado no LLE e pesado no KYJ. Há também uma tendência de região: o KYJ fica mais com Turiaçu, Guadalupe e Coelho Neto, e o LLE com Cascadura, Valqueire e Praça Seca.
+
+**Teste de 11/12:** testei dar ao KYJ prioridade de CEP em Turiaçu, Guadalupe e Coelho Neto. Não mudou o resultado, porque ele lota de peso antes. Por isso a regra ficou como estava.
+- **Ajuste de 11/12 (confirmado pelo Andrew):** o LLE1E30 pode levar nota acima de 250 kg, como nos romaneios. A nota pesada vai primeiro para o KYJ3C92, e o LLE só pega quando o KYJ lota.
+
+## Escaninhos 22 e 23: Centro do Rio (BWH7F13 e JFQ4808, os dois 3/4)
+
+Fonte: 38 romaneios, de 03/11 a 30/11.
+- BWH7F13: 18 romaneios, 583 notas.
+- JFQ4808: 20 romaneios, 473 notas.
+
+**BWH7F13: Saara, Central e Lapa**
+- CEPs: o 20061 sozinho tem 205 notas. Somando 20040 a 20071, são 462 notas. Também faz 20230/20231 e 20211.
+- Por dia: de 21 a 44 notas, até 40 entregas e de 0,7 a 2,9 t. Média de 63 kg por nota.
+
+**JFQ4808: Castelo, Cinelândia e zona portuária**
+- Castelo e Cinelândia: CEPs 20010 a 20031 (139 notas).
+- Saúde, Santo Cristo e Gamboa: CEPs 20080 a 20091 (97 notas).
+- Santo Cristo e Cidade Nova: CEPs 20220/20221 (65 notas).
+- Por dia: de 13 a 32 notas e de 1,3 a 3,0 t. As notas são mais pesadas: média de 87 kg, com 93 notas acima de 120 kg.
+
+O 20040 é dividido entre os dois carros.
+
+**Regra no site (11/12):** para as notas do 22 (Centro):
+- O BWH7F13 tem prioridade no CEP 20040 a 20079.
+- O JFQ4808 tem prioridade nos CEPs 20000 a 20039, 20080 a 20099 e 20200 a 20259.
+- Quando um carro lota, o outro pega o resto.
+- As notas do 23 (Saúde, Santo Cristo, Gamboa e Cidade Nova) continuam sendo divididas entre os dois.
+
+No 455 de 10/12, o BWH ficou com o Saara e o JFQ com o Castelo e a zona portuária. Como os dois lotam de peso, ainda sobra um pouco de mistura.
+
+## Escaninho 25: Leopoldina e Ilha do Governador (KVK7I33 e KNV2351, os dois 3/4)
+
+Fonte: 31 romaneios, de 03/11 a 30/11.
+- KVK7I33: 19 romaneios, 388 notas.
+- KNV2351: 12 romaneios, 251 notas.
+
+**KVK7I33: Bonsucesso, Olaria e Ramos**
+- CEPs: 21020 a 21042 (360 notas) e 21060.
+- Por dia: de 11 a 30 notas e de 0,7 a 2,3 t. Média de 72 kg por nota.
+
+**KNV2351: Ilha do Governador**
+- Bairros: Jardim Guanabara, Jardim Carioca, Galeão, Cidade Universitária, Portuguesa, Tauá, Cacuia, Cocota e Bancários.
+- CEPs: 21910 a 21942 (180 notas).
+- Também faz Ramos (21031) quando sobra espaço.
+- Por dia: de 15 a 30 notas e de 0,7 a 2,7 t. Média de 76 kg por nota.
+
+**Regras no site (11/12):**
+- Prioridade dentro do 25: o KNV2351 fica com a Ilha (21900 a 21999), e o KVK7I33 com Bonsucesso, Olaria e Ramos (21000 a 21079). Quando um lota, o outro pega a sobra.
+- Faixas de CEP:
+  - 21020 a 21042, 21060 e 21900 a 21999 vão para o 25.
+  - A faixa do 14 foi ajustada para 21050/21051 e 21061, porque o 21060 é Bonsucesso/Manguinhos e fica com o KVK.
+- No 455 de 10/12, o KVK deixou de pegar notas de 9 escaninhos diferentes e ficou só no 25.
+
+### Escaninho 25: áreas de comunidade (Maré, Manguinhos, Alemão)
+
+Fonte: 5 romaneios do KWF5B05 (KIA Bongo), de 04/11 a 26/11 (74 notas).
+- Locais: Maré (CEPs 21042 a 21046: Nova Holanda, Teixeira Ribeiro, Dezessete de Fevereiro, Via A e Via B), Manguinhos, Bonsucesso dentro da comunidade, Caju, Mangueira e Jacarezinho.
+- Ele também pegou notas da Ilha do Governador.
+
+**Regra do Andrew:** o KVK7I33 e o KNV2351 não entram em comunidade. Essas notas vão para Fiorino ou KIA Bongo.
+
+**Regra no site (11/12):**
+- Nota do 25 com CEP de 21042 a 21046, ou com bairro Maré, Manguinhos, Alemão, Nova Holanda, Parque União, Baixa do Sapateiro, Vila do João, Vila do Pinheiro, Timbau, Nova Maré ou Rubens Vaz, só vai para Fiorino ou KIA.
+- O KZE2G72 (KIA) é o primeiro chamado para essas notas.
+- O KWF5B05 é carro de Niterói, então a regra da ponte impede que ele seja usado aqui.
+- No 455 de 10/12, as 5 notas de comunidade foram todas para o KZE2G72.
+- **Ajuste de 11/12 (confirmado pelo Andrew):**
+  - O KWF5B05 continua em Icaraí.
+  - A comunidade do 25 vai primeiro para uma Fiorino livre, que junta as notas de comunidade do dia.
+  - O KZE2G72 (KIA) só entra para as notas que não cabem em Fiorino: acima de 120 kg, ou quando a Fiorino lota.
+  - No 455 de 10/12, a Fiorino KPG6G23 levou as 2 notas leves, e o KZE2G72 as 3 pesadas (254 a 325 kg).
+
+### Escaninho 26: Penha, Penha Circular, Cordovil, Vila da Penha
+
+Fonte: 38 romaneios de 03/11 a 30/11 (33 do 26 e 5 do KWF5B05, que são da comunidade do 25).
+
+**KZW3H11 (Iveco Baú 1,9 t, "Penha - Produção"):** 19 romaneios, 462 notas.
+- De 17 a 35 notas por dia, média de 1 t. Média de 41 kg por nota.
+- Só 6 notas passaram de 250 kg, e a maior teve 272 kg.
+- Bairros: Penha, Penha Circular, Vila da Penha, Vicente de Carvalho, Jardim América, Vigário Geral, Cordovil, Parada de Lucas, Vila Kosmos, Vista Alegre e Brás de Pina.
+
+**AMV6C42 (3/4, 3,5 t):** 14 romaneios, 213 notas.
+- De 7 a 27 notas por dia, média de 3 t. Faz as notas pesadas (36 notas acima de 250 kg) e os clientes grandes: ABRASEG, ODAPEL e DE MILLUS.
+- Mesma região do KZW, mais concentrado em Penha Circular e Cordovil (21010 a 21020).
+
+**Como dividem:** os dois rodam a mesma região. A divisão é pelo peso da nota, não pelo CEP. O KZW faz a produção (muitas entregas leves) e o AMV fica com as pesadas.
+
+**CEPs do 26:** 21010 a 21020, 21070/21071, 21210 a 21229 e 21240 a 21259.
+- 21021 (Olaria) continua no 25, porque nos romaneios do KVK7I33 aparece 96 vezes.
+- 21230 a 21239 (Vicente de Carvalho e Irajá) ficou sem faixa, porque o LLE1E30 do 21/24 também roda lá. Quem decide é o bairro.
+
+**Regras no site (11/12):**
+- Faixas de CEP: 21020 passou do 25 para o 26 (eram 214 notas do 26 contra 5 do 25). O 25 agora começa em 21021.
+- A prioridade do KVK7I33 ficou em 21021 a 21069 e 21072 a 21079.
+- O KZW3H11 virou carro de produção: até 250 kg e 1,5 m³ por nota, até 60 entregas. Nota acima disso vai para o AMV6C42.
+- Ajuste geral: carro de produção agora é o primeiro chamado para nota leve dentro do escaninho dele. Isso também vale para o KPW0I85 (19/20) e o LLE1E30 (21/24). Assim o 3/4 guarda espaço para as notas pesadas.
+- No 455 de 10/12:
+  - Antes, o KZW nem saía e o AMV levava 22 notas, quase todas leves.
+  - Agora o KZW leva 26 notas (1,8 t) e o AMV 5 notas pesadas (3,2 t).
+- No 455 antigo:
+  - O KZW deixou de rodar notas de 10 escaninhos e ficou só no 26, com 40 notas.
+  - O AMV ficou com as pesadas.
+  - Notas forçadas caíram de 47 para 45, e os pedidos de carro extra de 7 para 5.
+
+### Escaninho 27: Queimados
+
+Fonte: 11 romaneios do KPC9A26 (3/4, 3,5 t), de 04/11 a 30/11 (112 notas).
+- Cidades:
+  - Queimados: 64 notas, 13,7 t. Distrito Industrial (CEP 26373, 41 notas), Jardim Excelsior, Jardim Riachão e Centro.
+  - Nova Iguaçu: 41 notas, 7 t. Todas do escaninho 32: Miguel Couto, Austin, Jardim Tropical, Vila Guimarães, Cerâmica, Corumbá, Da Viga, Posse e Cachoeiras.
+- Por dia: de 6 a 18 notas e de 1,3 a 2,7 t. Carro de nota pesada: 26 das 112 notas passam de 250 kg.
+- Queimados vem primeiro. Quando o dia de Queimados é fraco (17/11 e 06/11), ele completa com Nova Iguaçu.
+- Não apareceu nenhum romaneio da Fiorino LRC4G26 neste lote.
+
+**Regras no site (11/12):**
+- O KPC9A26 é o carro do 27 e faz o 32 como apoio. Ele só entra no 32 depois do LTD0413 e da EUX4596.
+- A faixa de CEP 26300 a 26399 (Queimados e Japeri) vai para o 27.
+- No 455 antigo:
+  - O KPC deixou de rodar notas de 7 escaninhos e ficou só no 27 e no 32.
+  - A Fiorino LRC4G26 saiu no 27.
+  - Notas forçadas: de 45 para 43.
+  - Pedidos de carro extra: de 5 para 6. O novo é uma nota do 29, que antes ia no KPC.
+- No 455 de 10/12 nada mudou: o KPC levou só o 27, com 6 notas e 2,6 t.
+
+### Escaninho 28: São João de Meriti e Pavuna
+
+Fonte: 6 romaneios. São 5 do LQA4I43 (3/4), de 08/12 a 11/12, com 70 notas, e 1 do LCM7B99 (Iveco Baú 1,9 t), de 30/11, com 18 notas.
+- **LQA4I43:**
+  - Atende quase só São João de Meriti: Centro, Vilar dos Teles, Venda Velha, Coelho da Rocha, Jardim Meriti, Éden e Agostinho Porto (CEPs 25510 a 25586).
+  - Faz também a Pavuna do Rio (21515 a 21535 e 21650).
+  - Por dia: de 9 a 22 notas e de 0,7 a 1,6 t. 14 notas passaram de 120 kg, e a maior teve 502 kg.
+- **LCM7B99:** rodou a mesma região do LQA (Vilar dos Teles, Tomazinho, Parque Tietê e Venda Velha), com 18 notas e 1,5 t. Não estava fixo em nenhum escaninho.
+- Não apareceu romaneio da Fiorino PUC1C85, que já estava fixa no 28.
+
+**Regras no site (11/12):**
+- O LQA4I43 continua como o carro do 28.
+- O LCM7B99 ficou fixo no 28 como apoio: entra quando o LQA lota.
+- A faixa de CEP 25500 a 25599 (São João de Meriti) vai para o 28.
+- A Pavuna continua pelo bairro, porque a faixa 215xx é do 21/24 (Coelho Neto e Irajá).
+- No 455 antigo:
+  - O LCM deixou de rodar no 16/18 e ficou no 28.
+  - Notas forçadas: de 43 para 32.
+  - Notas que ficaram fora: de 134 para 125.
+- No 455 de 10/12, o LCM levou 1 nota de 1,5 t que sobrou do 28.
+- **Ajuste de 11/12 (decisão do Andrew):** no 28 fica só o LQA4I43. O LCM7B99 saiu do 28 e voltou a ser carro livre. A faixa de CEP de São João de Meriti continua.
+
+### Escaninho 29: Belford Roxo, Nilópolis e Mesquita
+
+Fonte: 9 romaneios do BWE7D70 (3/4), de 01/12 a 11/12 (163 notas).
+- Cidades:
+  - Belford Roxo: 66 notas, CEPs 26110 a 26187.
+  - Nilópolis: 48 notas, sendo 36 no Centro.
+  - Mesquita: 31 notas, CEPs 26500 a 26587.
+  - Rio: 17 notas, na Pavuna (21520 a 21535) e em Anchieta/Parque Anchieta (21625 a 21645).
+- Por dia: de 14 a 25 notas e de 0,9 a 2,5 t. 15 notas passaram de 250 kg, e a maior teve 685 kg.
+- Ele é o único carro da rota e roda as três cidades todo dia.
+
+**Regras no site (11/12):**
+- Faixas de CEP que vão para o 29: 26100 a 26199 (Belford Roxo), 26500 a 26599 (Nilópolis e Mesquita) e 21620 a 21649 (Anchieta e Parque Anchieta).
+- A Pavuna continua pelo bairro, porque o LQA4I43 do 28 também roda lá.
+- No 455 de 10/12 nada mudou.
+- No 455 antigo:
+  - Uma nota a mais caiu no 29 pelo CEP.
+  - Como o BWE já estava lotado nesse dia, ela virou pedido de carro extra (de 6 para 7).
+
+### Escaninho 30: Duque de Caxias (1º distrito)
+
+Fonte: 37 romaneios, de 03/11 a 30/11: 18 do GVI2I22 (302 notas) e 19 do KYT1865 (452 notas). Os dois são 3/4.
+- **KYT1865 (Centro):**
+  - Centro de Duque de Caxias: CEPs 25010 a 25029, com 213 notas no bairro Centro.
+  - Jardim 25 de Agosto: 25070 a 25079.
+  - Também Vila Flávia, Parque Lafaiete e Engenho do Porto.
+  - Por dia: de 13 a 39 notas e de 0,6 a 3 t.
+- **GVI2I22 (lado de Gramacho):**
+  - Jardim Gramacho, Vila São Luís e Vila São Sebastião: 25050 a 25069.
+  - Olavo Bilac e Jardim Leal: 25030 a 25036. Vila Rosário, Sarapuí e Parque Alvorada: 25040 a 25050.
+  - Vila São Luís: 25086.
+  - Algumas notas de Chácaras Arcampo (25260).
+  - Por dia: de 9 a 25 notas e de 0,7 a 2,7 t.
+  - Levou 14 notas de um cliente em Ramos (21031, Comercial Elétrica), que fica fora da região.
+- **Dividem:** o Parque Duque (25085), com 63 notas do GVI e 57 do KYT.
+
+**Regras no site (11/12):**
+- A faixa de CEP 25000 a 25099 vai para o 30. Isso corrige notas de Duque sem bairro, que caíam no 31.
+- Prioridade dentro do 30:
+  - KYT1865: 25010 a 25029 e 25070 a 25079.
+  - GVI2I22: 25000 a 25009, 25030 a 25069 e 25080 a 25099, menos o 25085.
+  - O 25085 fica livre para os dois.
+  - Quando um carro lota, o outro pega a sobra.
+- No 455 antigo:
+  - Notas forçadas: de 43 para 41.
+  - Pedidos de carro extra: de 7 para 5.
+- No 455 de 10/12, a troca foi pequena: o KYT ficou com o 25025, e o GVI com o Parque Duque.
+- **Ajuste de 11/12 (Andrew): a Fiorino PUC1C85 não é fixa no 28.** Ela só entra quando a rota lota, o que quase nunca acontece. Agora ela é livre e tem preferência no 28, igual às Fiorinos do 13/14.
+- **Ajuste do 30 (Andrew): a Comercial Elétrica PJ (Ramos) vai sempre no GVI2I22.** Regra de cliente: a nota vai para o escaninho 30 e só o GVI pode levá-la.
+  - No 455 de 10/12, as notas liberadas dela foram para o GVI.
+
+### Escaninho 31: Duque de Caxias (2º, 3º e 4º distritos)
+
+Fonte: 55 romaneios, de 03/11 a 30/11. Os três carros saem juntos quase todo dia.
+- **JJZ1F13 (Truck):** 18 romaneios, 152 notas.
+  - Média de 8 notas e 2 t por dia. 31 notas passaram de 250 kg, e a maior teve 3,2 t.
+  - 114 das 152 notas são do CEP 25230 (Pilar e Chácaras Rio-Petrópolis): ASICS, BMB, Castro e Sargento Ferragens.
+  - Também levou notas pesadas em Ramos e Penha: Guanabara Diesel, Miriam Minas Rio e Accioly.
+- **KVI6930 (3/4):** 18 romaneios, 155 notas, média de 9 notas e 1,2 t por dia. Roda todo o 31: Jardim Primavera, Pilar, Xerém, Vila Santa Cruz, Santa Cruz da Serra, Saracuruna, Capivari e Mantiquira (CEPs 25210 a 25279).
+- **LQT6B22 (Fiorino):** 19 romaneios, 151 notas, média de 8 notas e 200 kg por dia. Só nota leve (a maior teve 195 kg), em Xerém, Jardim Primavera, Campos Elíseos e Vila Actura.
+- Não apareceu romaneio do LNC9355, que é apoio do 31.
+
+**Regras no site (11/12):**
+- A faixa de CEP 25200 a 25299 vai para o 31.
+- O JJZ1F13 tem prioridade no 25230 (Pilar e Chácaras Rio-Petrópolis). Por ser truck, continua pegando só nota volumosa, até 6 paradas.
+- A LQT6B22 virou Fiorino de produção do 31: é a primeira chamada para nota leve (até 120 kg). Antes ela ficava parada e o KVI levava tudo.
+- No 455 de 10/12, a LQT saiu com 9 notas (292 kg).
+- No 455 antigo, a LQT saiu com 13 notas (500 kg). Notas forçadas: 41, contra 49 depois do ajuste da PUC. Pedidos de carro extra: 8.
+- **Ajuste do JJZ1F13 (Andrew, 11/12):** o JJZ leva as notas de agendamento do alto de Caxias e tem uma coleta importante lá. Por isso não pode sair cheio.
+  - Nos romaneios ele saiu com 0,3 a 4,2 t, média de 2 t.
+  - O site agora limita o JJZ a 6 t (metade do truck) e 12 entregas. O resto do baú fica livre para a coleta.
+  - Ele só pega nota do 31. Não recebe sobra de outras rotas.
+  - Nota agendada do 31 vai primeiro para o JJZ, mesmo nota leve. Isso é uma exceção à regra do truck, que só leva nota volumosa.
+  - No 455 de 10/12, as 4 agendadas do 31 foram todas no JJZ (5,4 t).
+  - No 455 antigo (dia pesado no 31, com agendadas de 1,2 a 1,8 t), o JJZ fechou em 5,9 t. Duas agendadas pesadas foram para o KVI, que deixou de ajudar outras rotas, e as notas forçadas subiram de 41 para 59.
+
+### Escaninhos 32 e 33: Nova Iguaçu
+
+Fonte: 30 romaneios, de 03/11 a 30/11. São 19 do LTD0413 (3/4, 501 notas) e 11 da Fiorino EUX4596 (109 notas).
+- **LTD0413:** sai todo dia, com média de 26 notas e 1,9 t.
+  - O forte é o centro de Nova Iguaçu: CEPs 26210 a 26299, com Centro (263 notas), Da Luz, Juscelino, Jardim Império, Comendador Soares, Riachão, Cabuçu e Santa Eugênia.
+  - Também fez Mesquita (26550), com 13 notas.
+  - 27 notas passaram de 250 kg.
+- **EUX4596 (Fiorino):** saiu em 11 dos 19 dias, com média de 10 notas e 219 kg. A maior nota teve 150 kg.
+  - Faz o norte de Nova Iguaçu (CEPs 26010 a 26089): Miguel Couto, Posse, Austin, Cerâmica, Vila de Cava e Moquetá.
+  - Também pega Queimados leve (CEPs 26300 a 26389, 30 notas): Distrito Industrial e Centro.
+- Pelos CEPs, a divisão fica assim:
+  - 26000 a 26099 é o escaninho 32.
+  - 26200 a 26299 é o escaninho 33.
+
+**Regras no site (11/12):**
+- Faixas de CEP: 26000 a 26099 vão para o 32, e 26200 a 26299 para o 33.
+- O LTD0413 tem prioridade no 33, o centro de Nova Iguaçu.
+- A EUX4596 virou Fiorino de produção: é a primeira chamada para nota leve (até 120 kg). Ela agora atende 32, 33 e 27 (Queimados).
+- O KPC9A26 continua como apoio do 32.
+- No 455 de 10/12:
+  - O LTD ficou só no 33, com 12 notas e 3,2 t.
+  - A EUX levou as notas leves do 27, do 32 e do 33.
+- No 455 antigo:
+  - O LTD ficou só no 33.
+  - A Fiorino LRC4G26 deixou de sair, porque a EUX cobriu o 27 leve.
+  - Notas forçadas: de 59 para 58.
+- **Ajuste de 11/12 (Andrew): a LRC4G26 saiu do 27 e ficou livre.** As notas leves do 27 agora vão para a EUX4596.
+
+## Correção do JJZ1F13 e carro "diverso" (11/12)
+
+**JJZ1F13:** o Andrew explicou que ele fica sempre fixo nas coletas do alto de Caxias. Por isso saiu da roteirização de entregas e não pega nenhuma nota. O teto de 6 t foi removido. O 31 pesado agora vai para o KVI6930 ou para um carro diverso.
+
+**Carro diverso (TOCO/TRUCK):** estudo de 6 romaneios de exemplo, de 04/11 a 24/11 (LCI9256 e KMS6F50).
+- Cada carro faz de 2 a 6 entregas. Muitas notas podem ser do mesmo cliente, e as leves daquele cliente vão juntas.
+- **LCI9256 (Ramos):**
+  - Guanabara Diesel e Miriam Minas Rio (CEP 21030) saem sempre juntas.
+  - Elas somam de 0,6 a 1,5 t reais e até 2,9 t cubadas.
+  - Ele completa com 1 ou 2 entregas volumosas por perto: Accioly (Penha Circular), Mega Bastogne (Bonsucesso, 2,3 t), Casas Romeira (Penha, 0,5 t) e AMJ (Piedade, 3,5 t cubadas).
+- **KMS6F50 (Recreio e Barra):** Líder Veículos (até 5 t cubadas), Bottino (3,2 t), Kobe e PBKids.
+- **Regra do Andrew:** esse modelo vale para toda entrega pesada ou volumosa.
+
+**Regras no site:**
+- Entrega diversa é a parada (mesmo destinatário e endereço) cuja soma das notas dá 800 kg ou mais, contando o peso real ou o cubado, o que for maior.
+- Essas paradas saem da rota fixa e vão para um TOCO ou TRUCK livre, que é o carro diverso.
+- Ordem de montagem:
+  1. As paradas de 3 t ou mais abrem carro primeiro.
+  2. As demais entram por região, para o carro rodar perto.
+  3. Uma parada nova entra num diverso já aberto da mesma região. Se não houver, abre outro TOCO/TRUCK. Só quando acabam os carros grandes é que ela entra em qualquer diverso com espaço.
+- As notas leves da mesma parada vão juntas no diverso.
+- Uma nota volumosa (acima de 250 kg ou 1,5 m³) que sobrou da rota fixa pode entrar num diverso da mesma região.
+- Limite: até 6 entregas por TOCO/TRUCK, sem passar da capacidade.
+- Se não houver TOCO/TRUCK livre, a parada volta para o caminho normal.
+- Resultado no 455 de 10/12:
+  - De 60 para 55 carros.
+  - Nenhuma nota forçada e nenhum pedido de carro extra.
+  - Os 8 carros grandes saíram agrupados por região: Ramos/Bonsucesso, Duque, Baixada etc.
+- Resultado no 455 antigo:
+  - Notas forçadas: de 51 para 15.
+  - Pedidos de carro extra: de 9 para 6.
+- **Correção (Andrew, 11/12): o JJZ1F13 volta a pegar entrega, mas só do tipo que aparece nos romaneios dele.**
+  - Só pega nota do 31.
+  - Pode levar nota pesada ou volumosa, nota agendada e as notas de ASICS, BMB, Castro e Sargento Ferragens, mesmo as leves.
+  - Tem prioridade no Pilar e nas Chácaras Rio-Petrópolis (25230).
+  - Teto de 6 t e 12 entregas, por causa da coleta.
+  - Não recebe sobra de outras rotas.
+  - Parada pesada do 31 que cabe no JJZ fica com ele, em vez de ir para um diverso.
+  - No 455 de 10/12, o JJZ levou 7 notas (5,6 t), com Sargento, Castro, Cardão, BMB e ASICS. Ficaram 56 carros, sem nota forçada.
+  - No 455 antigo, ficaram 9 notas forçadas e 6 pedidos de carro extra.
+
+## Regra de prazo (Andrew, 11/12)
+
+- Nenhuma nota com prazo futuro entra na programação, nem para completar espaço.
+- Entram as vencidas, as que vencem hoje e as que vencem amanhã, porque a regra anterior dizia que essas nunca ficam.
+- Também entram as agendadas para hoje ou amanhã, e as notas sem previsão.
+- Prazo futuro é previsão de 2 dias ou mais à frente, sem agendamento e sem atraso. Essas notas aparecem na lista de fora com o motivo "Prazo futuro: não entra na programação".
+- Saiu a exceção antiga, que deixava entrar a nota de prazo futuro parada havia 2 dias na filial.
+- No 455 de 10/12:
+  - Antes, 137 das 138 notas de prazo futuro iam em carro. Agora nenhuma vai.
+  - De 56 para 54 carros.
+- No 455 antigo:
+  - Antes, 162 das 217 notas de prazo futuro iam em carro. Agora nenhuma vai.
+  - De 66 para 62 carros.
+  - Notas forçadas: de 9 para 6.
+  - Pedidos de carro extra: de 6 para 3.
+
+## Correção: carro fixo saindo da rota (Andrew, 11/12, print do CXA4J27 com notas de Bangu)
+
+**Causa:**
+1. As notas de Bangu, Padre Miguel e Realengo no CXA4J27 eram de prazo futuro. O plano do print foi gerado antes da regra nova de prazo. Com a regra nova, essas notas nem entram.
+2. Num dia fraco, o 02 cabe numa Fiorino. Pela regra de trocar o 3/4 pela Fiorino e mandar o carro liberado reforçar uma região vizinha, o CXA saiu do 02 e foi ajudar o 06 (Bangu), que é da mesma região.
+3. Havia outra regra que mandava sobra de um escaninho para o carro fixo de outro escaninho da mesma região, quando ele estava abaixo de 70% do peso.
+
+**O que mudou:**
+- Carro fixo não recebe mais sobra de outro escaninho só porque é da mesma região. Ele fica na rota dele.
+- O carro liberado pela troca com a Fiorino só ajuda a região dele. Antes, sem vizinho para ajudar, ele podia ir até o Méier.
+- Exceção: uma nota que não pode ficar (vencida ou que vence hoje ou amanhã) e não tem lugar pode ir no carro fixo de uma rota vizinha da mesma região. Isso evita pedir carro extra.
+- No 455 de 10/12: nenhum carro fixo com nota de outra rota (antes eram 4), com 55 carros e nenhuma nota forçada.
+- No 455 antigo:
+  - Notas de outra rota em carro fixo: de 32 para 7, todas de rota vizinha.
+  - Pedidos de carro extra: de 3 para 8.
+- **Ajuste (Andrew, 11/12): o limite agora é o próximo dia útil, não mais "amanhã".**
+  - Entram as notas com prazo ou agendamento até o próximo dia útil. O sistema pula sábado, domingo e feriado. Exemplo: na sexta 11/12, entra até segunda 14/12.
+  - Nota que vence depois do próximo dia útil não entra.
+  - Feriados cadastrados no site: 25/12/2026; e em 2027: 01/01, 20/01 (São Sebastião), 08 e 09/02 (Carnaval), 26/03 (Sexta-feira Santa), 21/04, 23/04 (São Jorge), 01/05, 27/05 (Corpus Christi), 07/09, 12/10, 02/11, 15/11, 20/11 e 25/12.
+  - No 455 de 10/12, as 114 notas que vencem segunda entraram. Ficaram 56 carros, sem nota forçada.
+  - No 455 antigo, entraram 180 notas que vencem segunda. Os pedidos de carro extra subiram para 14, porque o dia já era pesado.
+
+## Volumosas com prazo estendido (Andrew, 11/12)
+
+- A transportadora conseguiu mais 2 dias de prazo para entregas volumosas. Volumosa é nota acima de 250 kg ou 1,5 m³.
+- Volumosa com prazo para hoje ou para o próximo dia útil (hoje, 11 ou 14/12) não é mais obrigatória. Se tiver espaço, ela sai. Se não couber sem estourar o carro, fica de fora com o motivo "Volumosa: prazo estendido +2 dias".
+- Na hora de abrir espaço para nota obrigatória, ela é das primeiras a sair do carro. No carro, ela aparece com a etiqueta "volumosa +2 dias, pode sair".
+- Continuam obrigatórias: volumosa vencida e volumosa agendada até o próximo dia útil.
+- No 455 antigo:
+  - Pedidos de carro extra: de 14 para 0.
+  - Notas forçadas acima do limite: de 16 para 6.
+  - 36 volumosas ficaram para depois.
+- No 455 de 10/12 nada mudou, porque havia espaço para todas.
+
+## Fechar carro extra passando as entregas para os fixos (Andrew, 11/12, caso de Niterói)
+
+- **Caso:** no 03 abriu o HNF0A44 (3/4 livre), com 2 entregas e 618 kg, enquanto o KWF5B05 estava com 97% e a LLY8H41 com 51%.
+- **Regra do Andrew:**
+  1. Tirar as entregas pequenas do KWF e passar para a Fiorino LLY.
+  2. Colocar a carga do HNF no KWF.
+  3. Com isso, o HNF não sai.
+- **No site, isso vale para qualquer rota.** Ao final da programação, para cada carro livre (não fixo, não Fiorino, não diverso nem dedicado):
+  1. O site tenta passar cada entrega dele para o carro fixo da rota.
+  2. Quando o fixo está cheio, ele passa as entregas pequenas do fixo (até 120 kg, parada de uma nota só) para a Fiorino fixa da rota, até abrir espaço.
+  3. Se todas as entregas do carro livre couberem, o carro livre sai da programação.
+  4. Se alguma não couber, nada é mexido.
+  - Peso, cubagem, entregas, bairro e a regra da ponte Rio/Niterói são respeitados. Ninguém passa de 100%.
+- **Conta do exemplo do print:**
+  - O KWF tinha 1.448 kg de 1.500 kg.
+  - A LLY tinha 253 kg de 500 kg, então caberiam no máximo uns 247 kg de entregas pequenas nela.
+  - O KWF ficaria com cerca de 1.200 kg. Somando os 618 kg do HNF, chegaria a 1.819 kg, ou 121% da capacidade.
+  - Com a capacidade cadastrada de 1.500 kg, o site mantém o HNF nesse caso.
+
+## Bangu (escaninho 06) só no MTK7I78 (11/12)
+
+Andrew: entregas de Bangu estavam entrando no CXA4J27 e no KVY7E89; a rota de Bangu é do MTK7I78.
+
+- KVY7E89 tinha sido aprendido como fixo "02,06". Agora é fixo só no 02 (migração mBG corrige a frota salva).
+- Nova lista NOESC: CXA4J27 e KVY7E89 nunca recebem nota do 06, nem como carro livre, reforço ou carro dedicado.
+- Excesso do 06 que não cabe no MTK vai para outro carro livre (ex.: LQG1H30 no 455 antigo).
+- Teste: 455 novo sem nota do 06 no CXA/KVY; a nota de 2.233 kg de Realengo (volumosa, +2 dias) fica fora e aparece na lista da rota 06. 455 antigo: forçadas 6, extras 0, sem mudança.
