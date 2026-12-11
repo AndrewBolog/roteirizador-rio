@@ -449,7 +449,8 @@ const dedOf=n=>{const d=norm(n.dest),b=norm(n.bairro);const x=DEDIC.find(r=>r.re
 function route(){
   const cap=v=>RESV[v.p]?{kg:Math.min(+v.kg||0,RESV[v.p].kg),m3:+v.m3||0,ent:RESV[v.p].ent}:isBig(v)?{kg:+v.kg||0,m3:+v.m3||0,ent:Math.min(+v.ent||BIGENT,BIGENT)}:{kg:(+v.kg||0)*TOL,m3:(+v.m3||0)*TOL,ent:+v.ent||99};
   const veh=S.fleet.filter(v=>v.disp&&!COLETA.includes(v.p)).map(v=>Object.assign({},v,{fixA:String(v.fix||'').split(/[,; ]+/).filter(Boolean).map(x=>pad2(+x))}));
-  const notesAll=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)).map(n=>({n,p:prio(n)})).sort((a,b)=>b.p.s-a.p.s||a.n.esc.localeCompare(b.n.esc));
+  const futX=n=>!!n.prev&&dd(n.prev)!==null&&dd(n.prev)>=2&&!(n.prog&&dd(n.prog)<=1)&&!(n.atraso>0);const futL=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)&&futX(n));
+  const notesAll=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)&&!futX(n)).map(n=>({n,p:prio(n)})).sort((a,b)=>b.p.s-a.p.s||a.n.esc.localeCompare(b.n.esc));
   const dedIt=notesAll.filter(it=>dedOf(it.n)),notes=notesAll.filter(it=>!dedOf(it.n));
   {const SK={};notes.forEach(it=>{const k=norm(it.n.dest)+'|'+norm(it.n.end);const a=SK[k]||(SK[k]={kg:0,m3:0});a.kg+=it.n.peso;a.m3+=it.n.m3});DIVSET=new Set(Object.keys(SK).filter(k=>Math.max(SK[k].kg,SK[k].m3*DENS)>=DIVKG));}
   const swaps=[];
@@ -468,7 +469,7 @@ function route(){
   const strictB=v=>{const r=String(v.bres||'').trim();return !!r&&!r.startsWith('-')&&!/^\d\d@/.test(r)&&!/^CEP/i.test(r)};const nitE=e=>zoneOf(e)==='Niterói';const sideV=v=>{if(v.fixA.length)return v.fixA.every(nitE)?1:v.fixA.some(nitE)?0:-1;const l=L.get(v.p);if(l&&l.items.length)return nitE(l.items[0].n.esc)?1:-1;return 0};const ponte=(v,n)=>{const s=sideV(v);return s!==0&&s!==(nitE(n.esc)?1:-1)};const favN=n=>n.esc==='25'&&(/\b(MARE|MANGUINHOS|ALEMAO|NOVA HOLANDA|PARQUE UNIAO|BAIXA DO SAPATEIRO|VILA DO JOAO|VILA DO PINHEIRO|TIMBAU|NOVA MARE|RUBENS VAZ)\b/.test(norm(n.bairro))||(()=>{const k=+String(n.cep||'').replace(/\D/g,'').slice(0,5);return k>=21042&&k<=21046})());const favBlock=(v,n)=>favN(n)&&!/FIORINO|KIA/.test(v.t||'');const fits=(v,n)=>{const l=L.get(v.p),c=cap(v);if(l&&l.ded)return false;if(RESV[v.p]&&!RESV[v.p].so.includes(n.esc))return false;if(favBlock(v,n))return false;if(ponte(v,n))return false;if(strictB(v)&&!bOk(v,n))return false;const k=l?l.kg:0,m=l?l.m3:0,s=l?l.stops.size+(l.stops.has(key(n))?0:1):1;if(grande(v,n))return false;return k+n.peso<=c.kg&&m+n.m3<=c.m3&&s<=c.ent};
   const put=(v,it)=>{const l=load(v);l.items.push(it);l.kg+=it.n.peso;l.m3+=it.n.m3;l.stops.add(key(it.n));used.add(v.p)};
   const zoneOf=e=>escBy(e)?.zona||'';const isFio=v=>/FIORINO/.test(v.t||'');
-  const out=[],rest=[];
+  const out=futL.map(n=>({id:n.id,why:'Prazo futuro (vence '+fmtD(n.prev)+'): não entra na programação'})),rest=[];
   {const G=new Map();dedIt.forEach(it=>{const k=key(it.n);if(!G.has(k))G.set(k,[]);G.get(k).push(it)});
    for(const g of G.values()){const kg=g.reduce((a,x)=>a+x.n.peso,0),m3=g.reduce((a,x)=>a+x.n.m3,0),vol=kg>250||m3>1.5,nm=dedOf(g[0].n);
     const c=veh.filter(v=>!used.has(v.p)&&!v.fixA.length&&(!isFio(v)||g.every(x=>x.n.peso<=FIOMAX))&&(!isBig(v)||vol)&&cap(v).kg>=kg&&cap(v).m3>=m3).sort((a,b)=>a.kg-b.kg)[0];
