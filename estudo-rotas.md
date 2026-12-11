@@ -712,3 +712,12 @@ Andrew: entregas de Bangu estavam entrando no CXA4J27 e no KVY7E89; a rota de Ba
 - Nova lista NOESC: CXA4J27 e KVY7E89 nunca recebem nota do 06, nem como carro livre, reforço ou carro dedicado.
 - Excesso do 06 que não cabe no MTK vai para outro carro livre (ex.: LQG1H30 no 455 antigo).
 - Teste: 455 novo sem nota do 06 no CXA/KVY; a nota de 2.233 kg de Realengo (volumosa, +2 dias) fica fora e aparece na lista da rota 06. 455 antigo: forçadas 6, extras 0, sem mudança.
+
+## Rota 03 (Niterói): São Lourenço e carros disponíveis (11/12)
+
+Andrew: São Lourenço estava no KTJ5180, mas é dos outros carros; por enquanto a rota 03 só tem KWF5B05 e LLY8H41 disponíveis, sem HNF0A44; o que onerar os carros fica de fora para ele decidir.
+
+- São Lourenço tem CEP 24030-xxx, dentro da faixa do Centro (24000-24039). Agora o bairro SÃO LOURENÇO não vai no KTJ5180 e pode ir no KWF5B05/LLY8H41.
+- SOESC: notas do 03 só entram em KTJ5180 (Centro), KWF5B05 e LLY8H41. Nenhum outro carro (HNF0A44, livres, dedicados, reforço) pega 03.
+- Notas antigas do 03 que não cabem não são mais forçadas acima do limite: ficam fora com o motivo "Rota 03 só tem ... e não cabe sem passar do limite: decida se inclui", e aparecem na lista da rota filtrada.
+- Teste: 455 antigo, 2 notas do 03 ficam para decisão; 455 novo, 1. Forçadas e extras sem mudança nas outras rotas.
