@@ -751,3 +751,11 @@ Andrew: Taquara é do LJI9745 e do KWK7I47; tirar do LAF5468.
 
 - Algumas notas de Taquara têm CEP na faixa da Freguesia (22740-22779), que é do LAF5468/LPZ9F54. Agora nota do 09 com bairro TAQUARA não entra nesses carros e pode entrar no LJI9745/KWK7I47.
 - Teste: 455 novo, Taquara 12 no KWK7I47 e 6 no LJI9745 (antes 1 no LAF5468); 455 antigo, 9 no KWK7I47 e 8 no LJI9745 (Taquara de Caxias segue no 31). Forçadas/extras sem mudança.
+
+## Ocorrências 50 (falta) e 53 (avaria) programam normal (11/12)
+
+Andrew: pode programar normalmente ocorrência 53 (mercadoria avariada) e 50 (falta de mercadoria).
+
+- OCR 50 e 53 passaram de "div" (divergência, fora da programação) para "prog" (entram como nota liberada).
+- 455 novo: notas na programação 555 → 643, cargas 55 → 57, forçadas 0, extras 0.
+- 455 antigo (dados velhos, muitas divergências paradas): 1256 → 1364 notas, forçadas 3 → 17 (29 notas), 9 pedidos de carro extra. Se pesar no dia a dia, dá para limitar por idade da ocorrência.
