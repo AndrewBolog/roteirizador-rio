@@ -830,3 +830,28 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
 - Lados da rota 02: KVY7E89 = Guaratiba e Sepetiba (23020-23039, 23530-23549); CXA4J27 = Santa Cruz, Inhoaíba, Cosmos, Paciência (BRES '-@23020-23039,@23530-23549', migração mR02s).
 - Notas do 02 só entram no CXA4J27 ou no KVY7E89 (SOESC). O que não cabe vai passando do peso no carro do seu lado, com aviso; nota de Guaratiba acima do limite da Fiorino (500 kg) vai no CXA4J27.
 - 455 de 14/12: KVY7E89 526/500 kg (aviso), CXA4J27 1.750/2.400 kg; Bangu no MTK7I78; nenhum carro livre misturando 02 com outra rota.
+
+## Endereço: CEP × bairro em todas as rotas, e botão para tirar nota do carro (14/12)
+
+**Pedido:** verificar de fato se o endereço é de uma rota ou de outra (ex.: Bangu × Santa Cruz), valendo para qualquer rota; e ter uma opção para tirar do carro a nota que ficou passando do peso.
+
+**Conferência de endereço**
+- Na importação, o app compara a rota que o CEP indica (tabela de CEP dos romaneios + faixas confirmadas) com a rota que o bairro indica (regras de bairro + base de bairros).
+- Quando as duas batem, nada muda.
+- Quando divergem, o app procura a rua no histórico: 4.051 ruas de 18 cidades, tiradas dos 455 e dos romaneios. Só entram endereços em que o bairro combina com o CEP. Para cada rua, o histórico guarda qual rota atende cada faixa de numeração.
+  - Se a rua (no número mais próximo, até 300 de distância) confirma o CEP ou o bairro, vale a rua. O card mostra "endereço conferido pela rua: rota X".
+  - Se a rua não tem histórico ou aponta uma terceira rota, fica pelo CEP. O card mostra em vermelho "endereço a conferir: CEP rota X × bairro rota Y".
+- As regras explícitas continuam por cima: Barra/Recreio, Av. das Américas e clientes dedicados.
+- A regra fixa "bairro Bangu na 02 vai para 06" só vale quando a rua não decidiu.
+
+**455 de 14/12**
+- 83 notas liberadas tinham CEP e bairro apontando rotas diferentes.
+- Em 67 a rua decidiu: 56 pelo CEP e 11 pelo bairro.
+- 16 ficaram "a conferir", pelo CEP.
+- A nota de Bangu com CEP de Santa Cruz foi para a 06: no histórico, aquele trecho da Av. Santa Cruz é Realengo/Bangu.
+- A lista com os casos está nos arquivos do projeto e não vai para o repositório, porque tem dados de clientes.
+
+**Tirar nota do carro**
+- Cada NF no card tem um botão "✕ tirar". A NF sai do carro, o peso é recalculado e ela vai para "Ficaram para o próximo dia", onde "Colocar em..." a devolve para qualquer carro.
+- As notas que estão passando do peso aparecem com a borda vermelha.
+- Teste: no KVY7E89, que estava com 526/500 kg, tirar a nota forçada deixou o carro com 447 kg e sem aviso.
