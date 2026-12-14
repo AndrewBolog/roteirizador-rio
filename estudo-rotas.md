@@ -812,3 +812,12 @@ Andrew: NF 290 (Ministério Público do Trabalho, R. Santa Luzia 173, Centro do 
 - No CT-e o local de entrega veio com cidade NITERÓI e CEP 24220-401 (Icaraí), mas o endereço é o mesmo do destinatário (Santa Luzia 173). Erro de cadastro no CT-e.
 - Regra: se o endereço de entrega tem a mesma rua e número do destinatário, ou se o CEP de entrega é o genérico 20000-001, o site usa o endereço/CEP do destinatário. 12 notas no 455 de 14/12 caem nisso.
 - NF 290 agora: rota 22 (Centro), JFQ4808. Totais: forçadas 10 → 11 notas (10 carros), extras 11.
+
+## Região 02 por CEP, carga acima do peso com aviso, peso por nota (14/12)
+
+Andrew: CEP 23020 a 23036 é Guaratiba (rota 02); Santa Cruz, Inhoaíba, Paciência e Cosmos vão juntos, sem olhar bairro; se não couber no carro daquele lado, colocar passando do peso e avisar; mostrar o peso de cada carga ao lado do CT-e e NF.
+
+- CEPR (por cima da tabela dos romaneios): 23020-23036 → 02 (Guaratiba); 23056-23066 → 02 (Inhoaíba, Cosmos, Paciência); 23500-23599 → 02 (Santa Cruz, Sepetiba, Paciência). Inhoaíba 23056-23059 saiu do 05.
+- Notas do 02 que sobram (exceto prazo futuro) vão para o carro fixo do 02 (CXA4J27; KVY7E89 só até o limite da Fiorino) mesmo passando do peso. Não vão mais para carro de outra região pela passada das antigas. O card mostra: "Rota 02 (Santa Cruz/Guaratiba): carga colocada passando do peso, conforme a regra da região".
+- Peso de cada nota aparece ao lado de NF/CTRC no card, no arquivo para WhatsApp e na conferência de carregamento.
+- 455 de 14/12: CXA4J27 1.850/2.400 kg, KVY7E89 447/500 kg, nenhuma nota do 02 fora (só 1 de prazo futuro). Teste com peso inflado: CXA4J27 recebe tudo e mostra o aviso.
