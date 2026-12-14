@@ -861,3 +861,17 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
 - **Causa:** o passe da rota 02 não deixava nota acima de 120 kg ir para o KVY7E89 (limite de nota pesada em carro pequeno), então ela caía no carro de Santa Cruz.
 - **Mudança:** quando um carro da 02 é do lado do CEP, a nota vai para ele mesmo passando do peso, com o aviso. A exceção de peso só vale quando nenhum carro é do lado.
 - **Teste com o 455 de 14/12:** a 310353 foi para o KVY7E89, que ficou com 1.067/500 kg e o aviso de excesso. O CXA4J27 ficou com 1.209/2.400 kg, só com Santa Cruz, Inhoaíba, Cosmos e Paciência.
+
+## KWF5B05 com muitas notas: divide com o LLY8H41 (14/12)
+- **Pedido do Andrew:** o KWF5B05 ficou com 30 NFs. Quando for assim, dividir com o LLY8H41 para não pesar o trabalho de um carro só, mandando para o LLY as notas de menor volume.
+- **Regra:** depois de montar as cargas, se o KWF5B05 tiver mais de 20 NFs, o app passa entregas para o LLY8H41. Começa pelas de menor número de volumes (e, no empate, menor peso) e move cada endereço inteiro, com todas as notas dele.
+- **Para quando:**
+  - os dois carros ficam com a mesma quantidade de NFs; ou
+  - o LLY chega ao limite de peso ou de m³.
+- **Continua valendo:**
+  - as restrições do LLY;
+  - só KTJ, KWF e LLY na rota 03.
+- **Teste com o 455 de 14/12:**
+  - antes: KWF5B05 com 30 NFs e 1.579 kg; LLY8H41 com 124 kg.
+  - depois: KWF5B05 com 17 NFs e 1.501 kg; LLY8H41 com 16 NFs e 203 kg.
+- O limite de 20 NFs é a constante KWFMAX.
