@@ -788,3 +788,10 @@ Andrew: nas cargas volumosas dos carros diversos, priorizar entregas com CEP pr�
 - Fila dos diversos: região com mais peso primeiro; dentro da região, paradas maiores primeiro.
 - Encaixe: mesma parada → diverso da mesma região, no carro com CEP mais perto → diverso de região vizinha (se não houver carro grande livre, ou a região tiver pouco peso) → carro grande livre → qualquer diverso (último caso).
 - 455 novo: MQS5G32 ficou com SJM + Nilópolis + Mesquita; LJA2E22 Caxias + Magé; diversos com no máximo regiões vizinhas. Forçadas 7→11 carros (12 notas), extras 12. 455 antigo: forçadas 27→22 carros (90→73 notas), extras 64→61.
+
+## Magé fora dos diversos (14/12)
+
+Andrew: esquecer Caxias + Magé no diverso; Magé pode ir no carro da rota.
+
+- Escaninho 01 (Magé) não vai mais para carro diverso (NODIV), nem como volumosa de reforço. Magé virou região própria (CEP 259xx), sem vizinha.
+- 455 novo: volumosas de Magé (1.567 kg, 638 kg, 260 kg) no QUV9F84 (3.498/3.500 kg); o excesso de notas pequenas foi para o KYP6F82 como reforço da rota. Diversos: LCI9256 SJM + Queimados + Nilópolis + Mesquita; LJA2E22 SJM + Queimados + Nova Iguaçu. Forçadas 12 carros (13 notas), extras 10.
