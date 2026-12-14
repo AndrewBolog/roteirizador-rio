@@ -804,3 +804,11 @@ O 455 de 14/12 traz colunas novas: Local de Entrega, Endereco, Bairro, Cidade de
 - Endereço, bairro, cidade e CEP de **entrega** passam a valer para rota e paradas quando vêm no arquivo. 277 pendentes têm CEP de entrega diferente do destinatário (70 em outra cidade, ex.: Bangu → Centro de Niterói). Quando a cidade muda, o setor do SSW é ignorado e a rota sai do endereço de entrega.
 - Local de entrega = Camilo dos Santos: nota fica retida como "retira na filial".
 - 455 de 14/12: notas na programação 1.334 → 1.379, carros com forçada 18 → 8 (28 → 10 notas), pedidos de carro extra 23 → 11. Peso das liberadas: 231 t real contra 321 t calculado.
+
+## Local de entrega com mesmo endereço do destinatário (14/12)
+
+Andrew: NF 290 (Ministério Público do Trabalho, R. Santa Luzia 173, Centro do Rio) caiu no KWF5B05 (Niterói).
+
+- No CT-e o local de entrega veio com cidade NITERÓI e CEP 24220-401 (Icaraí), mas o endereço é o mesmo do destinatário (Santa Luzia 173). Erro de cadastro no CT-e.
+- Regra: se o endereço de entrega tem a mesma rua e número do destinatário, ou se o CEP de entrega é o genérico 20000-001, o site usa o endereço/CEP do destinatário. 12 notas no 455 de 14/12 caem nisso.
+- NF 290 agora: rota 22 (Centro), JFQ4808. Totais: forçadas 10 → 11 notas (10 carros), extras 11.
