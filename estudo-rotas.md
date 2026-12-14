@@ -895,3 +895,14 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
 - **Correção:** nova faixa confirmada, CEP 24120 a 24139 (Fonseca) vai para a rota 03. Ela vale por cima da tabela aprendida e o índice de ruas foi refeito.
 - **Fora da correção:** Baldeador e Caramujo (24140 em diante) continuam na rota 04.
 - **Teste com o 455 de 14/12:** a nota foi para o KWF5B05, que ficou com 1.383 kg. O LLY8H41 ficou com 258 kg.
+
+## Ocorrência 14 (aguardando agendamento) fica retida até agendar (14/12)
+- **Pedido do Andrew:** a NF 137129 estava sendo programada, mas tem ocorrência 14 (aguardando agendamento pelo cliente). Nota com ocorrência 14 não pode entrar na programação.
+- **O que já acontecia:** quando a última ocorrência no 455 é 14, a nota já fica retida. No 455 de 14/12, as 122 notas com última ocorrência 14 estavam retidas.
+- **Causa no caso da 137129:** no 455 de 14/12 a última ocorrência dela é 57 (conferência de plataforma, 14/12). O 455 só traz a última ocorrência, então a 57 apagou a 14 e o app não sabia do agendamento pendente.
+- **Correção:**
+  - O app grava quando uma nota já teve ocorrência 14.
+  - Nas importações seguintes, ela continua retida mesmo que a última ocorrência passe a ser outra (57, 59 etc.). O motivo mostrado é "teve ocorrência 14 e ainda não veio a 15 de agendada".
+  - Só libera quando chega uma 15 (agendada), 31 (entrega programada) ou uma ocorrência de entrega.
+- **Teste:** importei um 455 com a 137129 na ocorrência 14 e depois o 455 real, com a ocorrência 57. Ela continuou retida.
+- **Limite:** se a 14 nunca apareceu em nenhum 455 importado no app, ele não tem como saber dela.

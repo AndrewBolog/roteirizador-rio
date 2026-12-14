@@ -215,7 +215,7 @@ details summary{color:#fff}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="brand"><div class="wrap brow"><div class="logo"><span class="lm" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#0b2a5b"/><path d="M9 26h6l3-12h9" stroke="#ff8a1f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="14" r="3" fill="#fff"/></svg></span><span><b>Roteirizador</b><small>Filial Rio de Janeiro · versão 14/12 17h05</small></span></div><div class="pill" id="filePill">Sem relatório importado</div><div class="pill" id="syncPill" title="Onde a programação está salva">Só neste aparelho</div></div></header>
+<header class="brand"><div class="wrap brow"><div class="logo"><span class="lm" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#0b2a5b"/><path d="M9 26h6l3-12h9" stroke="#ff8a1f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="14" r="3" fill="#fff"/></svg></span><span><b>Roteirizador</b><small>Filial Rio de Janeiro · versão 14/12 17h40</small></span></div><div class="pill" id="filePill">Sem relatório importado</div><div class="pill" id="syncPill" title="Onde a programação está salva">Só neste aparelho</div></div></header>
 <nav class="navbar"><div class="wrap nrow"><div id="nav" class="nlinks">
     <a href="#conferencia">Conferência</a>
     <a href="#escaninhos">Escaninhos</a>
@@ -673,7 +673,8 @@ function parseSSW(txt){
 }
 function importar(list,arquivo){
   const old=new Map(S.notes.filter(()=>!S.demo).map(n=>[n.id,n]));
-  list.forEach(n=>{const o=old.get(n.id);if(!o)return;
+  list.forEach(n=>{const o=old.get(n.id);if(n.oc==='14')n.oc14=1;if(!o)return;
+    if(!n.oc14&&(o.oc14||o.oc==='14')&&!['15','31','01','02','03'].includes(n.oc)&&n.status==='lib'){n.oc14=1;n.status='hold';n.why='Aguardando agendamento pelo cliente (teve ocorrência 14 e ainda não veio a 15 de agendada)'}
     if(n.status!=='apont'&&n.status!=='trans'&&['prog','carr'].includes(o.status)){n.status=o.status;n.carga=o.carga}
     else if(o.manual==='lib'&&['div','hold','conf'].includes(n.status)){n.status='lib';n.manual='lib'}
     if(o.escManual){n.esc=o.esc;n.escManual=1}});
