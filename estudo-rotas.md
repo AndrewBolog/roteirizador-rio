@@ -875,3 +875,16 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
   - antes: KWF5B05 com 30 NFs e 1.579 kg; LLY8H41 com 124 kg.
   - depois: KWF5B05 com 17 NFs e 1.501 kg; LLY8H41 com 16 NFs e 203 kg.
 - O limite de 20 NFs é a constante KWFMAX.
+
+## Rota 03 só com CEP de Niterói (14/12)
+- **Pedido do Andrew:** tirar da rota 03 (Niterói) as entregas de Mangueira (CEP 20943) e Maré (CEP 21046).
+- **Causa:** a tabela aprendida dos romaneios marcava esses CEPs como 03, porque o KWF5B05 levou notas deles em romaneios anteriores.
+- **Correção:** a tabela aprendida só pode dar rota 03 para CEP de 24000 a 24999. Fora dessa faixa, a nota segue pelo bairro.
+- O índice de ruas foi refeito com a mesma trava.
+- **Resultado no 455 de 14/12:**
+  - Mangueira foi para a rota 12 e Maré para a 25.
+  - KWF5B05 ficou com 1.409 kg e LLY8H41 com 230 kg.
+  - Cinco carros ganharam nota forçada que não tinham antes (o total foi de 14 para 17 notas):
+    - LTD0413 subiu de 125% para 127%.
+    - LQA4I43 subiu de 105% para 120%.
+    - LAF5468 passou a ter 2 notas forçadas.
