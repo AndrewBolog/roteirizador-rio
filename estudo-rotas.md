@@ -778,3 +778,13 @@ Andrew: refazer conduzindo todas as rotas por CEP, a partir dos romaneios de cad
 - No import: setor SSW → correção por bairro → CEP dos romaneios → CEPR (faixas confirmadas pelo Andrew) → Barra/Recreio (agora só para CEP 22600-22799) → CLIRULE.
 - Tabela completa em rotas-por-cep.md.
 - 455 novo: 51 notas no armazém mudam de rota (mais: 24→21 Coelho Neto/Guadalupe, 23→15 Estácio/Catumbi, 23→22 Cidade Nova). Totais parecidos (forçadas 7→7). 455 antigo: forçadas 27→24 carros (90→85 notas).
+
+## Volumosas nos carros diversos agrupadas por CEP próximo (14/12)
+
+Andrew: nas cargas volumosas dos carros diversos, priorizar entregas com CEP próximo (ex.: São João de Meriti com Nova Iguaçu).
+
+- Regiões por CEP: A Centro/Tijuca/Zona Sul (200-205, 220-225); B Zona Norte 1 (206-211, 219); H Zona Norte 2 (212-216: Irajá, Madureira, Pavuna); C Barra/Jacarepaguá (226-229); D Zona Oeste (217-218, 230-239); E Niterói/SG (240-249); F Caxias/Magé (250-254, 256-259); G Baixada oeste (255 SJM, 260-269: Nova Iguaçu, Belford Roxo, Nilópolis, Mesquita, Queimados).
+- Vizinhas: G↔H↔B↔A, G↔F, H↔D, C↔D/A, E↔A.
+- Fila dos diversos: região com mais peso primeiro; dentro da região, paradas maiores primeiro.
+- Encaixe: mesma parada → diverso da mesma região, no carro com CEP mais perto → diverso de região vizinha (se não houver carro grande livre, ou a região tiver pouco peso) → carro grande livre → qualquer diverso (último caso).
+- 455 novo: MQS5G32 ficou com SJM + Nilópolis + Mesquita; LJA2E22 Caxias + Magé; diversos com no máximo regiões vizinhas. Forçadas 7→11 carros (12 notas), extras 12. 455 antigo: forçadas 27→22 carros (90→73 notas), extras 64→61.
