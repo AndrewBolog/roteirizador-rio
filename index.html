@@ -623,8 +623,9 @@ function parseSSW(txt){
     const oc=g(r,'Codigo da Ultima Ocorrencia').padStart(2,'0'),ocTx=g(r,'Complemento da Ultima Ocorrencia'),ocData=br2ymd(g(r,'Data da Ultima Ocorrencia'));
     let prog=br2ymd(g(r,'Entrega Programada'));if(!prog&&oc==='15'){const m=ocTx.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})/);if(m)prog=br2ymd(m[1])}
     const setorRaw=g(r,'Setor de Destino').replace(/\s+/g,' ');const sm=setorRaw.match(/^(\d+) (VERMELHA|AMARELA|VERDE)$/);
-    const cidade=g(r,'Cidade do Destinatario'),bairro=g(r,'Bairro do Destinatario');
-    const n={id:g(r,'Serie/Numero CTRC'),ctrc:g(r,'Serie/Numero CTRC'),nf:g(r,'Numero da Nota Fiscal').replace(/^0+/,''),rem:g(r,'Cliente Remetente'),dest:g(r,'Cliente Destinatario'),end:g(r,'Endereco do Destinatario'),bairro,cidade,setor:setorRaw,esc:sm&&+sm[1]<=33?pad2(sm[1]):'',vol:num(g(r,'Quantidade de Volumes')),peso:num(g(r,'Peso Calculado em Kg')),m3raw:num(g(r,'Cubagem em m3')),m3:Math.max(num(g(r,'Cubagem em m3')),num(g(r,'Peso Calculado em Kg'))/DENS),valor:num(g(r,'Valor da Mercadoria')),cep:(()=>{const i=H.findIndex(h=>h.includes('CEP')&&(h.includes('DEST')||h.includes('ENTREGA')));return i<0?'':(r[i]||'').trim()})(),abc:g(r,'ABC Pagador'),oc,ocTx,ocData,prev:br2ymd(g(r,'Previsao de Entrega')),prog,atraso:num(g(r,'Quantidade de Dias de Atraso')),status,why:'',reent:REENT.has(oc),veic:status==='apont'?(loc.split('VEICULO:')[1]||'').trim():''};
+    const hasE=ix('CEP de Entrega')>=0;const cidade=(hasE&&g(r,'Cidade de Entrega'))||g(r,'Cidade do Destinatario'),bairro=(hasE&&g(r,'Bairro'))||g(r,'Bairro do Destinatario');const pReal=ix('Peso Real em Kg')>=0?num(g(r,'Peso Real em Kg')):0,pCalc=num(g(r,'Peso Calculado em Kg')),pKg=pReal>0?pReal:pCalc;const cepD=g(r,'CEP do Destinatario'),cepE=hasE?g(r,'CEP de Entrega'):'';
+    const n={id:g(r,'Serie/Numero CTRC'),ctrc:g(r,'Serie/Numero CTRC'),nf:g(r,'Numero da Nota Fiscal').replace(/^0+/,''),rem:g(r,'Cliente Remetente'),dest:g(r,'Cliente Destinatario'),end:(hasE&&g(r,'Endereco'))||g(r,'Endereco do Destinatario'),localEnt:hasE?g(r,'Local de Entrega'):'',entDif:!!cepE&&cepE.replace(/\D/g,'')!==cepD.replace(/\D/g,''),bairro,cidade,setor:setorRaw,esc:sm&&+sm[1]<=33?pad2(sm[1]):'',vol:num(g(r,'Quantidade de Volumes')),peso:pKg,pesoCalc:pCalc,pesoReal:pReal,m3raw:num(g(r,'Cubagem em m3')),m3:Math.max(num(g(r,'Cubagem em m3')),pKg/DENS),valor:num(g(r,'Valor da Mercadoria')),cep:cepE||cepD,abc:g(r,'ABC Pagador'),oc,ocTx,ocData,prev:br2ymd(g(r,'Previsao de Entrega')),prog,atraso:num(g(r,'Quantidade de Dias de Atraso')),status,why:'',reent:REENT.has(oc),veic:status==='apont'?(loc.split('VEICULO:')[1]||'').trim():''};
+    if(n.entDif&&norm(g(r,'Cidade do Destinatario'))!==norm(cidade))n.esc='';
     {const re=String(n.cep||'').replace(/\D/g,'')==='21870402'?'06':ruleEsc(cidade,bairro);if(re&&re!==n.esc){if(n.esc)n.corr=1;n.esc=re}}
     {const NR=['01','03','04','27','30','31','32','33'],isRio=norm(cidade)==='RIO DE JANEIRO',e=+n.esc;
      if(n.esc&&((isRio&&NR.includes(n.esc))||(!isRio&&e>=2&&e<=26))){const h=D.bai[norm(cidade)+'|'+norm(bairro).slice(0,20)]||(!isRio?D.city[norm(cidade)]:'');if(h&&h!==n.esc){n.esc=h;n.corr=1}else if(!h){n.esc='';}}}
@@ -644,6 +645,7 @@ function parseSSW(txt){
     if(R&&R[0]==='comp')n.comp=1;
     if(!R&&status==='lib')n.ocNova=1;
     if(status==='lib'&&n.status==='lib'&&/CAMILO DOS SANTOS/.test(norm(n.dest))){n.status='hold';n.why='Destinatário é a própria Camilo (interno)'}
+    if(status==='lib'&&n.status==='lib'&&/CAMILO DOS SANTOS/.test(norm(n.localEnt||''))){n.status='hold';n.why='Local de entrega é a própria Camilo (retira na filial)'}
     if(status==='lib'&&n.status==='lib'){
       if(HOLD[oc]){n.status='hold';n.why=HOLD[oc]}
       else if(prog&&dd(prog)>1){n.status='hold';n.why='Agendada p/ '+fmtD(prog)}

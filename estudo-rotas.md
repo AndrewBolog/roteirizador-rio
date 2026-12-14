@@ -795,3 +795,12 @@ Andrew: esquecer Caxias + Magé no diverso; Magé pode ir no carro da rota.
 
 - Escaninho 01 (Magé) não vai mais para carro diverso (NODIV), nem como volumosa de reforço. Magé virou região própria (CEP 259xx), sem vizinha.
 - 455 novo: volumosas de Magé (1.567 kg, 638 kg, 260 kg) no QUV9F84 (3.498/3.500 kg); o excesso de notas pequenas foi para o KYP6F82 como reforço da rota. Diversos: LCI9256 SJM + Queimados + Nilópolis + Mesquita; LJA2E22 SJM + Queimados + Nova Iguaçu. Forçadas 12 carros (13 notas), extras 10.
+
+## Novo 455 com local de entrega e peso real (14/12)
+
+O 455 de 14/12 traz colunas novas: Local de Entrega, Endereco, Bairro, Cidade de Entrega, CEP de Entrega e Peso Real em Kg.
+
+- Peso Calculado do SSW = maior entre peso real, cubagem × 300 e 3 kg (conferido nas 2.201 pendentes da RIO). Agora o site usa o **peso real** para o limite em kg e a cubagem (mínimo de 1 m³ a cada 300 kg reais) para o limite em m³. Sem a coluna, continua com o peso calculado.
+- Endereço, bairro, cidade e CEP de **entrega** passam a valer para rota e paradas quando vêm no arquivo. 277 pendentes têm CEP de entrega diferente do destinatário (70 em outra cidade, ex.: Bangu → Centro de Niterói). Quando a cidade muda, o setor do SSW é ignorado e a rota sai do endereço de entrega.
+- Local de entrega = Camilo dos Santos: nota fica retida como "retira na filial".
+- 455 de 14/12: notas na programação 1.334 → 1.379, carros com forçada 18 → 8 (28 → 10 notas), pedidos de carro extra 23 → 11. Peso das liberadas: 231 t real contra 321 t calculado.
