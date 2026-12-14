@@ -821,3 +821,12 @@ Andrew: CEP 23020 a 23036 é Guaratiba (rota 02); Santa Cruz, Inhoaíba, Paciên
 - Notas do 02 que sobram (exceto prazo futuro) vão para o carro fixo do 02 (CXA4J27; KVY7E89 só até o limite da Fiorino) mesmo passando do peso. Não vão mais para carro de outra região pela passada das antigas. O card mostra: "Rota 02 (Santa Cruz/Guaratiba): carga colocada passando do peso, conforme a regra da região".
 - Peso de cada nota aparece ao lado de NF/CTRC no card, no arquivo para WhatsApp e na conferência de carregamento.
 - 455 de 14/12: CXA4J27 1.850/2.400 kg, KVY7E89 447/500 kg, nenhuma nota do 02 fora (só 1 de prazo futuro). Teste com peso inflado: CXA4J27 recebe tudo e mostra o aviso.
+
+## Rota 02: cada lado no seu carro, Bangu fora (14/12)
+
+Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
+
+- Bangu: nota com bairro BANGU e CEP de Santa Cruz (Av. Santa Cruz 3805, CEP 23520-243 no CT-e). Bairro BANGU agora prevalece: vai para 06 (MTK7I78).
+- Lados da rota 02: KVY7E89 = Guaratiba e Sepetiba (23020-23039, 23530-23549); CXA4J27 = Santa Cruz, Inhoaíba, Cosmos, Paciência (BRES '-@23020-23039,@23530-23549', migração mR02s).
+- Notas do 02 só entram no CXA4J27 ou no KVY7E89 (SOESC). O que não cabe vai passando do peso no carro do seu lado, com aviso; nota de Guaratiba acima do limite da Fiorino (500 kg) vai no CXA4J27.
+- 455 de 14/12: KVY7E89 526/500 kg (aviso), CXA4J27 1.750/2.400 kg; Bangu no MTK7I78; nenhum carro livre misturando 02 com outra rota.
