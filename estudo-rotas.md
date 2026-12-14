@@ -767,3 +767,14 @@ Andrew bipou no KWF5B05 sozinho as notas do KWF, do LLY8H41 e as vencendo: 25 CT
 - Capacidade do KWF5B05 passou de 1.500 para 1.600 kg (migração mKWF na frota salva). Cubagem segue 10 m³.
 - Limite real ainda a confirmar com o Andrew.
 - 455 novo: rota 03 cabe no KTJ5180 (Centro) + KWF5B05 (1.276 / 1.600 kg); LLY8H41 fica livre. Forçadas/extras sem mudança.
+
+## Todas as rotas por CEP (14/12)
+
+Andrew: refazer conduzindo todas as rotas por CEP, a partir dos romaneios de cada rota.
+
+- Juntei os 303 PDFs da pasta do projeto e os romaneios dos lotes anteriores: 878 romaneios únicos, 13,5 mil notas.
+- Para cada nota do romaneio, a rota é a do escaninho que o carro fez naquele dia (pelo setor corrigido do 455 quando a nota aparece no 455; senão pelo fixo da placa).
+- Tabela CEP5 → rota: maioria de 60% ou mais, CEP com 2 notas ou mais. 481 CEPs, 99 faixas. Fallback por CEP4 (80% ou mais, 4 notas ou mais) só para CEP que não aparece nos romaneios. 34 CEPs sem maioria clara seguem o setor do SSW.
+- No import: setor SSW → correção por bairro → CEP dos romaneios → CEPR (faixas confirmadas pelo Andrew) → Barra/Recreio (agora só para CEP 22600-22799) → CLIRULE.
+- Tabela completa em rotas-por-cep.md.
+- 455 novo: 51 notas no armazém mudam de rota (mais: 24→21 Coelho Neto/Guadalupe, 23→15 Estácio/Catumbi, 23→22 Cidade Nova). Totais parecidos (forçadas 7→7). 455 antigo: forçadas 27→24 carros (90→85 notas).

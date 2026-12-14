@@ -1,0 +1,298 @@
+# Rotas por CEP (aprendido dos romaneios)
+
+Gerado em 14/12/2026 a partir de 653 romaneios (ssw0146) únicos, com 13513 notas. Cada CEP vai para a rota em que a maioria (60% ou mais) das notas dele foi entregue, contando só CEP com 2 notas ou mais. CEP que não aparece nos romaneios usa os 4 primeiros dígitos, quando a vizinhança é clara (80% ou mais). CEP sem maioria clara continua pelo setor do SSW.
+
+Ordem no site: setor do SSW → correção por bairro → **CEP dos romaneios** → faixas confirmadas pelo Andrew (Belford Roxo 29, Guaratiba 02 etc.) → Barra/Recreio e Av. das Américas → clientes com regra fixa (Comercial Elétrica).
+
+## Rota 01
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 25.900 a 25.937 | 195 | PIABETA (VILA INHOMIRIM), CENTRO, JARDIM GANDE, PIABETA | QUV9F84 |
+
+## Rota 02
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 23.020 a 23.035 | 40 | GUARATIBA, CAMPO GRANDE, PEDRA DE GUARATIBA | KVY7E89, CXA4J27, PVC3J98 |
+| 23.060 a 23.061 | 8 | COSMOS | CXA4J27, KVY7E89 |
+| 23.066 | 6 | PACIENCIA | CXA4J27, PVC3J98, KVY7E89 |
+| 23.510 a 23.530 | 58 | SANTA CRUZ, SEPETIBA | CXA4J27, KVY7E89 |
+| 23.545 a 23.587 | 58 | SANTA CRUZ, PACIENCIA, SEPETIBA | CXA4J27, KVY7E89, PVC3J98 |
+| 23.595 | 2 | SANTA CRUZ | CXA4J27 |
+
+## Rota 03
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 20.943 | 4 | MANGUEIRA | KWF5B05 |
+| 21.046 | 2 | MARE | KWF5B05 |
+| 24.000 | 5 | CENTRO | KTJ5180, LIE6F12 |
+| 24.020 a 24.030 | 423 | CENTRO | KTJ5180, HOA1G36, LIE6F12 |
+| 24.050 | 4 | ILHA DA CONCEICAO | HOA1G36, KTJ5180 |
+| 24.210 a 24.230 | 80 | ICARAI, INGA | HOA1G36, KTJ5180, LIE6F12 |
+| 24.241 | 2 | SANTA ROSA | HOA1G36 |
+
+## Rota 04
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 24.130 a 24.141 | 17 | BALDEADOR, FONSECA, SANTA BARBARA | LIE6F12, HOA1G36 |
+| 24.310 a 24.370 | 215 | ITAIPU, PIRATININGA, SERRA GRANDE, SAO FRANCISCO | LIE6F12, KTJ5180, KXB6F75 |
+
+## Rota 05
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 23.010 a 23.017 | 21 | CAMPO GRANDE, SANTISSIMO | PVC3J98, MTK7I78 |
+| 23.040 a 23.057 | 299 | CAMPO GRANDE, INHOAIBA | PVC3J98, KYN0I16, HOA1G36 |
+| 23.070 a 23.097 | 215 | CAMPO GRANDE | KPW7B33, HOA1G36, KVY7E89 |
+
+## Rota 06
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 21.615 a 21.616 | 13 | DEODORO | MTK7I78, AMV6C42 |
+| 21.710 a 21.770 | 170 | JARDIM SULACAP, REALENGO, PADRE MIGUEL, MAGALHAES BASTOS | MTK7I78, KFW3947, KYJ3C92 |
+| 21.810 a 21.875 | 277 | BANGU, SENADOR CAMARA, VILA KENNEDY | MTK7I78, KVY7E89, LSL1C93 |
+
+## Rota 07
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 22.611 a 22.641 | 621 | BARRA DA TIJUCA, ITANHANGA | GOS1E13, LLN4E96, KMY5448 |
+| 22.776 | 7 | BARRA DA TIJUCA | LLN4E96 |
+| 22.793 | 181 | BARRA DA TIJUCA | LLN4E96, GOS1E13, KMY5448 |
+
+## Rota 08
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 22.790 a 22.791 | 343 | RECREIO DOS BANDEIRANTES | KMY5448, KMS6F50, LLN4E96 |
+| 22.795 | 62 | RECREIO DOS BANDEIRANTES | KMY5448, GOS1E13 |
+
+## Rota 09
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 22.710 a 22.730 | 132 | TAQUARA, TANQUE | LJI9745, KWK7I47, LPZ9F54 |
+| 22.735 a 22.740 | 54 | TAQUARA, TANQUE | LJI9745, KWK7I47, LPZ9F54 |
+| 22.745 a 22.750 | 23 | JACAREPAGUA | LAF5468, LPZ9F54 |
+| 22.755 a 22.763 | 55 | JACAREPAGUA, FREGUESIA, FREGUESIA JACAREPAGUA | LAF5468, LPZ9F54, KYN0I16 |
+| 22.785 | 11 | VARGEM GRANDE | KWK7I47, LJI9745 |
+| 22.985 | 3 | VARGEM GRANDE | LJI9745 |
+
+## Rota 10
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 22.765 a 22.770 | 53 | ANIL, TAQUARA | LAF5468, LPZ9F54, KWK7I47 |
+
+## Rota 12
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 20.910 a 20.930 | 210 | SAO CRISTOVAO, BENFICA | KYN0I16, KXB6F75, KWF5B05 |
+| 20.940 a 20.941 | 127 | SAO CRISTOVAO | KYN0I16, KXB6F75 |
+
+## Rota 13
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 20.710 a 20.735 | 176 | MEIER, LINS DE VASCONCELOS, ENGENHO DE DENTRO, ENGENHO NOVO | KXB6F75, KFW3947 |
+| 20.770 | 41 | TODOS OS SANTOS | KXB6F75, KFW3947 |
+| 20.780 a 20.785 | 26 | MEIER, CACHAMBI | KXB6F75, KFW3947 |
+| 20.950 a 20.975 | 112 | RIACHUELO, JACARE, ROCHA, JACAREZINHO | KXB6F75, KWF5B05, KYN0I16 |
+
+## Rota 14
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 20.740 a 20.766 | 284 | DEL CASTILHO, PIEDADE, QUINTINO BOCAIUVA, PILARES | KFW3947, KXB6F75, TDT6D47 |
+| 20.771 | 133 | CACHAMBI | KFW3947, KXB6F75 |
+| 21.050 a 21.051 | 65 | DEL CASTILHO, HIGIENOPOLIS | KFW3947, KXB6F75, TDT6D47 |
+| 21.061 | 40 | HIGIENOPOLIS | KFW3947, TDT6D47, KVK7I33 |
+| 21.370 | 3 | CAVALCANTI | KFW3947, KYJ3C92 |
+| 21.381 | 13 | TOMAS COELHO | KFW3947, LLE1E30 |
+
+## Rota 15
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 20.250 a 20.271 | 215 | MARACANA, RIO COMPRIDO, TIJUCA, CATUMBI | LSL1C93, MTC1H85, JFQ4808 |
+| 20.510 a 20.561 | 408 | TIJUCA, ANDARAI, VILA ISABEL, GRAJAU | LSL1C93, MTC1H85, KXB6F75 |
+
+## Rota 16
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 22.010 a 22.081 | 429 | COPACABANA, LEME | KPY5E93, LSL1C93, JFQ4808 |
+
+## Rota 17
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 22.410 a 22.411 | 105 | IPANEMA | LLY9J41, KPY5E93, KYN0I16 |
+| 22.421 a 22.441 | 139 | LEBLON, IPANEMA | LLY9J41, KPY5E93, LLN4E96 |
+
+## Rota 18
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 22.451 a 22.470 | 57 | GAVEA, LAGOA, JARDIM BOTANICO | LLY9J41 |
+| 22.610 | 18 | SAO CONRADO | LLY9J41 |
+
+## Rota 19
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 22.250 a 22.290 | 237 | BOTAFOGO, HUMAITA | KPW0I85, MTC1H85, KVK7I33 |
+
+## Rota 20
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 22.210 a 22.245 | 119 | CATETE, FLAMENGO, LARANJEIRAS, COSME VELHO | KPW0I85, MTC1H85, LJI9745 |
+
+## Rota 21
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 21.231 a 21.235 | 30 | IRAJA | LLE1E30, KZW3H11 |
+| 21.310 | 31 | MADUREIRA | LLE1E30, KYJ3C92 |
+| 21.320 a 21.361 | 323 | MADUREIRA, VILA VALQUEIRE, BENTO RIBEIRO, IRAJA | LLE1E30, KYJ3C92, KXB6F75 |
+| 21.371 a 21.380 | 26 | CASCADURA, VICENTE DE CARVALHO | LLE1E30, KFW3947 |
+| 21.510 a 21.512 | 21 | ROCHA MIRANDA, BARROS FILHO | LLE1E30, KYJ3C92 |
+| 21.540 a 21.555 | 84 | TURIACU, BENTO RIBEIRO, MARECHAL HERMES, COLEGIO | KYJ3C92, LLE1E30, KYN0I16 |
+
+## Rota 22
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 20.010 a 20.080 | 522 | CENTRO | BWH7F13, JFQ4808, KXB6F75 |
+| 20.090 a 20.091 | 28 | CENTRO | JFQ4808, BWH7F13, GOS1E13 |
+| 20.210 a 20.211 | 26 | CIDADE NOVA | BWH7F13, JFQ4808, TDT6D47 |
+| 20.221 a 20.231 | 75 | CENTRO | JFQ4808, BWH7F13 |
+
+## Rota 24
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 21.670 a 21.675 | 17 | GUADALUPE | KYJ3C92 |
+
+## Rota 25
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 21.021 a 21.044 | 492 | BONSUCESSO, RAMOS, OLARIA | KVK7I33, KNV2351, KWF5B05 |
+| 21.060 | 9 | RAMOS | KVK7I33 |
+| 21.073 | 5 | OLARIA | KVK7I33 |
+| 21.910 a 21.942 | 208 | JARDIM GUANABARA, GALEAO, JARDIM CARIOCA, CACUIA | KNV2351, KWF5B05, KXB6F75 |
+
+## Rota 26
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 21.010 a 21.020 | 346 | PENHA CIRCULAR, CORDOVIL, PENHA | KZW3H11, AMV6C42, KVK7I33 |
+| 21.070 | 33 | PENHA | KZW3H11, AMV6C42, KPY5E93 |
+| 21.210 a 21.221 | 165 | VILA DA PENHA, VILA KOSMOS, PENHA CIRCULAR | KZW3H11, AMV6C42, LLE1E30 |
+| 21.236 a 21.250 | 124 | VIGARIO GERAL, CORDOVIL, JARDIM AMERICA, VISTA ALEGRE | KZW3H11, AMV6C42, KYJ3C92 |
+
+## Rota 27
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 26.022 | 3 | SAO BENEDITO | EUX4596 |
+| 26.325 a 26.330 | 12 | JARDIM EXCELCIOR, CENTRO, ALIANCA | KPC9A26, EUX4596 |
+| 26.373 a 26.383 | 39 | DISTRITO INDUSTRIAL, CENTRO, TRES FONTES | KPC9A26, EUX4596 |
+
+## Rota 28
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 21.520 | 5 | PAVUNA | LQA4I43, BWE7D70, GVI2I22 |
+| 25.515 a 25.585 | 80 | CENTRO, VILAR DOS TELES, VENDA VELHA, JARDIM MERITI | LQA4I43, LCM7B99, LIE6F12 |
+
+## Rota 29
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 21.625 a 21.635 | 8 | PARQUE ANCHIETA, ANCHIETA | BWE7D70 |
+| 26.110 a 26.140 | 44 | CENTRO, BOM PASTOR, PARQUE FLORESTA, DAS GRACAS | BWE7D70, KXB6F75, KFW3947 |
+| 26.155 a 26.165 | 9 | XAVANTES, SAO JORGE, VILA JOLA, BICANGA | BWE7D70 |
+| 26.182 a 26.185 | 13 | NOSSA SENHORA DE FATIMA, JARDIM BRASIL, LOTE XV | BWE7D70 |
+| 26.510 a 26.545 | 48 | CENTRO, CABUIS, OLINDA | BWE7D70, GVI2I22 |
+| 26.553 | 4 | CENTRO | BWE7D70 |
+| 26.570 a 26.585 | 21 | INDUSTRIAL, VILA EMIL, CHATUBA, BANCO DE AREIA | BWE7D70 |
+
+## Rota 30
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 25.010 a 25.086 | 705 | CENTRO, PARQUE DUQUE, JD GRAMACHO, JARDIM VINTE E CINCO DE AGOSTO | KYT1865, GVI2I22, KVI6930 |
+| 25.610 | 3 | CENTRO | KYT1865 |
+
+## Rota 31
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 25.211 a 25.255 | 379 | PILAR, XEREM, JARDIM PRIMAVERA, VL ACTURA | LQT6B22, JJZ1F13, KVI6930 |
+| 25.261 a 25.275 | 42 | SANTA CRUZ DA SERRA, TAQUARA, PARQUE PAULISTA, VILA BERNADETE | KVI6930, JJZ1F13, LQT6B22 |
+
+## Rota 32
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 26.010 a 26.013 | 16 | PARQUE ROSARIO, BAIRRO DA VIGA, JARDIM ULISSES, CAROLINA | EUX4596, KPC9A26, LTD0413 |
+| 26.020 | 5 | PRATA | EUX4596, LTD0413, KPC9A26 |
+| 26.030 a 26.032 | 9 | COMENDADOR SOARES, CERAMICA | EUX4596, KPC9A26 |
+| 26.050 a 26.053 | 9 | CACHOEIRAS, VILA DE CAVA, ADRIANOPOLIS | EUX4596, KPC9A26 |
+| 26.070 | 7 | MIGUEL COUTO | EUX4596, KPC9A26 |
+| 26.082 a 26.087 | 9 | CACUIA, AUSTIN | EUX4596, KPC9A26 |
+
+## Rota 33
+
+| CEP | notas | bairros | carros que fizeram |
+|---|---|---|---|
+| 26.210 a 26.230 | 176 | CENTRO, JD IMPERIO, VILA NOVA | LTD0413, EUX4596 |
+| 26.250 a 26.298 | 148 | CENTRO, DA LUZ, COMENDADOR SOARES, JARDIM ALVORADA | LTD0413, QUV9F84, EUX4596 |
+| 26.550 | 9 | JUSCELINO | LTD0413, BWE7D70 |
+
+## CEP sem maioria clara (seguem o setor do SSW)
+
+| CEP | bairro | rotas nos romaneios |
+|---|---|---|
+| 20.000 | CENTRO/RIO DE JANEIRO | 25: 12, 22: 4, 26: 4, 05: 2, 09: 2, 13: 2, 06: 2, 16: 2, 17: 2, 07: 1, 08: 1, 10: 1, 14: 1, 15: 1, 18: 1, 32: 1 |
+| 20.081 | SAUDE/RIO DE JANEIRO | 23: 5, 22: 5 |
+| 20.220 | SANTO CRISTO/RIO DE JANEIRO | 23: 13, 22: 12, 12: 1, 16: 1 |
+| 20.241 | SANTA TERESA/RIO DE JANEIRO | 22: 1, 23: 1, 20: 1 |
+| 20.775 | MEIER/RIO DE JANEIRO | 13: 7, 14: 6, 06: 6 |
+| 20.931 | CAJU/RIO DE JANEIRO | 03: 4, 12: 3, 22: 1 |
+| 21.230 | IRAJA/RIO DE JANEIRO | 21: 8, 22: 3, 26: 3 |
+| 21.311 | QUINTINO BOCAIUVA/RIO DE JANEIRO | 14: 2, 21: 2 |
+| 21.515 | BARROS FILHO/RIO DE JANEIRO | 24: 3, 21: 2, 28: 1, 30: 1 |
+| 21.530 | COELHO NETO/RIO DE JANEIRO | 21: 21, 24: 15 |
+| 21.532 | PAVUNA/RIO DE JANEIRO | 07: 1, 28: 1 |
+| 21.535 | PAVUNA/RIO DE JANEIRO | 28: 4, 31: 2, 29: 2, 03: 1, 10: 1, 30: 1 |
+| 21.610 | DEODORO/RIO DE JANEIRO | 21: 4, 06: 3 |
+| 21.650 | PAVUNA/RIO DE JANEIRO | 07: 1, 28: 1 |
+| 21.660 | GUADALUPE/RIO DE JANEIRO | 24: 4, 21: 4 |
+| 22.420 | IPANEMA/RIO DE JANEIRO | 17: 4, 16: 3 |
+| 22.450 | LEBLON/RIO DE JANEIRO | 17: 7, 18: 6 |
+| 22.733 | PCA SECA/RIO DE JANEIRO | 21: 1, 09: 1 |
+| 22.743 | PECHINCHA/RIO DE JANEIRO | 10: 14, 09: 10 |
+| 22.753 | ANIL/RIO DE JANEIRO | 10: 30, 09: 19, 07: 6 |
+| 22.775 | BARRA DA TIJUCA/RIO DE JANEIRO | 09: 126, 07: 106, 11: 2, 08: 1, 10: 1 |
+| 22.780 | JACAREPAGUA/RIO DE JANEIRO | 09: 22, 11: 20, 08: 2, 13: 1 |
+| 22.783 | VARGEM PEQUENA/RIO DE JANEIRO | 09: 15, 11: 8, 08: 6 |
+| 23.063 | INHOAIBA/RIO DE JANEIRO | 05: 1, 02: 1 |
+| 23.590 | CURICICA/RIO DE JANEIRO | 09: 1, 02: 1 |
+| 24.110 | ENGENHOCA/NITEROI | 03: 4, 05: 3 |
+| 25.000 | VILA SAO SEBASTIAO/DUQUE DE CAXIAS | 30: 7, 31: 6 |
+| 25.260 | CHACARAS ARCAMPO/DUQUE DE CAXIAS | 30: 9, 31: 7 |
+| 25.651 | QUITANDINHA/PETROPOLIS | 31: 1, 25: 1 |
+| 26.000 | OURO PRETO/NOVA IGUACU | 33: 2, 27: 2 |
+| 26.015 | JARDIM TROPICAL/NOVA IGUACU | 33: 8, 32: 5, 27: 1 |
+| 26.061 | MIGUEL COUTO/NOVA IGUACU | 33: 1, 32: 1 |
+| 26.088 | VILA GUIMARAES/NOVA IGUACU | 32: 2, 06: 1, 27: 1 |
+| 26.320 | QUEIMADOS/QUEIMADOS | 27: 1, 32: 1 |
