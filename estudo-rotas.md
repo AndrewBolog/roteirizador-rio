@@ -855,3 +855,9 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
 - Cada NF no card tem um botão "✕ tirar". A NF sai do carro, o peso é recalculado e ela vai para "Ficaram para o próximo dia", onde "Colocar em..." a devolve para qualquer carro.
 - As notas que estão passando do peso aparecem com a borda vermelha.
 - Teste: no KVY7E89, que estava com 526/500 kg, tirar a nota forçada deixou o carro com 447 kg e sem aviso.
+
+## Rota 02: cada nota sempre no carro do seu lado (14/12)
+- **Pedido do Andrew:** a NF 310353 (CEP 23036, Guaratiba, 540 kg) estava no CXA4J27. "Final 36 é do carro de guaratiba, independente do peso."
+- **Causa:** o passe da rota 02 não deixava nota acima de 120 kg ir para o KVY7E89 (limite de nota pesada em carro pequeno), então ela caía no carro de Santa Cruz.
+- **Mudança:** quando um carro da 02 é do lado do CEP, a nota vai para ele mesmo passando do peso, com o aviso. A exceção de peso só vale quando nenhum carro é do lado.
+- **Teste com o 455 de 14/12:** a 310353 foi para o KVY7E89, que ficou com 1.067/500 kg e o aviso de excesso. O CXA4J27 ficou com 1.209/2.400 kg, só com Santa Cruz, Inhoaíba, Cosmos e Paciência.
