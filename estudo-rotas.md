@@ -906,3 +906,19 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
   - Só libera quando chega uma 15 (agendada), 31 (entrega programada) ou uma ocorrência de entrega.
 - **Teste:** importei um 455 com a 137129 na ocorrência 14 e depois o 455 real, com a ocorrência 57. Ela continuou retida.
 - **Limite:** se a 14 nunca apareceu em nenhum 455 importado no app, ele não tem como saber dela.
+
+## Agendada só entra no dia do agendamento (14/12)
+- **Pedido do Andrew:** nota agendada só pode ir para entrega no dia em que foi agendada. Em qualquer outro dia, fica fora da programação.
+- **Como era:** entrava toda nota com agendamento até amanhã, inclusive as de datas que já passaram.
+- **Como ficou:**
+  - O dia da entrega é o próximo dia útil (a programação é feita à noite para entregar no dia seguinte, pulando fim de semana e feriado).
+  - Agendada para esse dia: entra, com prioridade.
+  - Agendada para depois: fica retida com o motivo "Agendada p/ X: só entra na programação desse dia".
+  - Agendamento que já passou (inclusive hoje): fica retido com o motivo "passou do dia, reagendar".
+  - O botão "Liberar" continua forçando a entrada, se precisar.
+- **455 de 14/12** (entrega em 15/12):
+  - 42 agendadas para 15/12 entram.
+  - 60 agendadas para datas futuras ficam retidas.
+  - 32 com agendamento vencido (de 23/11 a 14/12) agora ficam retidas. Antes elas entravam.
+  - Notas na programação: de 1.377 para 1.356.
+  - Notas forçadas: de 17 para 13.

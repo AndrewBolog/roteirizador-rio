@@ -215,7 +215,7 @@ details summary{color:#fff}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="brand"><div class="wrap brow"><div class="logo"><span class="lm" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#0b2a5b"/><path d="M9 26h6l3-12h9" stroke="#ff8a1f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="14" r="3" fill="#fff"/></svg></span><span><b>Roteirizador</b><small>Filial Rio de Janeiro · versão 14/12 17h40</small></span></div><div class="pill" id="filePill">Sem relatório importado</div><div class="pill" id="syncPill" title="Onde a programação está salva">Só neste aparelho</div></div></header>
+<header class="brand"><div class="wrap brow"><div class="logo"><span class="lm" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#0b2a5b"/><path d="M9 26h6l3-12h9" stroke="#ff8a1f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="14" r="3" fill="#fff"/></svg></span><span><b>Roteirizador</b><small>Filial Rio de Janeiro · versão 14/12 17h50</small></span></div><div class="pill" id="filePill">Sem relatório importado</div><div class="pill" id="syncPill" title="Onde a programação está salva">Só neste aparelho</div></div></header>
 <nav class="navbar"><div class="wrap nrow"><div id="nav" class="nlinks">
     <a href="#conferencia">Conferência</a>
     <a href="#escaninhos">Escaninhos</a>
@@ -456,7 +456,7 @@ function route(){
   const cap=v=>RESV[v.p]?{kg:Math.min(+v.kg||0,RESV[v.p].kg),m3:+v.m3||0,ent:RESV[v.p].ent}:isBig(v)?{kg:+v.kg||0,m3:+v.m3||0,ent:Math.min(+v.ent||BIGENT,BIGENT)}:{kg:(+v.kg||0)*TOL,m3:(+v.m3||0)*TOL,ent:+v.ent||99};
   const veh=S.fleet.filter(v=>v.disp&&!COLETA.includes(v.p)).map(v=>Object.assign({},v,{fixA:String(v.fix||'').split(/[,; ]+/).filter(Boolean).map(x=>pad2(+x))}));
   const futX=n=>!!n.prev&&dd(n.prev)!==null&&dd(n.prev)>NBD()&&!(n.prog&&dd(n.prog)<=NBD())&&!(n.atraso>0);const futL=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)&&futX(n));
-  const notesAll=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)&&!futX(n)).map(n=>({n,p:prio(n)})).sort((a,b)=>b.p.s-a.p.s||a.n.esc.localeCompare(b.n.esc));
+  const agFora=n=>!!n.prog&&dd(n.prog)!==null&&dd(n.prog)!==NBD()&&n.manual!=='lib';const notesAll=S.notes.filter(n=>n.status==='lib'&&isEsc(n.esc)&&!futX(n)&&!agFora(n)).map(n=>({n,p:prio(n)})).sort((a,b)=>b.p.s-a.p.s||a.n.esc.localeCompare(b.n.esc));
   const dedIt=notesAll.filter(it=>dedOf(it.n)),notes=notesAll.filter(it=>!dedOf(it.n));
   {const SK={};notes.forEach(it=>{if(NODIV.has(it.n.esc))return;const k=norm(it.n.dest)+'|'+norm(it.n.end);const a=SK[k]||(SK[k]={kg:0,m3:0});a.kg+=it.n.peso;a.m3+=it.n.m3});DIVSET=new Set(Object.keys(SK).filter(k=>Math.max(SK[k].kg,SK[k].m3*DENS)>=DIVKG));}
   const swaps=[];
@@ -663,7 +663,7 @@ function parseSSW(txt){
     if(status==='lib'&&n.status==='lib'&&/CAMILO DOS SANTOS/.test(norm(n.localEnt||''))){n.status='hold';n.why='Local de entrega é a própria Camilo (retira na filial)'}
     if(status==='lib'&&n.status==='lib'){
       if(HOLD[oc]){n.status='hold';n.why=HOLD[oc]}
-      else if(prog&&dd(prog)>1){n.status='hold';n.why='Agendada p/ '+fmtD(prog)}
+      else if(prog&&dd(prog)!==null&&dd(prog)!==NBD()){n.status='hold';n.why=(dd(prog)<NBD()?'Agendamento era p/ '+fmtD(prog)+': passou do dia, reagendar':'Agendada p/ '+fmtD(prog)+': só entra na programação desse dia')}
       else if(DIV.has(oc))n.status='div';
       else if(S.confHoje&&oc==='59'&&ocData===hoje)n.status='conf';
     }
