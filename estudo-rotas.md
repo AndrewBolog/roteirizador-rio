@@ -888,3 +888,10 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
     - LTD0413 subiu de 125% para 127%.
     - LQA4I43 subiu de 105% para 120%.
     - LAF5468 passou a ter 2 notas forçadas.
+
+## Fonseca (Niterói) é da rota 03 (14/12)
+- **Pedido do Andrew:** a entrega de Fonseca estava no LIE6F12 e deve ir no KWF5B05.
+- **Causa:** a tabela aprendida dos romaneios ligava os CEPs 24130 a 24149 à rota 04. A Alameda São Boaventura também aparecia como rota 04 no histórico de ruas.
+- **Correção:** nova faixa confirmada, CEP 24120 a 24139 (Fonseca) vai para a rota 03. Ela vale por cima da tabela aprendida e o índice de ruas foi refeito.
+- **Fora da correção:** Baldeador e Caramujo (24140 em diante) continuam na rota 04.
+- **Teste com o 455 de 14/12:** a nota foi para o KWF5B05, que ficou com 1.383 kg. O LLY8H41 ficou com 258 kg.
