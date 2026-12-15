@@ -922,3 +922,14 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
   - 32 com agendamento vencido (de 23/11 a 14/12) agora ficam retidas. Antes elas entravam.
   - Notas na programação: de 1.377 para 1.356.
   - Notas forçadas: de 17 para 13.
+
+## Comprovante retido vai no carro sem peso nem cubagem (15/12)
+- **Pedido do Andrew:** a nota com comprovante retido entra no carro para coletar o comprovante. Ela não pode somar peso nem cubagem, porque o motorista leva só a nota para o cliente assinar.
+- **Regra:** na importação, a nota com última ocorrência 03 (entrega realizada, comprovante retido) fica com peso 0 e m³ 0.
+  - Ela continua sendo uma parada do carro e mantém a tag "coletar comprovante retido".
+  - No card, aparece "só comprovante · 0 kg".
+  - O peso original fica guardado em pesoNF e m3NF.
+- **455 de 14/12 (gerado em 15/12):**
+  - 43 notas liberadas com comprovante retido deixaram de somar cerca de 23 t nas cargas.
+  - Notas programadas: de 1.465 para 1.473.
+  - Notas forçadas: de 12 para 10.
