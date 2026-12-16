@@ -944,3 +944,23 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
   - As notas de Bangu estão todas no MTK7I78: 2.443/3.500 kg, 44 entregas.
   - O PVC3J98 ficou com Jardim Sulacap e Magalhães Bastos.
   - O HNF0A44 ficou com Senador Camará, Padre Miguel, Vila Militar, Deodoro e Realengo.
+
+## CEP × endereço de entrega: vale o endereço (16/12)
+- **Pedido do Andrew:** sempre conferir o CEP com o endereço de entrega. Se forem diferentes, considerar o endereço.
+- **Exemplos dele:**
+  - JDF912834-4: Av Santa Cruz 3805, Bangu, mas com CEP de Santa Cruz.
+  - SPO926533-3: R Silva Cardoso 711, bairro digitado "BARNGU", mas com CEP 23080 de Campo Grande.
+- **Regra nova (na importação):**
+  - Rota do CEP: tabela de CEP.
+  - Rota do endereço: a rua no histórico de entregas. Sem histórico da rua, vale o bairro.
+  - O bairro agora aceita erro de digitação de uma letra (BARNGU → BANGU).
+  - Quando CEP e bairro apontam rotas diferentes (ou o bairro é desconhecido e a rua aponta outra rota), vale o endereço.
+  - Exceção: se o CEP estiver numa faixa que você confirmou (Guaratiba 23020-23036, Santa Cruz, Fonseca), só a rua muda a rota, não o bairro sozinho. Assim a 310353 (CEP 23036, bairro Campo Grande) continua no carro de Guaratiba.
+- **No card:**
+  - Tag vermelha "CEP ≠ endereço: CEP rota X → endereço rota Y" quando o endereço mudou a rota.
+  - "endereço conferido: rua confirma CEP" quando a rua confirmou o CEP.
+- **455 de 14/12:**
+  - 82 notas com CEP e endereço divergentes.
+  - Em 18 o endereço mudou a rota.
+  - Em 64 a rua confirmou o CEP.
+- **SPO926533-3** não está nesse arquivo. Pela base de ruas, R Silva Cardoso é rota 06, então ela vai para Bangu/MTK7I78.
