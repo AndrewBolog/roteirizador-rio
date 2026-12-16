@@ -1072,3 +1072,13 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
 - **Regra:** a Tim Lopes é sempre da rota 07 e sempre da zona do GOS1E13, mesmo que o CEP ou o número caiam na faixa do LLN.
 - **Onde ajustar:** a lista de ruas que são sempre do GOS está na constante GOSRUA.
 - **455 de 14/12:** as 2 notas da Tim Lopes 255 ficaram no GOS1E13.
+
+## Barra/Recreio calibrada com o histórico de romaneios (16/12)
+
+Base: 55 romaneios históricos (KMY5448 20, GOS1E13 18, LLN4E96 17; 1340 entregas).
+
+- **Av. das Américas** — GOS até o nº 4453; Barra Shopping (4666) dividido (regra de 150 kg); LLN de 4790 a 11889; KMY a partir do 12100. Ajustes: faixa do LLN passou de 4400–12899 para **4454–12099**; a virada 07→08 (Barra→Recreio) passou de 12900 para **12100**.
+- **Números com ponto de milhar** ("5.000", "7.607", "12.100") eram lidos como 5, 7 e 12 e caíam no carro errado. Agora o ponto é ignorado (Américas, Barra Shopping e índice de ruas).
+- **Av. Lúcio Costa** — até ~9600 sempre GOS (mesmo com CEP 22795); Recreio (17000+) KMY. Regra: Lúcio Costa < 12000 → 07, ≥ 12000 → 08.
+- Confirmado pelo histórico: Ayrton Senna, Jorge Curi, Rachel de Queiroz, Nelson Mufarrej, Ermanno Dallari, Cândido Portinari, J. Silva de Azevedo Neto → LLN (CEP 22775/22793); Olegário Maciel, Armando Lombardi, Min. Ivan Lins, João Carlos Machado, Afonso Arinos, Einstein, Joá, Itanhangá → GOS; Wilfred Penha Borges, Salvador Allende, Pontal, Leon Eliachar, Benvindo de Novaes → KMY.
+- Acerto da regra GOS×LLN sobre o histórico: 749 de 792 entregas (95%). O que sobra é Américas sem número (S/N, CEP 22640-102/902, que o histórico mostra nos dois carros).
