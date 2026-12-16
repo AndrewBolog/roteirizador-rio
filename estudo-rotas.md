@@ -1038,3 +1038,20 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
 | Mover entrega | 2,5 s | 0,4 s |
 | Rolar 10 vezes | 3,3 s | 0,6 s |
 | Tamanho da página | 7,8 MB | 1,6 MB |
+
+## Barra da Tijuca: divisão GOS1E13 × LLN4E96 × KMY5448 pelos romaneios de 16/12
+- **Pedido do Andrew:** "Acredito que você esteja misturando a barra da tijuca". Ele mandou os romaneios reais de hoje: GOS1E13 (RIO199663), LLN4E96 (RIO199685) e KMY5448 (RIO199711).
+- **O que os romaneios mostram:**
+  - **GOS1E13 (rota 07):** Barra praia e Jardim Oceânico (Lúcio Costa, Olegário Maciel, Pedro Lago), Joá, Itanhangá, Est. da Barra da Tijuca e Av. das Américas 500 a 4200 (Village Mall 3900, nº 2000, Centro Empresarial 4200), CEPs 22611 a 22641 e 22753.
+  - **LLN4E96 (rota 07):** Ayrton Senna e Jacarepaguá-Barra (CEPs 22775 e 22793: Jorge Curi, Vilhena de Morais, Ermanno Dallari) e Av. das Américas 4666 (Barra Shopping), 5000, 7777 e 8585.
+  - **KMY5448 (rota 08):** Recreio, com Av. das Américas a partir de 13850 (15500 Américas Shopping, 17777, 19021), Salvador Allende e Alfredo Balthazar.
+- **Regra nova:**
+  - Depois de montar as cargas, toda nota da rota 07 é separada assim:
+    - **Av. das Américas:** número de 4400 a 12899 vai para o LLN4E96 (constante AMLLN); abaixo de 4400 vai para o GOS1E13.
+    - **Sem número da Américas:** CEP 22775-22779 ou 22793-22794 vai para o LLN4E96; o resto vai para o GOS1E13.
+  - Se o LLN encher (1.500 kg), o que não couber fica no GOS. A ordem é por prioridade.
+  - A regra de Américas ≥ 12900 na rota 08 (KMY5448) continua igual.
+- **Barra Shopping:** é só a Américas 4666. Até 150 kg por cliente vai no LLN e acima disso vai no GOS. A nota com bairro "BARRA SHOPING" e número 4200 (escritórios) agora segue o número e vai para o GOS, igual ao romaneio.
+- **455 de 14/12:**
+  - LLN4E96 com 1.484/1.500 kg: Ayrton Senna, Abelardo Bueno, Jorge Curi, Américas 7607/7807, lojas do Barra Shopping até 150 kg.
+  - GOS1E13 com 3.747/3.500 kg: Barra praia, Américas até 4200, Itanhangá, clientes do Barra Shopping acima de 150 kg e a sobra que não coube no LLN (Américas 5000, Ayrton Senna 2150, Adolpho de Vasconcellos).
