@@ -1004,3 +1004,17 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
 - **455 de 14/12:**
   - GOS1E13: Arezzo (1.426 kg), Atlântico Calçados (416 kg), Ri Happy (215 kg).
   - LLN4E96: Asics, C3P (lançada como "Barra Shoping" nº 4200), Heyluli, Kaslo e Oriental Square.
+
+## Visual no modelo do ACT e arrastar e soltar (16/12)
+- **Pedido do Andrew:** deixar o roteirizador no mesmo modelo do ACT (mandou um vídeo), ágil na hora de mexer.
+- **O que mudou na tela:**
+  - O menu de cima virou um menu lateral, como no ACT. Ele tem busca ("Procurar no menu", Enter abre a tela encontrada) e recolhe com o botão ≡: fica só com os ícones, e o app lembra a escolha.
+  - O cabeçalho ganhou uma barra verde no título e duas etiquetas com horário: **IMPORTADO** (hora do 455) e **PROGRAMAÇÃO** (hora em que foi gerada).
+  - Os cards de indicadores continuam com a barra de "do armazém" (como a "representatividade" do ACT).
+  - No celular, o menu vira uma barra de ícones no topo.
+- **Arrastar e soltar** (na Roteirização):
+  - Arrastar uma entrega inteira ou uma NF sozinha e soltar em outro carro.
+  - Ao arrastar, aparece embaixo a área "Solte aqui para tirar da programação".
+  - A borda verde tracejada mostra em qual carro a nota vai cair.
+  - Os botões ↑ ↓, "Mover para..." e "✕ tirar" continuam funcionando.
+- **Correção:** com os dados de exemplo, gerar a programação dava erro (carro vazio criado pela regra de Bangu). Agora o app remove os carros vazios antes de montar as cargas.
