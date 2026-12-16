@@ -991,3 +991,16 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
 - **455 de 14/12:**
   - Nenhum cliente ficou dividido, exceto a Amazon de Belford Roxo (LCM7B99 e KPG6G23), em que nenhum dos dois carros pode levar todas as notas.
   - As 16 notas da Américas 22640 foram para o GOS1E13.
+
+## Barra Shopping: LLN4E96 até 150 kg, acima no GOS1E13 (16/12)
+- **Pedido do Andrew:** o Barra Shopping é do LLN4E96. Se a mercadoria passar de 150 kg, vai no GOS1E13.
+- **Como o app reconhece o Barra Shopping:**
+  - "BARRA SHOP" (ou "BARRASHOP") escrito no bairro, no endereço ou no local de entrega; ou
+  - endereço na Av. das Américas nº 4666.
+- **Regra:** soma o peso de cada cliente (destinatário) no shopping.
+  - Até 150 kg: vai no LLN4E96.
+  - Acima de 150 kg: vai no GOS1E13.
+  - A regra vale por cima da faixa de CEP dos dois carros. O limite de peso está na constante BSKG.
+- **455 de 14/12:**
+  - GOS1E13: Arezzo (1.426 kg), Atlântico Calçados (416 kg), Ri Happy (215 kg).
+  - LLN4E96: Asics, C3P (lançada como "Barra Shoping" nº 4200), Heyluli, Kaslo e Oriental Square.
