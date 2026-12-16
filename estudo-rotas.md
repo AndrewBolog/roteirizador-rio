@@ -978,3 +978,16 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
   - As notas da Carvalho Ramos foram para a rota 02.
   - Agora o endereço muda a rota em 42 notas (antes eram 18). Os novos casos são principalmente Cidade Nova/Gamboa (22 → 23), Catumbi (15 → 23), Irajá (21 → 24), Cascadura (14 → 21) e Gardênia Azul/Vargem Grande (09 → 10/11).
   - A lista completa está em relatorios/cep-x-endereco-16-12.csv, que fica só nos arquivos do projeto.
+
+## Mesmo cliente no mesmo carro; Av. das Américas 22640 no GOS1E13 (16/12)
+- **Pedido do Andrew:** juntar o mesmo cliente no mesmo carro.
+  - Caso real: CJOFF Tapetes (Av. Ayrton Senna 2150) saiu metade no LLN4E96 e metade no GOS1E13.
+- **Regra:** depois de montar as cargas (e depois da regra de Bangu), as notas do mesmo destinatário com o mesmo CEP (5 dígitos) que caíram em carros diferentes são juntadas.
+  - Vão para o carro que já leva a maior parte do peso desse cliente.
+  - Esse carro precisa poder atender a rota e a faixa de CEP de todas as notas.
+  - Se o cliente for de Bangu, o carro é sempre o MTK7I78.
+- **LLN4E96:** deixa de atender a Av. das Américas (CEP 22640) e fica só com 22770 a 22794 (Ayrton Senna e arredores). A 22640 fica com o GOS1E13. A mudança vale também para a frota já salva no navegador.
+- **JDF913483-2** (Av. das Américas 4200, Barra Shopping, com CEP 20051 do Centro): a rua aponta rota 07, então ela já vai para a Barra desde a regra de CEP × endereço.
+- **455 de 14/12:**
+  - Nenhum cliente ficou dividido, exceto a Amazon de Belford Roxo (LCM7B99 e KPG6G23), em que nenhum dos dois carros pode levar todas as notas.
+  - As 16 notas da Américas 22640 foram para o GOS1E13.
