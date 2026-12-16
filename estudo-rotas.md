@@ -1082,3 +1082,14 @@ Base: 55 romaneios históricos (KMY5448 20, GOS1E13 18, LLN4E96 17; 1340 entrega
 - **Av. Lúcio Costa** — até ~9600 sempre GOS (mesmo com CEP 22795); Recreio (17000+) KMY. Regra: Lúcio Costa < 12000 → 07, ≥ 12000 → 08.
 - Confirmado pelo histórico: Ayrton Senna, Jorge Curi, Rachel de Queiroz, Nelson Mufarrej, Ermanno Dallari, Cândido Portinari, J. Silva de Azevedo Neto → LLN (CEP 22775/22793); Olegário Maciel, Armando Lombardi, Min. Ivan Lins, João Carlos Machado, Afonso Arinos, Einstein, Joá, Itanhangá → GOS; Wilfred Penha Borges, Salvador Allende, Pontal, Leon Eliachar, Benvindo de Novaes → KMY.
 - Acerto da regra GOS×LLN sobre o histórico: 749 de 792 entregas (95%). O que sobra é Américas sem número (S/N, CEP 22640-102/902, que o histórico mostra nos dois carros).
+
+## Jacarepaguá (09/10/11): LAF5468 + LPZ9F54 × LJI9745 + KWK7I47 pelo histórico (16/12)
+
+Base: 60 romaneios (LAF 18, LJI 17, LPZ 14, KWK 11). Os quatro carros formam duas duplas fixas:
+- **Lado A — LAF5468 (3/4) + LPZ9F54 (Fiorino):** Freguesia, Pechincha, Anil, Gardênia, Cidade de Deus, Curicica/Abelardo Bueno, Ayrton Senna, Adalgisa Colombo (CEP 22741–22779), mais Comendador Siqueira e Pacoti.
+- **Lado B — LJI9745 (3/4) + KWK7I47 (Fiorino):** Taquara, Tanque, Praça Seca, Boiúna, Rio Grande (22710–22740), Camorim, Vargens (22780–22789), e em qualquer CEP: **Estrada dos Bandeirantes, Tindiba (22740), Coronel Pedro Correa, Leonardo Vilasboas, Jaime Poggi, Aroazes, General Miguel Ferreira**.
+- Nos dias em que um Fiorino não rodou, o outro cobriu os dois lados; esses dias ficaram fora da conta.
+
+Regra no roteirizador: tabela de ruas (com tolerância a 1 letra de erro de digitação) + CEP; depois da distribuição, a nota que caiu no lado errado vai para o carro certo (3/4 primeiro, depois Fiorino) se couber em peso e entregas. A faixa do lado A passou de 22740–22779 para 22741–22779 (22740 é Tindiba, lado B).
+
+Acerto contra o histórico: regra antiga 734/831 (88%); nova 791/831 (95%) testando cada dia sem ele no aprendizado, 806/831 (97%) com o histórico todo. As 25 que sobram são ruas que o próprio histórico mandou para os dois lados (Abelardo Bueno, Tindiba 685, Bruno Giorgi, Miguel Salazar) — lista em relatorios/jacarepagua-divergencias-historico.csv. Na base de 14/12: 85 de 86 notas no lado certo; a que sobra (Bandeirantes 2487, 169 kg) não coube no LJI/KWK cheios.
