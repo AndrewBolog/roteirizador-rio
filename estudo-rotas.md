@@ -1018,3 +1018,23 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
   - A borda verde tracejada mostra em qual carro a nota vai cair.
   - Os botões ↑ ↓, "Mover para..." e "✕ tirar" continuam funcionando.
 - **Correção:** com os dados de exemplo, gerar a programação dava erro (carro vazio criado pela regra de Bangu). Agora o app remove os carros vazios antes de montar as cargas.
+
+## Site travando: tela mais leve (16/12)
+- **Relato do Andrew:** o site travava ao rolar a tela, ao importar e ao trocar de tela.
+- **Causa:** cada entrega da Roteirização tinha a lista "Mover para..." montada com todos os carros, cerca de 70 opções. Com o 455 real eram mais de 1.400 listas, o que dava 7,8 MB de página e 117 mil elementos. Também pesavam:
+  - a busca de nota, que percorria a lista inteira a cada consulta;
+  - o efeito de vidro (desfoque) no menu lateral, refeito a cada rolagem.
+- **Correção:**
+  - A lista de carros do "Mover para..." / "Colocar em..." só é montada quando você clica nela.
+  - A busca de nota por CTRC usa um índice.
+  - Tirei o desfoque do menu e dos painéis.
+  - Os cards de carro fora da tela não são desenhados até você rolar até eles.
+- **Medido no navegador, com o 455 de 14/12:**
+
+| Ação | Antes | Depois |
+|---|---|---|
+| Gerar programação | 10,5 s | 1,0 s |
+| Trocar de tela | 5,1 s | 0,8 s |
+| Mover entrega | 2,5 s | 0,4 s |
+| Rolar 10 vezes | 3,3 s | 0,6 s |
+| Tamanho da página | 7,8 MB | 1,6 MB |
