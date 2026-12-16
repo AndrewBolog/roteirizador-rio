@@ -1066,3 +1066,9 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
   - Se os dois estiverem cheios, ela vai para o carro da zona mesmo assim, passando do peso e com aviso.
 - **455 de 14/12:** as duas ruas já estavam na rota 07. O LLN ficou cheio (1.484/1.500 kg), então a Acácias da Península foi para o GOS1E13. Dá para arrastar para o LLN se preferir.
 - **Teste descartado:** colocar todo o CEP 22775 como rota 07 foi testado e descartado, porque levava para a Barra 16 notas de Jacarepaguá/Barra Olímpica (Abelardo Bueno, Adalgisa Colombo etc.) que são da rota 09.
+
+## Av. Jornalista Tim Lopes no GOS1E13 (16/12)
+- **Pedido do Andrew:** a Av. Jornalista Tim Lopes 255 é do GOS1E13.
+- **Regra:** a Tim Lopes é sempre da rota 07 e sempre da zona do GOS1E13, mesmo que o CEP ou o número caiam na faixa do LLN.
+- **Onde ajustar:** a lista de ruas que são sempre do GOS está na constante GOSRUA.
+- **455 de 14/12:** as 2 notas da Tim Lopes 255 ficaram no GOS1E13.
