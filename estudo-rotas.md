@@ -964,3 +964,17 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
   - Em 18 o endereço mudou a rota.
   - Em 64 a rua confirmou o CEP.
 - **SPO926533-3** não está nesse arquivo. Pela base de ruas, R Silva Cardoso é rota 06, então ela vai para Bangu/MTK7I78.
+
+## Inhoaíba (Estrada Carvalho Ramos) saindo no HOA1G36 (16/12)
+- **Relato do Andrew:** USIPREC (nº 957) e YELUM (nº 256), na Estrada Carvalho Ramos, Inhoaíba, saíram no HOA1G36. Inhoaíba é região do CXA4J27.
+- **Causa:**
+  - O CEP 23073-540 ficou marcado como rota 05 (Campo Grande) na tabela aprendida dos romaneios, porque essas notas já saíram em carro de Campo Grande.
+  - O bairro (Inhoaíba) dava rota 02.
+  - A conferência pela rua "confirmou" o CEP. Só que a Carvalho Ramos só tem histórico nesse mesmo CEP, então a rua apenas repetia o CEP e não servia de prova.
+- **Correção:**
+  - Ruas cujo histórico tem um único CEP não contam mais para confirmar o CEP da própria nota.
+  - Nesses casos vale o bairro do endereço de entrega, como o Andrew pediu.
+- **Resultado no 455 de 14/12:**
+  - As notas da Carvalho Ramos foram para a rota 02.
+  - Agora o endereço muda a rota em 42 notas (antes eram 18). Os novos casos são principalmente Cidade Nova/Gamboa (22 → 23), Catumbi (15 → 23), Irajá (21 → 24), Cascadura (14 → 21) e Gardênia Azul/Vargem Grande (09 → 10/11).
+  - A lista completa está em relatorios/cep-x-endereco-16-12.csv, que fica só nos arquivos do projeto.
