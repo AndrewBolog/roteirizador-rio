@@ -1055,3 +1055,14 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
 - **455 de 14/12:**
   - LLN4E96 com 1.484/1.500 kg: Ayrton Senna, Abelardo Bueno, Jorge Curi, Américas 7607/7807, lojas do Barra Shopping até 150 kg.
   - GOS1E13 com 3.747/3.500 kg: Barra praia, Américas até 4200, Itanhangá, clientes do Barra Shopping acima de 150 kg e a sobra que não coube no LLN (Américas 5000, Ayrton Senna 2150, Adolpho de Vasconcellos).
+
+## José Silva de Azevedo Neto e Península no LLN4E96 (16/12)
+- **Relato do Andrew:** Av. José Silva de Azevedo Neto 200 e Av. das Acácias da Península 60 são do LLN4E96, mas apareceram no carro do Recreio.
+- **Causa:** a separação GOS × LLN só trocava notas entre esses dois carros. Uma nota da rota 07 que caía em outro carro (por exemplo, como reforço no KMY5448) ficava lá. A José Silva de Azevedo Neto também vem com setor 9 no SSW e CEP 22775, que não estava na tabela de CEP.
+- **Correção:**
+  - Endereço com "José Silva de Azevedo Neto" ou "Península", ou CEP 22776, é sempre da rota 07.
+  - Toda nota da rota 07 que estiver em outro carro vai para o carro da sua zona: LLN4E96 (Américas 4400-12899, CEP 22775-22779 ou 22793-22794) ou GOS1E13 (o resto).
+  - Se o carro da zona estiver cheio, a nota vai para o outro carro da Barra.
+  - Se os dois estiverem cheios, ela vai para o carro da zona mesmo assim, passando do peso e com aviso.
+- **455 de 14/12:** as duas ruas já estavam na rota 07. O LLN ficou cheio (1.484/1.500 kg), então a Acácias da Península foi para o GOS1E13. Dá para arrastar para o LLN se preferir.
+- **Teste descartado:** colocar todo o CEP 22775 como rota 07 foi testado e descartado, porque levava para a Barra 16 notas de Jacarepaguá/Barra Olímpica (Abelardo Bueno, Adalgisa Colombo etc.) que são da rota 09.
