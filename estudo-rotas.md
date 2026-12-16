@@ -933,3 +933,14 @@ Andrew viu nota de Bangu e de Guaratiba no CXA4J27 (carro de Santa Cruz).
   - 43 notas liberadas com comprovante retido deixaram de somar cerca de 23 t nas cargas.
   - Notas programadas: de 1.465 para 1.473.
   - Notas forçadas: de 12 para 10.
+
+## Bangu só no MTK7I78 (16/12)
+- **Pedido do Andrew:** Bangu estava saindo no HOA1G36 (Campo Grande). Bangu tem que ir no MTK7I78.
+- **Causa:** o MTK7I78 bate o limite de 45 entregas e a sobra da rota 06 ia para os carros vizinhos (HOA1G36, PVC3J98, HNF0A44), inclusive notas de Bangu.
+- **Correção:**
+  - O HOA1G36 não recebe mais nenhuma nota da rota 06.
+  - Depois de montar as cargas, toda nota de bairro Bangu que caiu em outro carro vai para o MTK7I78. Em troca, o MTK cede uma nota da 06 de outro bairro (Realengo, Padre Miguel, Sulacap etc.), a de peso mais parecido, para o carro que perdeu a nota de Bangu.
+- **455 de 14/12:**
+  - As notas de Bangu estão todas no MTK7I78: 2.443/3.500 kg, 44 entregas.
+  - O PVC3J98 ficou com Jardim Sulacap e Magalhães Bastos.
+  - O HNF0A44 ficou com Senador Camará, Padre Miguel, Vila Militar, Deodoro e Realengo.
