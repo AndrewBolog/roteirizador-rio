@@ -1093,3 +1093,7 @@ Base: 60 romaneios (LAF 18, LJI 17, LPZ 14, KWK 11). Os quatro carros formam dua
 Regra no roteirizador: tabela de ruas (com tolerância a 1 letra de erro de digitação) + CEP; depois da distribuição, a nota que caiu no lado errado vai para o carro certo (3/4 primeiro, depois Fiorino) se couber em peso e entregas. A faixa do lado A passou de 22740–22779 para 22741–22779 (22740 é Tindiba, lado B).
 
 Acerto contra o histórico: regra antiga 734/831 (88%); nova 791/831 (95%) testando cada dia sem ele no aprendizado, 806/831 (97%) com o histórico todo. As 25 que sobram são ruas que o próprio histórico mandou para os dois lados (Abelardo Bueno, Tindiba 685, Bruno Giorgi, Miguel Salazar) — lista em relatorios/jacarepagua-divergencias-historico.csv. Na base de 14/12: 85 de 86 notas no lado certo; a que sobra (Bandeirantes 2487, 169 kg) não coube no LJI/KWK cheios.
+
+## Filtro "Previsão de entrega até" (18/12)
+
+Na tela Roteirização, ao lado de "Gerar programação", tem o campo **Previsão de entrega até**. Com uma data escolhida, só entram notas com Previsão de Entrega (coluna do 455) até esse dia, inclusive. As que vencem depois ficam fora com o motivo "Previsão de entrega DD/MM, depois do limite DD/MM". Única exceção: nota agendada pelo cliente para o próprio dia da programação. Com o campo vazio (✕ limpa), vale a regra de antes (até o próximo dia útil). Uma data que já passou é ignorada. Teste na base de 14/12: sem limite 1363 NFs programadas; limite 15/12 igual; limite 17/12 1485 NFs, e nenhuma com previsão depois de 17/12.
